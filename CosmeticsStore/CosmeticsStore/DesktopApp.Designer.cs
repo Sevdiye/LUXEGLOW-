@@ -1,6 +1,6 @@
-﻿namespace CozyHome
+﻿namespace CosmeticsStore
 {
-    partial class Form1
+    partial class DesktopApp
     {
         /// <summary>
         ///  Required designer variable.
