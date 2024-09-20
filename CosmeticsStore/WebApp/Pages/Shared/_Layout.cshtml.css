@@ -1,116 +1,49 @@
-﻿/* General Body Styles */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f5f5f5;
-    color: #333;
-}
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
 
-/* Top Bar (Logo, Search, Login, Cart) */
-.top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 30px;
-    background-color: #343a40;
-}
-
-    .top-bar .navbar-brand {
-        color: #fff;
-        font-size: 24px;
-        font-weight: bold;
-        text-transform: uppercase;
-    }
-
-    .top-bar .search-bar {
-        flex-grow: 2;
-        display: flex;
-        justify-content: center;
-    }
-
-        .top-bar .search-bar input {
-            width: 60%;
-            border-radius: 20px;
-            padding: 8px 15px;
-            border: 1px solid #ccc;
-            font-size: 14px;
-        }
-
-    .top-bar .navbar-icons {
-        display: flex;
-        align-items: center;
-    }
-
-        .top-bar .navbar-icons a {
-            color: #fff;
-            font-size: 18px;
-            margin-left: 20px;
-            text-transform: uppercase;
-        }
-
-            .top-bar .navbar-icons a:hover {
-                color: #d1d1d1;
-            }
-
-/* Main Navigation (Pages) */
-.main-navigation {
-    background-color: #495057;
-    padding: 10px 0;
-}
-
-    .main-navigation .nav-item {
-        margin-right: 15px;
-    }
-
-    .main-navigation .nav-link {
-        color: #fff;
-        font-size: 16px;
-        text-transform: uppercase;
-        padding: 10px 15px;
-    }
-
-        .main-navigation .nav-link:hover {
-            background-color: #6c757d;
-            border-radius: 5px;
-        }
-
-/* Search Button Styling */
-.search-bar button {
-    margin-left: 10px;
-    padding: 8px 15px;
-    background-color: #0077cc;
-    color: white;
-    border: none;
-    border-radius: 20px;
-}
-
-    .search-bar button:hover {
-        background-color: #005fa3;
-    }
-
-/* Footer Styles */
-footer {
-    background-color: #343a40;
-    color: #fff;
-    padding: 30px 0;
+a.navbar-brand {
+    white-space: normal;
     text-align: center;
+    word-break: break-all;
 }
 
-    footer a {
-        color: #ccc;
-        text-transform: uppercase;
-        font-size: 14px;
-    }
+a {
+    color: #0077cc;
+}
 
-        footer a:hover {
-            color: #fff;
-        }
+.btn-primary {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+}
 
-    footer .social-icons a {
-        color: #ccc;
-        font-size: 24px;
-        margin: 0 10px;
-    }
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+}
 
-        footer .social-icons a:hover {
-            color: #fff;
-        }
+.border-top {
+    border-top: 1px solid #e5e5e5;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+    font-size: 1rem;
+    line-height: inherit;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+}
