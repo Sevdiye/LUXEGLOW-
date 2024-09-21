@@ -10,73 +10,68 @@
 </head>
 <body>
     <header>
-        <!-- Top bar for logo, search bar, login, and cart -->
-        <div class="top-bar" style="background-color: #f5b7b1;">
-            <!-- Peachy color -->
-            <a class="navbar-brand" href="#">
-                <img src="~/images/logo.png" alt="Logo" style="height: 150px;" />
+       
+        <div class="top-bar">     
+
+            <a class="navbar-brand" asp-page="/Index">
+                <img src="~/images/logo.png"  alt="Logo" style="height: 200px;" />
             </a>
+
             <div class="search-bar">
                 <input type="text" placeholder="Search..." class="search-input">
                 <button type="submit" class="search-btn">Search</button>
             </div>
+
             <div class="navbar-icons d-flex align-items-center">
-                <!-- Dropdown for Login/Sign Up -->
+               
                 <div class="dropdown">
-                    <a href="#" class="dropdown-toggle" id="loginDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="text-decoration: none;">
+                    <a href="#" class="dropdown-toggle" id="loginDropdown" data-bs-toggle="dropdown" aria-expanded="false" styl e="text-decoration: none;">
                         Login/Sign Up
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="loginDropdown">
-                        <li><a class="dropdown-item" href="#" style="text-decoration: none; color: #333;">Login</a></li>
-                   <li><a class="dropdown-item" href="#" style="text-decoration: none; color: #333;">Sign Up</a></li
+                        <li><a class="dropdown-item" asp-page="/Login" style="text-decoration: none; color: #333;">Login</a></li>
+                        <li><a class="dropdown-item" asp-page="/Signup" style="text-decoration: none; color: #333;">Sign up</a></li>
                     </ul>
                 </div>
 
-                <!-- Cart icon -->
-                <a href="#" class="ms-3">
+                <a asp-page="/Cart" class="ms-3">
                     <img src="~/images/cart-icon.png" alt="Cart" style="height: 30px;" />
                 </a>
             </div>
         </div>
 
-        <!-- Centralized Navigation bar for pages -->
-        <nav class="main-navigation navbar navbar-expand-sm" style="background-color: #f5b7b1;">
+        <nav class="main-navigation navbar navbar-expand-sm">
             <div class="container d-flex justify-content-center">
                 <ul class="navbar-nav" style="justify-content: center;">
-                    <li class="nav-item" style="margin-right: 40px;">
-                        <!-- Increased space between items -->
-                        <a class="nav-link" href="#" style="text-decoration: none;">Home</a>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Index" style="text-decoration: none;">Home</a>
                     </li>
-                    <li class="nav-item" style="margin-right: 40px;">
-                        <!-- Increased space between items -->
-                        <a class="nav-link" href="#" style="text-decoration: none;">About Us</a>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/AboutUs" style="text-decoration: none;">About Us</a>
                     </li>
-                    <li class="nav-item dropdown" style="margin-right: 40px;">
-                        <!-- Increased space between items -->
+                    <li class="nav-item dropdown">                   
                         <a class="nav-link dropdown-toggle" href="#" id="makeupDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="text-decoration: none;">
                             Makeup
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="makeupDropdown">
-                        <li><a class="dropdown-item" href="#" style="text-decoration: none; color: #333;">All</a></li>
-                        <li><a class="dropdown-item" href="#" style="text-decoration: none; color: #333;">Lipsticks</a></li>
-                        <li><a class="dropdown-item" href="#" style="text-decoration: none; color: #333;">Foundation</a></li>
-                        <li><a class="dropdown-item" href="#" style="text-decoration: none; color: #333;">Concealer</a></li>
+                            <li><a class="dropdown-item" asp-page="/MakeupAll" style="text-decoration: none; color: #333;">All</a></li>
+                            <li><a class="dropdown-item" asp-page="/MakeupLipstick" style="text-decoration: none; color: #333;">Lipstick</a></li>
+                            <li><a class="dropdown-item" asp-page="/MakeupFoundation" style="text-decoration: none; color: #333;">Foundation</a></li>
+                            <li><a class="dropdown-item" asp-page="/MakeupConcealer" style="text-decoration: none; color: #333;">Concealer</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item dropdown" style="margin-right: 40px;">
-                        <!-- Increased space between items -->
+                    <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="skincareDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="text-decoration: none;">
                             Skincare
                         </a>
                        <ul class="dropdown-menu" aria-labelledby="skincareDropdown">
-                       <li><a class="dropdown-item" href="#" style="text-decoration: none; color: #333;">All</a></li>
-                       <li><a class="dropdown-item" href="#" style="text-decoration: none; color: #333;">Cleanser</a></li>
-                       <li><a class="dropdown-item" href="#" style="text-decoration: none; color: #333;">Moisturizer</a></li>
+                            <li><a class="dropdown-item" asp-page="/SkincareAll" style="text-decoration: none; color: #333;">All</a></li>
+                            <li><a class="dropdown-item" asp-page="/SkincareCleanser" style="text-decoration: none; color: #333;">Cleanser</a></li>
+                            <li><a class="dropdown-item" asp-page="/SkincareMoisturizer" style="text-decoration: none; color: #333;">Moisturizer</a></li>
                        </ul>
                     </li>
-                    <li class="nav-item" style="margin-right: 40px;">
-                        <!-- Increased space between items -->
-                        <a class="nav-link" href="#" style="text-decoration: none;">Contact</a>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Contact" style="text-decoration: none;">Contact</a>
                     </li>
                 </ul>
             </div>
@@ -101,11 +96,7 @@
                 <div class="col-sm">
                     <a class="text-white" asp-area="" asp-page="/Contact">Contact</a>
                 </div>
-                <div class="col-sm text-end">
-                    <a href="#" class="text-white">
-                        <i class="bi bi-instagram"></i>
-                    </a>
-                </div>
+                
             </div>
             <div class="text-center mt-3">
                 &copy; LuxeGlow

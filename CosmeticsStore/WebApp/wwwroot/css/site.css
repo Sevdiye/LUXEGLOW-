@@ -9,38 +9,32 @@ html {
 }
 
 body {
-    margin-bottom: 60px;
-    background-color: #fdf0e3; 
+    background-color: #fdf0e3;
+    height: auto;
+ 
 }
+
 .hero-banner {
-    width: 100vw; 
-    margin-left: calc(-50vw + 50%); /* Align the banner to start from the left edge */
-    overflow: hidden; 
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    overflow: hidden;
 }
 
     .hero-banner img {
-        width: 100%; /* Make the image fully responsive */
-        height: auto; /* Maintain aspect ratio */
+        width: 100%;
+        height: auto;
     }
-/* Top Bar (Logo, Search, Login, Cart) */
+
+
+/* Header upper (Logo, Search, Login, Cart) */
 .top-bar {
-    display: flex; 
+    display: flex;
     align-items: center;
     padding: 0px 40px;
-    background-color: #ffcc99; 
+    background-color: #fec6c5;
 }
 
-    .top-bar .navbar-brand {
-        color: #fff;
-        font-size: 24px;
-        font-weight: bold;
-        text-transform: uppercase;
-    }
-
-        .top-bar .navbar-brand img {
-            height: 45px;
-            width: auto;
-        }
+  /*Search*/
 
     .top-bar .search-bar {
         flex-grow: 4;
@@ -52,25 +46,24 @@ body {
     }
 
         .top-bar .search-bar input {
-            width: 200px; /* Increased width */
-            padding: 10px 25px; /* Increased padding */
+            width: 300px;
+            padding: 10px 25px;
             border-radius: 20px;
             border: 1px solid #ccc;
-            font-size: 14px;
+            font-size: 17px;
         }
 
     .top-bar .search-btn {
-        margin-left: 5px;
-        padding: 3px 8px;
-        background-color: #ff5733;
+        margin-left: 17px;
+        padding: 10px;
+        background-color: #f181a3;
         color: white;
         border: none;
         border-radius: 5px;
+        font-size: 17px;
     }
 
-    .top-bar .search-bar button:hover {
-        background-color: #cc4526;
-    }
+    /*Login*/
 
     .top-bar .navbar-icons {
         display: flex;
@@ -79,37 +72,30 @@ body {
 
         .top-bar .navbar-icons a {
             color: #fff;
-            font-size: 14px;
-            margin-left: 10px;
+            text-decoration: none;
             text-transform: uppercase;
         }
 
-            .top-bar .navbar-icons a:hover {
-                color: #d1d1d1;
-            }
-
+        /*Cart*/
         .top-bar .navbar-icons img {
             height: 25px;
+            font-size: 17px;
             width: auto;
+            margin-left: 30px;
         }
-
-.dropdown-menu .dropdown-item {
-    color: #333; /* Darker text color */
-}
 
 /* Main Navigation (Pages) */
 .main-navigation {
-    background-color: #ffcc99; /* Peachy color for main navigation */
+    background-color: #fec6c5;
     padding: 5px 0;
 }
-
 
     .main-navigation .nav-link {
         color: #fff;
         font-size: 16px;
         text-transform: uppercase;
-      
-        margin-right: 120px
+        margin-right: 120px;
+        font-size: 23px;
     }
 
         .main-navigation .nav-link:hover {
@@ -117,13 +103,13 @@ body {
             border-radius: 5px;
         }
 
-
-
 /* Footer Styles */
 .footer {
-    background-color: #ffcc99; /* Peachy footer */
+    background-color: #ffcc99;
     color: white;
     padding: 20px 0;
+    position: relative;
+    margin-top: 20px;
 }
 
     .footer a {
@@ -147,10 +133,6 @@ body {
             color: #fff;
         }
 
-    .footer .bi-instagram {
-        font-size: 1.5rem;
-    }
-
 /* Button focus and form styles */
 .btn:focus,
 .btn:active:focus,
@@ -160,7 +142,7 @@ body {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-/* Adjustments for better page alignment */
+
 html {
     position: relative;
     min-height: 100%;
@@ -169,4 +151,22 @@ html {
 footer {
     margin-top: auto;
     padding: 10px 0;
+}
+
+.our-history h2 {
+    font-size: 32px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+.our-history p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.our-history img {
+
+    height: 500px;
+  
+   
 }
