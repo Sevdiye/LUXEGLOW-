@@ -1,4 +1,4 @@
-﻿namespace DataAcceessLayer
+﻿namespace Manager
 {
     public class Class1
     {
