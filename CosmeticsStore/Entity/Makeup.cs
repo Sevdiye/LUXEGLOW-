@@ -6,7 +6,23 @@ using System.Threading.Tasks;
 
 namespace Entity
 {
-    internal class Makeup
+    public class Makeup: Product
     {
+        private FinishType finishType;
+        private Coverage coverage;
+        private string color;
+
+
+        public FinishType FinishType => finishType;
+        public Coverage Coverage => coverage;
+        public string Color => color;
+
+        public Makeup(int id, string name, decimal price, string description, string color, FinishType finishType, Coverage coverage)
+            : base(id, name, price, description)
+        {
+            this.color = color;
+            this.finishType = finishType;
+            this.coverage = coverage;
+        }
     }
 }

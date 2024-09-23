@@ -6,7 +6,29 @@ using System.Threading.Tasks;
 
 namespace Entity
 {
-    internal class Order
+    public class Order
     {
+        private int id;
+        private User user;
+        private DateTime orderDate;
+        private OrderStatus status;
+        private decimal totalAmount;
+        private List<Item> orderItems;
+
+        public int Id => id;
+        public User User => user;
+        public DateTime OrderDate => orderDate;
+        public OrderStatus Status => status;
+        public decimal TotalAmount => totalAmount;
+
+        public Order(int id, User user, DateTime orderDate, decimal totalAmount, OrderStatus status)
+        {
+            this.id = id;
+            this.user = user;
+            this.orderDate = orderDate;
+            this.totalAmount = totalAmount;
+            this.status = status;
+            this.orderItems = new List<Item>(); 
+        }
     }
 }
