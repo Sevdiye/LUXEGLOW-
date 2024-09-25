@@ -12,7 +12,6 @@ namespace Entity
         private Coverage coverage;
         private string color;
 
-
         public FinishType FinishType => finishType;
         public Coverage Coverage => coverage;
         public string Color => color;

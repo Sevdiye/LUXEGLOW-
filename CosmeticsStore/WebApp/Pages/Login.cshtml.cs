@@ -11,9 +11,13 @@ namespace WebApp.Pages
     {
         [BindProperty]
         public LoginDTO Login { get; set; }
+
         public void OnGet()
         {
         }
-
+        public void OnPost()
+        {
+         
+        }
     }
 }

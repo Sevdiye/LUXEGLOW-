@@ -34,7 +34,7 @@ body {
     background-color: #fec6c5;
 }
 
-  /*Search*/
+
 
     .top-bar .search-bar {
         flex-grow: 4;
@@ -63,7 +63,7 @@ body {
         font-size: 17px;
     }
 
-    /*Login*/
+
 
     .top-bar .navbar-icons {
         display: flex;
@@ -76,7 +76,7 @@ body {
             text-transform: uppercase;
         }
 
-        /*Cart*/
+      
         .top-bar .navbar-icons img {
             height: 25px;
             font-size: 17px;
@@ -84,7 +84,8 @@ body {
             margin-left: 30px;
         }
 
-/* Main Navigation (Pages) */
+/* Header upper (Pages) */
+
 .main-navigation {
     background-color: #fec6c5;
     padding: 5px 0;
@@ -103,7 +104,10 @@ body {
             border-radius: 5px;
         }
 
-/* Footer Styles */
+
+
+
+
 .footer {
     background-color: #ffcc99;
     color: white;
@@ -133,7 +137,6 @@ body {
             color: #fff;
         }
 
-/* Button focus and form styles */
 .btn:focus,
 .btn:active:focus,
 .btn-link.nav-link:focus,

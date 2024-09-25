@@ -1,18 +1,20 @@
 ﻿@page
 @model WebApp.Pages.LoginModel
 @{
+}
+
     <div class="login-page-wrapper">
         <div class="login-form-container">
             <h2 class="form-title">Login</h2>
             <form method="post" class="styled-login-form">
                 <div class="form-group">
                     <label for="emailAddress">Email Address</label>
-                    <input type="email" id="emailAddress" name="EmailAddress" asp-for="Login.EmailAddress" required>
+                    <input type="email" id="emailAddress" name="EmailAddress" asp-for="Login.EmailAddress">
                     <span asp-validation-for="Login.EmailAddress"></span>
                 </div>
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="Password" asp-for="Login.Password" required>
+                    <input type="password" id="password" name="Password" asp-for="Login.Password">
                     <span asp-validation-for="Login.Password"></span>
                 </div>
                 <div class="form-group">
@@ -24,4 +26,5 @@
             </form>
         </div>
     </div>
-}
+
+<partial name="_ValidationScriptsPartial" />

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Manager
 {
-    class CategotyManager
+    public class CategotyManager
     {
     }
 }
