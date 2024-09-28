@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DataAcceessLayer
 {
-    public class UserDAO
+    public class UserDAO: DatabaseConnection
     {
     }
 }

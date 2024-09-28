@@ -16,7 +16,14 @@ namespace DesktopApp
         {
             InitializeComponent();
         }
-
+        public void AddControls(ProductPage f)
+        {
+            panelCentral.Controls.Clear();
+            f.Dock= DockStyle.Fill; 
+            f.TopLevel = false;
+            panelCentral.Controls.Add(f);
+            f.Show();
+        }
         private void HomePage_Load(object sender, EventArgs e)
         {
 
@@ -25,6 +32,11 @@ namespace DesktopApp
         private void btnCloseApp_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnProductPage_Click(object sender, EventArgs e)
+        {
+            AddControls(new ProductPage());
         }
     }
 }

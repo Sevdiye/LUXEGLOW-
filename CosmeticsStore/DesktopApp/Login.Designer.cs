@@ -45,7 +45,7 @@
             loginBtn.FlatStyle = FlatStyle.Flat;
             loginBtn.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             loginBtn.ForeColor = Color.Snow;
-            loginBtn.Location = new Point(567, 783);
+            loginBtn.Location = new Point(779, 906);
             loginBtn.Margin = new Padding(2);
             loginBtn.Name = "loginBtn";
             loginBtn.Size = new Size(187, 43);
@@ -59,7 +59,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Arial", 18F, FontStyle.Bold);
             label1.ForeColor = Color.IndianRed;
-            label1.Location = new Point(620, 191);
+            label1.Location = new Point(835, 278);
             label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
             label1.Size = new Size(95, 35);
@@ -70,7 +70,7 @@
             // 
             passwordThx.BackColor = Color.FromArgb(255, 192, 192);
             passwordThx.Font = new Font("Segoe UI", 12F);
-            passwordThx.Location = new Point(476, 683);
+            passwordThx.Location = new Point(686, 788);
             passwordThx.Margin = new Padding(2);
             passwordThx.Name = "passwordThx";
             passwordThx.PasswordChar = '*';
@@ -82,7 +82,7 @@
             // 
             emailTxb.BackColor = Color.FromArgb(255, 192, 192);
             emailTxb.Font = new Font("Segoe UI", 12F);
-            emailTxb.Location = new Point(476, 598);
+            emailTxb.Location = new Point(686, 703);
             emailTxb.Margin = new Padding(2);
             emailTxb.Name = "emailTxb";
             emailTxb.PlaceholderText = "Email...";
@@ -94,7 +94,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Arial", 25F, FontStyle.Bold);
             label2.ForeColor = Color.IndianRed;
-            label2.Location = new Point(443, 87);
+            label2.Location = new Point(686, 130);
             label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
             label2.Size = new Size(470, 49);
@@ -104,7 +104,7 @@
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(419, 191);
+            pictureBox1.Location = new Point(640, 278);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(460, 364);
             pictureBox1.TabIndex = 10;
@@ -116,7 +116,7 @@
             btnExit.BackColor = Color.LightCoral;
             btnExit.Font = new Font("Segoe UI", 20F);
             btnExit.ForeColor = Color.Maroon;
-            btnExit.Location = new Point(1487, 30);
+            btnExit.Location = new Point(1769, 39);
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(70, 63);
             btnExit.TabIndex = 11;
@@ -129,7 +129,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
-            ClientSize = new Size(1600, 900);
+            ClientSize = new Size(1875, 1033);
             Controls.Add(btnExit);
             Controls.Add(label2);
             Controls.Add(loginBtn);
@@ -141,6 +141,7 @@
             Name = "Login";
             ShowIcon = false;
             Text = "Login";
+            WindowState = FormWindowState.Maximized;
             Load += Login_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);

@@ -8,7 +8,6 @@ namespace DTO
 {
     public class RegistrationDTO
     {
-        public int Id { get; set; }
 
         [Required(ErrorMessage = "Please input your first name")]
         public string FirstName { get; set; }

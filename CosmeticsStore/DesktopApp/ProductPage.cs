@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace DesktopApp
 {
-    public partial class Product : Form
+    public partial class ProductPage : Form
     {
-        public Product()
+        public ProductPage()
         {
             InitializeComponent();
         }
