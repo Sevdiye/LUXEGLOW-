@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Manager
+namespace DataAcceessLayer
 {
-    public class CategotyManager
+    public class OrderItemDAO : DatabaseConnection
     {
     }
 }

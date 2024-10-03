@@ -31,7 +31,6 @@
             label1 = new Label();
             panel1 = new Panel();
             pictureBox1 = new PictureBox();
-            btnAddNewProduct = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -49,7 +48,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.Gray;
+            panel1.BackColor = Color.DarkGray;
             panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(label1);
             panel1.Location = new Point(0, 0);
@@ -65,25 +64,12 @@
             pictureBox1.TabIndex = 2;
             pictureBox1.TabStop = false;
             // 
-            // btnAddNewProduct
-            // 
-            btnAddNewProduct.BackColor = Color.Brown;
-            btnAddNewProduct.Font = new Font("Segoe UI", 20F);
-            btnAddNewProduct.ForeColor = Color.White;
-            btnAddNewProduct.Location = new Point(510, 237);
-            btnAddNewProduct.Name = "btnAddNewProduct";
-            btnAddNewProduct.Size = new Size(70, 68);
-            btnAddNewProduct.TabIndex = 2;
-            btnAddNewProduct.Text = "+";
-            btnAddNewProduct.UseVisualStyleBackColor = false;
-            // 
             // ProductPage
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
             ClientSize = new Size(1718, 1077);
-            Controls.Add(btnAddNewProduct);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "ProductPage";
@@ -100,6 +86,5 @@
         private Label label1;
         private Panel panel1;
         private PictureBox pictureBox1;
-        private Button btnAddNewProduct;
     }
 }

@@ -1,4 +1,7 @@
-﻿namespace Entity
+﻿using System.Security.Cryptography;
+using System.Text;
+
+namespace Entity
 {
     public class User
     {
@@ -8,6 +11,7 @@
         private string phoneNumber;
         private string email;
         private string password;
+        private byte[] passwordSalt;
         private string address;
         private UserRole userRole;
 
@@ -17,11 +21,12 @@
         public string PhoneNumber => phoneNumber;
         public string Email => email;
         public string Password => password;
+        public byte[] PasswordSalt => passwordSalt;
         public string Address => address;
         public UserRole UserRole => userRole;
 
     
-        public User(int id, string firstName, string lastName, string phoneNumber, string email, string password, string address, UserRole userRole)
+        public User(int id, string firstName, string lastName, string phoneNumber, string email, string password, byte[] passwordSalt, string address, UserRole userRole)
         {
             this.id = id;
             this.firstName = firstName;
@@ -29,8 +34,48 @@
             this.phoneNumber = phoneNumber;
             this.email = email;
             this.password = password;
+            this.passwordSalt = passwordSalt;
             this.address = address;
             this.userRole = userRole;
+        }
+
+        public User() { }
+
+        public bool ChangePassword(string oldPassword, string newPassword)
+        {
+            if (IsPassCorrect(oldPassword))
+            {
+                this.passwordSalt = GenerateSalt();
+                this.password = HashPassword(newPassword, this.PasswordSalt);
+                return true;
+            }
+            return false;
+        }
+
+        public static byte[] GenerateSalt(int length = 32)
+        {
+            byte[] salt = new byte[length];
+            using (var rng = new RNGCryptoServiceProvider())
+            {
+                rng.GetBytes(salt);
+            }
+            return salt;
+        }
+
+        public static string HashPassword(string password, byte[] salt)
+        {
+            byte[] saltedPassword = Encoding.UTF8.GetBytes(password).Concat(salt).ToArray();
+
+            using (var sha256 = SHA256.Create())
+            {
+                byte[] hashedPassword = sha256.ComputeHash(saltedPassword);
+                return BitConverter.ToString(hashedPassword).Replace("-", "").ToLower();
+            }
+        }
+
+        public bool IsPassCorrect(string inputPass)
+        {
+            return HashPassword(inputPass, this.PasswordSalt) == this.Password;
         }
     }
 }

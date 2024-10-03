@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Manager
 {
-    internal class ProductManager
+    public class ProductManager
     {
     }
 }

@@ -13,7 +13,7 @@ namespace Entity
         private DateTime orderDate;
         private OrderStatus status;
         private decimal totalAmount;
-        private List<Item> orderItems;
+        private List<OrderItem> orderItems;
 
         public int Id => id;
         public User User => user;
@@ -28,7 +28,7 @@ namespace Entity
             this.orderDate = orderDate;
             this.totalAmount = totalAmount;
             this.status = status;
-            this.orderItems = new List<Item>(); 
+            this.orderItems = new List<OrderItem>(); 
         }
     }
 }

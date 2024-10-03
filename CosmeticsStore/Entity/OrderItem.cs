@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Entity
 {
-    internal class Item
+    public class OrderItem
     {
         private int id; 
         private int quantity;
@@ -17,9 +17,8 @@ namespace Entity
         public Product Product => product;
 
         
-        public Item(int id, Product product, int quantity)
+        public OrderItem(Product product, int quantity)
         {
-            this.id = id;
             this.product = product;
             this.quantity = quantity;
         }

@@ -1,0 +1,12 @@
+﻿using Entity;
+
+namespace DataAcceessLayer
+{
+    public interface ICategoryDAO
+    {
+        void AddCategory(Category category);
+        void DeleteCategory(int categoryId);
+        List<Category> GetAllCategories();
+        void UpdateCategory(Category category);
+    }
+}
