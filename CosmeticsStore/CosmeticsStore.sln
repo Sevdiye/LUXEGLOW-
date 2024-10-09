@@ -15,6 +15,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Models", "DTO\Models.csproj
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DesktopApp", "DesktopApp\DesktopApp.csproj", "{5CD6918F-4BBE-460F-8070-4E9D3B4462CA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTests", "UnitTests\UnitTests.csproj", "{37492BA7-1CAC-4032-86FD-CEC959882C16}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +47,10 @@ Global
 		{5CD6918F-4BBE-460F-8070-4E9D3B4462CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5CD6918F-4BBE-460F-8070-4E9D3B4462CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5CD6918F-4BBE-460F-8070-4E9D3B4462CA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{37492BA7-1CAC-4032-86FD-CEC959882C16}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37492BA7-1CAC-4032-86FD-CEC959882C16}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37492BA7-1CAC-4032-86FD-CEC959882C16}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37492BA7-1CAC-4032-86FD-CEC959882C16}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

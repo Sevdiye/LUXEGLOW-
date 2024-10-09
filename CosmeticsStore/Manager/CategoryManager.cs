@@ -20,25 +20,25 @@ namespace Manager
         
         public void AddCategory(Category category)
         {
-            categoryDAO.AddCategory(category);
+            this.categoryDAO.AddCategory(category);
         }
 
        
         public void UpdateCategory(Category category)
         {
-            categoryDAO.UpdateCategory(category);
+            this.categoryDAO.UpdateCategory(category);
         }
 
         
         public void DeleteCategory(int categoryId)
         {
-            categoryDAO.DeleteCategory(categoryId);
+            this.categoryDAO.DeleteCategory(categoryId);
         }
 
         
         public List<Category> GetAllCategories()
         {
-            return categoryDAO.GetAllCategories();
+            return this.categoryDAO.GetAllCategories();
         }
     }
 }
