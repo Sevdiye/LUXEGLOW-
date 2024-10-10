@@ -1,4 +1,46 @@
 ﻿@page
 @model WebApp.Pages.ContactModel
 @{
+    ViewData["Title"] = "Contact";
 }
+
+<div class="contact-container my-5">
+    <h1 class="text-center">Contact Us</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h2>Our Address</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2422.758632606497!2d5.465348215667858!3d51.44215657965087!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c7b14d107ee5ff%3A0x73c6e123433c45e8!2sRachelsmolen%201%2C%205612%20MA%20Eindhoven%2C%20Netherlands!5e0!3m2!1sen!2sus!4v1694532569180!5m2!1sen!2sus"
+                        width="100%"
+                        height="300"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h2>Contact Information</h2>
+            <p>
+                <strong>Address:</strong><br />
+                Rachelsmolen 1,<br />
+                5612 MA Eindhoven, Netherlands
+            </p>
+            <p>
+                <strong>Phone:</strong><br />
+                +31 6 1234 5678
+            </p>
+            <p>
+                <strong>Email:</strong><br />
+                <a href="mailto:luxeglow@outlook.com">luxeglow@outlook.com</a>
+            </p>
+            <h2>Working Hours</h2>
+            <p>
+                <strong>Monday - Friday:</strong> 10:00 - 17:00<br />
+                <strong>Saturday:</strong> 12:00 - 18:00
+            </p>
+        </div>
+    </div>
+</div>
