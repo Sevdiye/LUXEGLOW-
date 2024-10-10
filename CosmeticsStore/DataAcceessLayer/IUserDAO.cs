@@ -4,8 +4,9 @@ namespace DataAcceessLayer
 {
     public interface IUserDAO
     {
-        void AddUser(User user);
-        List<User> GetAllUsers();
-        void UpdateUser(User user);
+        void AddUser(UserEntity user);
+        void UpdateUser(UserEntity user);
+        List<UserEntity> GetAllUsers();
+        UserEntity GetUserByEmail(string email);
     }
 }

@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Entity
 {
-    public class User
+    public class UserEntity
     {
         private int id;
         private string firstName;
@@ -26,7 +26,7 @@ namespace Entity
         public UserRole UserRole => userRole;
 
     
-        public User(int id, string firstName, string lastName, string phoneNumber, string email, string password, byte[] passwordSalt, string address, UserRole userRole)
+        public UserEntity(int id, string firstName, string lastName, string phoneNumber, string email, string password, byte[] passwordSalt, string address, UserRole userRole)
         {
             this.id = id;
             this.firstName = firstName;
@@ -38,8 +38,8 @@ namespace Entity
             this.address = address;
             this.userRole = userRole;
         }
-
-        public User() { }
+        public UserEntity() { }
+        
 
         public bool ChangePassword(string oldPassword, string newPassword)
         {

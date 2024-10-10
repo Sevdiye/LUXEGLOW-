@@ -10,13 +10,12 @@ namespace Manager
 {
     public class CategoryManager
     {
-        private readonly ICategoryDAO categoryDAO;
+        private ICategoryDAO categoryDAO;
 
         public CategoryManager()
         {
             this.categoryDAO = new CategoryDAO();
         }
-
         
         public void AddCategory(Category category)
         {

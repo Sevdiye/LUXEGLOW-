@@ -19,8 +19,7 @@ namespace Entity
         public Category(int id, string name)
         {
             this.id = id;
-            this.name = name;
-          
+            this.name = name;     
         }
     }
 }

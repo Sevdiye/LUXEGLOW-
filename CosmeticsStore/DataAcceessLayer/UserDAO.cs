@@ -7,10 +7,10 @@ namespace DataAcceessLayer
 {
     public class UserDAO : DatabaseConnection, IUserDAO
     {
-        public void AddUser(User user)
+        public void AddUser(UserEntity user)
         {
-            string query = "INSERT INTO User (FirstName, LastName, PhoneNumber, Email, Password, PasswordSalt, Address, UserRole) " +
-                           "VALUES (@FirstName, @LastName, @PhoneNumber, @Email, @Password, @PasswordSalt, @Address, @UserRole)";
+            string query = "INSERT INTO [User] (first_name, last_name, phone_number, email, password_hash, password_salt, address, user_role) " +
+                   "VALUES (@FirstName, @LastName, @PhoneNumber, @Email, @PasswordHash, @PasswordSalt, @Address, @UserRole)";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -21,7 +21,7 @@ namespace DataAcceessLayer
                     command.Parameters.AddWithValue("@LastName", user.LastName);
                     command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
                     command.Parameters.AddWithValue("@Email", user.Email);
-                    command.Parameters.AddWithValue("@Password", user.Password);
+                    command.Parameters.AddWithValue("@PasswordHash", user.Password);
                     string saltString = Convert.ToBase64String(user.PasswordSalt);
                     command.Parameters.AddWithValue("@PasswordSalt", saltString);
                     command.Parameters.AddWithValue("@Address", user.Address);
@@ -31,11 +31,11 @@ namespace DataAcceessLayer
             }
         }
 
-        public void UpdateUser(User user)
+        public void UpdateUser(UserEntity user)
         {
-            string query = "UPDATE User SET FirstName = @FirstName, LastName = @LastName, PhoneNumber = @PhoneNumber, " +
-                           "Email = @Email, Password = @Password, PasswordSalt = @PasswordSalt, Address = @Address, UserRole = @UserRole " +
-                           "WHERE Id = @Id";
+            string query = "UPDATE [User] SET first_name = @FirstName, last_name = @LastName, phone_number = @PhoneNumber, " +
+                           "email = @Email, password_hash = @PasswordHash, password_salt = @PasswordSalt, address = @Address, " +
+                           "user_role = @UserRole WHERE id = @Id";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -47,25 +47,20 @@ namespace DataAcceessLayer
                     command.Parameters.AddWithValue("@LastName", user.LastName);
                     command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
                     command.Parameters.AddWithValue("@Email", user.Email);
-                    command.Parameters.AddWithValue("@Password", user.Password);
-                    command.Parameters.AddWithValue("@PasswordSalt", user.PasswordSalt);
+                    command.Parameters.AddWithValue("@PasswordHash", user.Password);
+                    string saltString = Convert.ToBase64String(user.PasswordSalt);
+                    command.Parameters.AddWithValue("@PasswordSalt", saltString);
                     command.Parameters.AddWithValue("@Address", user.Address);
                     command.Parameters.AddWithValue("@UserRole", (int)user.UserRole);
-
                     command.ExecuteNonQuery();
                 }
             }
         }
 
-
-
-
-
-
-        public List<User> GetAllUsers()
+        public List<UserEntity> GetAllUsers()
         {
-            List<User> users = new List<User>();
-            string query = "SELECT Id, FirstName, LastName, PhoneNumber, Email, Password, PasswordSalt, Address, UserRole FROM User";
+            List<UserEntity> users = new List<UserEntity>();
+            string query = "SELECT id, first_name, last_name, phone_number, email, password_hash, password_salt, address, user_role FROM [User]";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -76,16 +71,17 @@ namespace DataAcceessLayer
                     {
                         while (reader.Read())
                         {
-                            User user = new User(
-                                id: reader.GetInt32(0),
-                                firstName: reader.GetString(1),
-                                lastName: reader.GetString(2),
-                                phoneNumber: reader.GetString(3),
-                                email: reader.GetString(4),
-                                password: reader.GetString(5),
-                                passwordSalt: Convert.FromBase64String(reader["PasswordSalt"].ToString()),
-                                address: reader.GetString(7),
-                                userRole: (UserRole)reader.GetInt32(8)
+                            
+                            UserEntity user = new UserEntity(
+                                reader.GetInt32(0),                 
+                                reader.GetString(1),                
+                                reader.GetString(2),                
+                                reader.GetString(3),                
+                                reader.GetString(4),                
+                                reader.GetString(5),                
+                                Convert.FromBase64String(reader.GetString(6)), 
+                                reader.GetString(7),                
+                                (UserRole)reader.GetInt32(8)       
                             );
 
                             users.Add(user);
@@ -95,6 +91,43 @@ namespace DataAcceessLayer
             }
 
             return users;
+
+        }
+
+        public UserEntity GetUserByEmail(string email)
+        {
+            UserEntity user = null;
+            string query = "SELECT id, first_name, last_name, phone_number, email, password_hash, password_salt, address, user_role " +
+                           "FROM [User] WHERE email = @Email";
+
+            using (SqlConnection connection = GetConnection())
+            {
+                connection.Open();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Email", email);
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            // Create a new UserEntity using the constructor
+                            user = new UserEntity(
+                                reader.GetInt32(0),                 // Id
+                                reader.GetString(1),                // FirstName
+                                reader.GetString(2),                // LastName
+                                reader.GetString(3),                // PhoneNumber
+                                reader.GetString(4),                // Email
+                                reader.GetString(5),                // Password
+                                Convert.FromBase64String(reader.GetString(6)), // PasswordSalt
+                                reader.GetString(7),                // Address
+                                (UserRole)reader.GetInt32(8)       // UserRole
+                            );
+                        }
+                    }
+                }
+            }
+
+            return user;
         }
     }
 }

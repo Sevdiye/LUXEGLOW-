@@ -1,4 +1,6 @@
-﻿using System;
+﻿using DataAcceessLayer;
+using Entity;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,5 +10,36 @@ namespace Manager
 {
     public class UserManager
     {
+        private IUserDAO userDAO;
+
+        public UserManager()
+        {
+            this.userDAO = new UserDAO();
+        }
+        public void CreateCustomer(string firstName, string lastName, string phoneNumber, string email, string plainPassword, string address, UserRole userRole)
+        {
+            byte[] salt = UserEntity.GenerateSalt();
+            string hashedPassword = UserEntity.HashPassword(plainPassword, salt);
+
+            var newUser = new UserEntity(
+                id: 0,
+                firstName: firstName,
+                lastName: lastName,
+                phoneNumber: phoneNumber,
+                email: email,
+                password: hashedPassword,
+                passwordSalt: salt,
+                address: address,
+                userRole: userRole
+            );
+            this.AddUser(newUser);
+        }
+        
+
+
+        public void AddUser(UserEntity user)
+        {
+            this.userDAO.AddUser(user);
+        }
     }
 }

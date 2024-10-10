@@ -9,19 +9,19 @@ namespace Entity
     public class Order
     {
         private int id;
-        private User user;
+        private UserEntity user;
         private DateTime orderDate;
         private OrderStatus status;
         private decimal totalAmount;
         private List<OrderItem> orderItems;
 
         public int Id => id;
-        public User User => user;
+        public UserEntity User => user;
         public DateTime OrderDate => orderDate;
         public OrderStatus Status => status;
         public decimal TotalAmount => totalAmount;
 
-        public Order(int id, User user, DateTime orderDate, decimal totalAmount, OrderStatus status)
+        public Order(int id, UserEntity user, DateTime orderDate, decimal totalAmount, OrderStatus status)
         {
             this.id = id;
             this.user = user;

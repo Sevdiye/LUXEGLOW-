@@ -18,6 +18,8 @@ namespace Models
         [Required(ErrorMessage = "Please input email address")]
         [EmailAddress(ErrorMessage = "Invalid email address")]
         public string EmailAddress { get; set; }
+        [Required(ErrorMessage = "Please input phone number.")]
+        public string PhoneNumber { get; set; }
 
         [Required(ErrorMessage = "Please input password")]
         [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,}$",
@@ -27,8 +29,7 @@ namespace Models
         [Compare("Password", ErrorMessage = "Passwords do not match")]
         public string ConfirmPassword { get; set; }
 
-        [Required(ErrorMessage = "Please select your gender")]
-        public string Gender { get; set; }
+
 
         [Required(ErrorMessage = "Please input your address name")]
         public string Address { get; set; }
