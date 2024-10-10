@@ -10,7 +10,7 @@ namespace DataAcceessLayer
         public void AddUser(UserEntity user)
         {
             string query = "INSERT INTO [User] (first_name, last_name, phone_number, email, password_hash, password_salt, address, user_role) " +
-                   "VALUES (@FirstName, @LastName, @PhoneNumber, @Email, @PasswordHash, @PasswordSalt, @Address, @UserRole)";
+                           "VALUES (@FirstName, @LastName, @PhoneNumber, @Email, @PasswordHash, @PasswordSalt, @Address, @UserRole)";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -25,7 +25,7 @@ namespace DataAcceessLayer
                     string saltString = Convert.ToBase64String(user.PasswordSalt);
                     command.Parameters.AddWithValue("@PasswordSalt", saltString);
                     command.Parameters.AddWithValue("@Address", user.Address);
-                    command.Parameters.AddWithValue("@UserRole", (int)user.UserRole);
+                    command.Parameters.AddWithValue("@UserRole", user.UserRole.ToString()); // Store as string
                     command.ExecuteNonQuery();
                 }
             }
@@ -51,7 +51,7 @@ namespace DataAcceessLayer
                     string saltString = Convert.ToBase64String(user.PasswordSalt);
                     command.Parameters.AddWithValue("@PasswordSalt", saltString);
                     command.Parameters.AddWithValue("@Address", user.Address);
-                    command.Parameters.AddWithValue("@UserRole", (int)user.UserRole);
+                    command.Parameters.AddWithValue("@UserRole", user.UserRole.ToString()); 
                     command.ExecuteNonQuery();
                 }
             }
@@ -71,17 +71,16 @@ namespace DataAcceessLayer
                     {
                         while (reader.Read())
                         {
-                            
                             UserEntity user = new UserEntity(
-                                reader.GetInt32(0),                 
-                                reader.GetString(1),                
-                                reader.GetString(2),                
-                                reader.GetString(3),                
-                                reader.GetString(4),                
-                                reader.GetString(5),                
-                                Convert.FromBase64String(reader.GetString(6)), 
-                                reader.GetString(7),                
-                                (UserRole)reader.GetInt32(8)       
+                                reader.GetInt32(0),                                  // Id
+                                reader.GetString(1),                                 // FirstName
+                                reader.GetString(2),                                 // LastName
+                                reader.GetString(3),                                 // PhoneNumber
+                                reader.GetString(4),                                 // Email
+                                reader.GetString(5),                                 // Password
+                                Convert.FromBase64String(reader.GetString(6)),      // PasswordSalt
+                                reader.GetString(7),                                 // Address
+                                Enum.Parse<UserRole>(reader.GetString(8))           // UserRole
                             );
 
                             users.Add(user);
@@ -91,7 +90,6 @@ namespace DataAcceessLayer
             }
 
             return users;
-
         }
 
         public UserEntity GetUserByEmail(string email)
@@ -110,17 +108,16 @@ namespace DataAcceessLayer
                     {
                         if (reader.Read())
                         {
-                            // Create a new UserEntity using the constructor
                             user = new UserEntity(
-                                reader.GetInt32(0),                 // Id
-                                reader.GetString(1),                // FirstName
-                                reader.GetString(2),                // LastName
-                                reader.GetString(3),                // PhoneNumber
-                                reader.GetString(4),                // Email
-                                reader.GetString(5),                // Password
-                                Convert.FromBase64String(reader.GetString(6)), // PasswordSalt
-                                reader.GetString(7),                // Address
-                                (UserRole)reader.GetInt32(8)       // UserRole
+                                reader.GetInt32(0),                                  // Id
+                                reader.GetString(1),                                 // FirstName
+                                reader.GetString(2),                                 // LastName
+                                reader.GetString(3),                                 // PhoneNumber
+                                reader.GetString(4),                                 // Email
+                                reader.GetString(5),                                 // Password
+                                Convert.FromBase64String(reader.GetString(6)),      // PasswordSalt
+                                reader.GetString(7),                                 // Address
+                                Enum.Parse<UserRole>(reader.GetString(8))           // UserRole
                             );
                         }
                     }

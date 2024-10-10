@@ -34,12 +34,27 @@ namespace Manager
             );
             this.AddUser(newUser);
         }
-        
-
 
         public void AddUser(UserEntity user)
         {
             this.userDAO.AddUser(user);
+        }
+
+        public UserEntity FindUser(string emailAddress, string password)
+        {
+            UserEntity userEntity = userDAO.GetUserByEmail(emailAddress);
+            if (userEntity == null)
+            {
+                return null;
+            }
+
+
+            if (userEntity.IsPassCorrect(password))
+            {
+                return userEntity; 
+            }
+            return null;
+
         }
     }
 }

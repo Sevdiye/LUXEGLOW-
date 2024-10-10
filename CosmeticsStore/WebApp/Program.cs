@@ -18,6 +18,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
      
         options.LoginPath = new PathString("/Login");
+        options.LogoutPath = new PathString("/Logout");
         options.AccessDeniedPath = new PathString("/AccessDeniedPage");
        
     });
