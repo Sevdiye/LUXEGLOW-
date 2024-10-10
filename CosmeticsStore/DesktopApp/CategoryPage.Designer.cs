@@ -76,9 +76,9 @@
             btnAddNewProduct.BackColor = Color.PaleVioletRed;
             btnAddNewProduct.Font = new Font("Segoe UI", 14F);
             btnAddNewProduct.ForeColor = Color.White;
-            btnAddNewProduct.Location = new Point(1132, 271);
+            btnAddNewProduct.Location = new Point(1132, 321);
             btnAddNewProduct.Name = "btnAddNewProduct";
-            btnAddNewProduct.Size = new Size(238, 68);
+            btnAddNewProduct.Size = new Size(236, 68);
             btnAddNewProduct.TabIndex = 2;
             btnAddNewProduct.Text = "Add new category";
             btnAddNewProduct.UseVisualStyleBackColor = false;
@@ -90,14 +90,14 @@
             dataGridView1.Location = new Point(57, 248);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(852, 722);
+            dataGridView1.Size = new Size(962, 722);
             dataGridView1.TabIndex = 3;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 14F);
-            label2.Location = new Point(57, 176);
+            label2.Location = new Point(57, 201);
             label2.Name = "label2";
             label2.Size = new Size(157, 32);
             label2.TabIndex = 4;
@@ -109,7 +109,7 @@
             button1.BackColor = Color.PaleVioletRed;
             button1.Font = new Font("Segoe UI", 14F);
             button1.ForeColor = Color.White;
-            button1.Location = new Point(1132, 472);
+            button1.Location = new Point(1132, 512);
             button1.Name = "button1";
             button1.Size = new Size(238, 68);
             button1.TabIndex = 5;
@@ -122,7 +122,7 @@
             button2.BackColor = Color.PaleVioletRed;
             button2.Font = new Font("Segoe UI", 14F);
             button2.ForeColor = Color.White;
-            button2.Location = new Point(1132, 693);
+            button2.Location = new Point(1132, 725);
             button2.Name = "button2";
             button2.Size = new Size(238, 68);
             button2.TabIndex = 6;
@@ -133,10 +133,10 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F);
-            label3.Location = new Point(1132, 647);
+            label3.Font = new Font("Segoe UI", 8F);
+            label3.Location = new Point(1097, 819);
             label3.Name = "label3";
-            label3.Size = new Size(443, 28);
+            label3.Size = new Size(311, 19);
             label3.TabIndex = 7;
             label3.Text = "Select from table the category you want to delete";
             // 
@@ -148,8 +148,8 @@
             ClientSize = new Size(1602, 1096);
             Controls.Add(label3);
             Controls.Add(button2);
-            Controls.Add(button1);
             Controls.Add(btnAddNewProduct);
+            Controls.Add(button1);
             Controls.Add(label2);
             Controls.Add(dataGridView1);
             Controls.Add(panel1);

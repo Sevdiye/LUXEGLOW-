@@ -59,7 +59,7 @@ namespace DesktopApp
                 {
                     MessageBox.Show("Welcome, Admin!");
 
-                    HomePage mainForm = new HomePage();
+                    MainForm mainForm = new MainForm();
                     this.Hide();
                     mainForm.Show(); 
                 }
