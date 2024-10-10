@@ -16,6 +16,10 @@ namespace Manager
         {
             this.userDAO = new UserDAO();
         }
+        public void AddUser(UserEntity user)
+        {
+            this.userDAO.AddUser(user);
+        }
         public void CreateCustomer(string firstName, string lastName, string phoneNumber, string email, string plainPassword, string address, UserRole userRole)
         {
             byte[] salt = UserEntity.GenerateSalt();
@@ -34,11 +38,11 @@ namespace Manager
             );
             this.AddUser(newUser);
         }
-
-        public void AddUser(UserEntity user)
+        public void UpdateUser(UserEntity user)
         {
-            this.userDAO.AddUser(user);
+            this.userDAO.UpdateUser(user);
         }
+
 
         public UserEntity FindUser(string emailAddress, string password)
         {
@@ -57,4 +61,5 @@ namespace Manager
 
         }
     }
+
 }

@@ -37,6 +37,9 @@
                     <form asp-page-handler="Logout" method="post" asp-page="/Logout" class="logout-form">
                         <button type="submit" class="logout-button">Logout</button>
                     </form>
+                    <a asp-page="/Cart" class="ms-3">
+                        <img src="~/images/cart-icon.png" alt="Cart" style="height: 30px;" />
+                    </a>
 
                 }
                 else
@@ -53,10 +56,10 @@
                 }
 
                 <a asp-page="/Cart" class="ms-3">
-                    <img src="~/images/cart-icon.png" alt="Cart" style="height: 30px;" />
+                    @* <img src="~/images/cart-icon.png" alt="Cart" style="height: 30px;" /> *@
                 </a>
 
-                <a asp-page="/Cart" class="ms-3">
+                <a asp-page="/Profile" class="ms-3">
                     <img src="~/images/user.png" alt="MyProfile" style="height: 30px;" />
                 </a>
             </div>

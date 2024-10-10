@@ -46,7 +46,9 @@ namespace WebApp.Pages
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, userEntity.Email),
-                new Claim(ClaimTypes.Role, userEntity.UserRole.ToString()) 
+                new Claim(ClaimTypes.GivenName, userEntity.FirstName),
+                new Claim(ClaimTypes.Surname, userEntity.LastName),
+                new Claim(ClaimTypes.Role, userEntity.UserRole.ToString())
             };
 
        
