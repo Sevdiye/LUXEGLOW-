@@ -32,6 +32,7 @@
             pictureBox2 = new PictureBox();
             label1 = new Label();
             dataGridView1 = new DataGridView();
+            label2 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -69,11 +70,22 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(76, 184);
+            dataGridView1.Location = new Point(76, 231);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(962, 722);
+            dataGridView1.Size = new Size(1350, 675);
             dataGridView1.TabIndex = 8;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 14F);
+            label2.Location = new Point(76, 184);
+            label2.Name = "label2";
+            label2.Size = new Size(103, 32);
+            label2.TabIndex = 9;
+            label2.Text = "All users";
             // 
             // UsersPage
             // 
@@ -81,6 +93,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
             ClientSize = new Size(1715, 1049);
+            Controls.Add(label2);
             Controls.Add(dataGridView1);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
@@ -92,6 +105,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -100,5 +114,6 @@
         private PictureBox pictureBox2;
         private Label label1;
         private DataGridView dataGridView1;
+        private Label label2;
     }
 }

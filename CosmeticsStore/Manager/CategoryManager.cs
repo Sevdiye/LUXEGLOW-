@@ -39,5 +39,10 @@ namespace Manager
         {
             return this.categoryDAO.GetAllCategories();
         }
+        public Category GetCategoryById(int categoryId)
+        {
+            return this.categoryDAO.GetCategoryById(categoryId);
+        }
+
     }
 }

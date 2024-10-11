@@ -8,5 +8,6 @@ namespace DataAcceessLayer
         void DeleteCategory(int categoryId);
         List<Category> GetAllCategories();
         void UpdateCategory(Category category);
+        Category GetCategoryById(int categoryId);
     }
 }

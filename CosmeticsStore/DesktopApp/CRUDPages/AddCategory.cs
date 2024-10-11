@@ -34,19 +34,25 @@ namespace DesktopApp.CRUDPages
         private void btnAddNewProduct_Click(object sender, EventArgs e)
         {
 
-            string categoryName = txtNameCategory.Text.Trim();
+            string categoryName = txtNameCategory.Text;
+            string categoryType = cbbType.SelectedItem?.ToString();
 
 
             if (string.IsNullOrEmpty(categoryName))
             {
-                MessageBox.Show("Please enter a valid category name.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Please enter a category name", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
+            if (string.IsNullOrEmpty(categoryType))
+            {
+                MessageBox.Show("Please select a category type", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             try
             {
 
-                Category newCategory = new Category(0, categoryName);
+                Category newCategory = new Category(0, categoryName, categoryType);
 
                 categoryManager.AddCategory(newCategory);
 

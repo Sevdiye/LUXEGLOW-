@@ -1,4 +1,5 @@
-﻿using Manager;
+﻿using Entity;
+using Manager;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,7 +15,6 @@ namespace DesktopApp.CRUDPages
     public partial class EditCategory : Form
     {
         private CategoryManager categoryManager;
-
         public EditCategory(CategoryManager categoryManager)
         {
             InitializeComponent();
@@ -23,7 +23,6 @@ namespace DesktopApp.CRUDPages
             LoadCategoriesIntoComboBox();
         }
 
-        // Method to populate the ComboBox with category ID and Name
         private void LoadCategoriesIntoComboBox()
         {
             try
@@ -61,6 +60,7 @@ namespace DesktopApp.CRUDPages
         private const int WM_NCHITTEST = 0x84;
         private const int HT_CLIENT = 0x1;
         private const int HT_CAPTION = 0x2;
+
         private void btnUpdateProduct_Click(object sender, EventArgs e)
         {
             if (cbbUpdate.SelectedItem == null)
@@ -69,10 +69,9 @@ namespace DesktopApp.CRUDPages
                 return;
             }
 
-
             int categoryId = (int)((dynamic)cbbUpdate.SelectedItem).Value;
-            string newCategoryName = txtNameCategory.Text.Trim();
-
+            string newCategoryName = txtNameCategory.Text;
+            string newCategoryType = cbbType.SelectedItem?.ToString();
 
             if (string.IsNullOrEmpty(newCategoryName))
             {
@@ -80,18 +79,25 @@ namespace DesktopApp.CRUDPages
                 return;
             }
 
+            if (string.IsNullOrEmpty(newCategoryType))
+            {
+                MessageBox.Show("Please select a valid category type.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             try
             {
 
-                Entity.Category updatedCategory = new Entity.Category(categoryId, newCategoryName);
+                Category updatedCategory = new Category(categoryId, newCategoryName, newCategoryType);
+
 
                 categoryManager.UpdateCategory(updatedCategory);
 
                 MessageBox.Show("Category updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-
                 LoadCategoriesIntoComboBox();
                 txtNameCategory.Clear();
+                cbbType.SelectedIndex = -1;
             }
             catch (Exception ex)
             {
@@ -102,6 +108,32 @@ namespace DesktopApp.CRUDPages
         private void btnClosePage_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void cbbType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cbbUpdate_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbbUpdate.SelectedItem != null)
+            {
+                int selectedCategoryId = (int)((dynamic)cbbUpdate.SelectedItem).Value;
+                Category selectedCategory = categoryManager.GetCategoryById(selectedCategoryId);
+
+                if (selectedCategory != null)
+                {
+                    txtNameCategory.Text = selectedCategory.Name;
+
+                    // Check if the type exists in the cbbType items
+                    if (cbbType.Items.Contains(selectedCategory.Type))
+                    {
+                        cbbType.SelectedItem = selectedCategory.Type; // Set selected item based on type
+                    }
+
+                }
+            }
         }
     }
 

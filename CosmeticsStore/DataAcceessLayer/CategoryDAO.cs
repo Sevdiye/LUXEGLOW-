@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Entity;
 
 namespace DataAcceessLayer
@@ -12,7 +9,7 @@ namespace DataAcceessLayer
     {
         public void AddCategory(Category category)
         {
-            string query = "INSERT INTO Category (Name) VALUES (@Name)";
+            string query = "INSERT INTO Category (Name, Type) VALUES (@Name, @Type)";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -20,6 +17,7 @@ namespace DataAcceessLayer
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@Name", category.Name);
+                    command.Parameters.AddWithValue("@Type", category.Type);
                     command.ExecuteNonQuery();
                 }
             }
@@ -27,7 +25,7 @@ namespace DataAcceessLayer
 
         public void UpdateCategory(Category category)
         {
-            string query = "UPDATE Category SET Name = @Name WHERE Id = @Id";
+            string query = "UPDATE Category SET Name = @Name, Type = @Type WHERE Id = @Id";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -36,10 +34,12 @@ namespace DataAcceessLayer
                 {
                     command.Parameters.AddWithValue("@Id", category.Id);
                     command.Parameters.AddWithValue("@Name", category.Name);
+                    command.Parameters.AddWithValue("@Type", category.Type);
                     command.ExecuteNonQuery();
                 }
             }
         }
+
         public void DeleteCategory(int categoryId)
         {
             string query = "DELETE FROM Category WHERE Id = @Id";
@@ -54,10 +54,11 @@ namespace DataAcceessLayer
                 }
             }
         }
+
         public List<Category> GetAllCategories()
         {
             List<Category> categories = new List<Category>();
-            string query = "SELECT Id, Name FROM Category";
+            string query = "SELECT Id, Name, Type FROM Category";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -68,8 +69,12 @@ namespace DataAcceessLayer
                     {
                         while (reader.Read())
                         {
-                            // Use the constructor to initialize Category
-                            Category category = new Category(reader.GetInt32(0), reader.GetString(1));
+                           
+                            Category category = new Category(
+                                reader.GetInt32(0),   
+                                reader.GetString(1),  
+                                reader.GetString(2)   
+                            );
                             categories.Add(category);
                         }
                     }
@@ -78,7 +83,33 @@ namespace DataAcceessLayer
 
             return categories;
         }
+        public Category GetCategoryById(int categoryId)
+        {
+            string query = "SELECT Id, Name, Type FROM Category WHERE Id = @Id";
 
+            using (SqlConnection connection = GetConnection())
+            {
+                connection.Open();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", categoryId);
 
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            return new Category(
+                                reader.GetInt32(0),   // Id
+                                reader.GetString(1),  // Name
+                                reader.GetString(2)   // Type
+                            );
+                        }
+                    }
+                }
+            }
+
+            
+            return null;
+        }
     }
 }

@@ -33,6 +33,8 @@
             txtNameCategory = new TextBox();
             btnAddNewProduct = new Button();
             btnClosePage = new Button();
+            cbbType = new ComboBox();
+            label3 = new Label();
             SuspendLayout();
             // 
             // label1
@@ -70,7 +72,7 @@
             btnAddNewProduct.BackColor = Color.PaleVioletRed;
             btnAddNewProduct.Font = new Font("Segoe UI", 10F);
             btnAddNewProduct.ForeColor = Color.White;
-            btnAddNewProduct.Location = new Point(148, 248);
+            btnAddNewProduct.Location = new Point(146, 323);
             btnAddNewProduct.Name = "btnAddNewProduct";
             btnAddNewProduct.Size = new Size(209, 49);
             btnAddNewProduct.TabIndex = 4;
@@ -91,12 +93,34 @@
             btnClosePage.UseVisualStyleBackColor = false;
             btnClosePage.Click += btnClosePage_Click;
             // 
+            // cbbType
+            // 
+            cbbType.FormattingEnabled = true;
+            cbbType.Items.AddRange(new object[] { "Makeup", "Skincare" });
+            cbbType.Location = new Point(42, 251);
+            cbbType.Name = "cbbType";
+            cbbType.Size = new Size(374, 28);
+            cbbType.TabIndex = 6;
+            // 
+            // label3
+            // 
+            label3.AccessibleRole = AccessibleRole.ScrollBar;
+            label3.AutoSize = true;
+            label3.ForeColor = Color.DimGray;
+            label3.Location = new Point(42, 216);
+            label3.Name = "label3";
+            label3.Size = new Size(43, 20);
+            label3.TabIndex = 7;
+            label3.Text = "Type:";
+            // 
             // AddCategory
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gainsboro;
-            ClientSize = new Size(515, 324);
+            ClientSize = new Size(515, 400);
+            Controls.Add(label3);
+            Controls.Add(cbbType);
             Controls.Add(btnClosePage);
             Controls.Add(btnAddNewProduct);
             Controls.Add(txtNameCategory);
@@ -116,5 +140,7 @@
         private TextBox txtNameCategory;
         private Button btnAddNewProduct;
         private Button btnClosePage;
+        private ComboBox cbbType;
+        private Label label3;
     }
 }

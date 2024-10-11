@@ -34,14 +34,17 @@
             label2 = new Label();
             btnClosePage = new Button();
             label1 = new Label();
+            label3 = new Label();
+            cbbType = new ComboBox();
+            label4 = new Label();
             SuspendLayout();
             // 
             // btnUpdateProduct
             // 
-            btnUpdateProduct.BackColor = Color.LightGray;
+            btnUpdateProduct.BackColor = Color.PaleVioletRed;
             btnUpdateProduct.Font = new Font("Segoe UI", 10F);
-            btnUpdateProduct.ForeColor = Color.DimGray;
-            btnUpdateProduct.Location = new Point(193, 338);
+            btnUpdateProduct.ForeColor = Color.White;
+            btnUpdateProduct.Location = new Point(172, 409);
             btnUpdateProduct.Name = "btnUpdateProduct";
             btnUpdateProduct.Size = new Size(209, 49);
             btnUpdateProduct.TabIndex = 16;
@@ -52,14 +55,15 @@
             // cbbUpdate
             // 
             cbbUpdate.FormattingEnabled = true;
-            cbbUpdate.Location = new Point(92, 132);
+            cbbUpdate.Location = new Point(25, 154);
             cbbUpdate.Name = "cbbUpdate";
             cbbUpdate.Size = new Size(374, 28);
             cbbUpdate.TabIndex = 15;
+            cbbUpdate.SelectedIndexChanged += cbbUpdate_SelectedIndexChanged;
             // 
             // txtNameCategory
             // 
-            txtNameCategory.Location = new Point(92, 237);
+            txtNameCategory.Location = new Point(24, 236);
             txtNameCategory.Multiline = true;
             txtNameCategory.Name = "txtNameCategory";
             txtNameCategory.Size = new Size(374, 34);
@@ -69,7 +73,7 @@
             // 
             label2.AccessibleRole = AccessibleRole.ScrollBar;
             label2.AutoSize = true;
-            label2.Location = new Point(92, 205);
+            label2.Location = new Point(28, 203);
             label2.Name = "label2";
             label2.Size = new Size(134, 20);
             label2.TabIndex = 13;
@@ -80,7 +84,7 @@
             btnClosePage.BackColor = Color.DarkGray;
             btnClosePage.Font = new Font("Segoe UI", 10F);
             btnClosePage.ForeColor = Color.White;
-            btnClosePage.Location = new Point(517, 23);
+            btnClosePage.Location = new Point(491, 23);
             btnClosePage.Name = "btnClosePage";
             btnClosePage.Size = new Size(42, 37);
             btnClosePage.TabIndex = 12;
@@ -92,19 +96,52 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 25F, FontStyle.Bold);
-            label1.ForeColor = Color.WhiteSmoke;
+            label1.ForeColor = Color.PaleVioletRed;
             label1.Location = new Point(24, 23);
             label1.Name = "label1";
             label1.Size = new Size(295, 57);
             label1.TabIndex = 11;
             label1.Text = "Edit Category";
             // 
+            // label3
+            // 
+            label3.AccessibleRole = AccessibleRole.ScrollBar;
+            label3.AutoSize = true;
+            label3.Location = new Point(24, 115);
+            label3.Name = "label3";
+            label3.Size = new Size(114, 20);
+            label3.TabIndex = 17;
+            label3.Text = "Select category:";
+            // 
+            // cbbType
+            // 
+            cbbType.FormattingEnabled = true;
+            cbbType.Items.AddRange(new object[] { "Makeup", "Skincare" });
+            cbbType.Location = new Point(24, 342);
+            cbbType.Name = "cbbType";
+            cbbType.Size = new Size(374, 28);
+            cbbType.TabIndex = 18;
+            cbbType.SelectedIndexChanged += cbbType_SelectedIndexChanged;
+            // 
+            // label4
+            // 
+            label4.AccessibleRole = AccessibleRole.ScrollBar;
+            label4.AutoSize = true;
+            label4.Location = new Point(28, 303);
+            label4.Name = "label4";
+            label4.Size = new Size(99, 20);
+            label4.TabIndex = 19;
+            label4.Text = "Change type :";
+            // 
             // EditCategory
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.LightCoral;
-            ClientSize = new Size(599, 427);
+            BackColor = Color.Gainsboro;
+            ClientSize = new Size(553, 508);
+            Controls.Add(label4);
+            Controls.Add(cbbType);
+            Controls.Add(label3);
             Controls.Add(btnUpdateProduct);
             Controls.Add(cbbUpdate);
             Controls.Add(txtNameCategory);
@@ -126,5 +163,8 @@
         private Label label2;
         private Button btnClosePage;
         private Label label1;
+        private Label label3;
+        private ComboBox cbbType;
+        private Label label4;
     }
 }

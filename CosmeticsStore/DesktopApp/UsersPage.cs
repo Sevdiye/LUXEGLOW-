@@ -24,16 +24,15 @@ namespace DesktopApp
         {
             try
             {
-
-                List<Entity.UserEntity> users = userManager.GetAllUsers();
-
+                var users = userManager.GetAllUsers();
 
                 if (users != null && users.Count > 0)
                 {
-
                     dataGridView1.DataSource = users;
 
-
+                   
+                    dataGridView1.Columns["Password"].Visible = false;
+                    dataGridView1.Columns["PasswordSalt"].Visible = false;
                 }
                 else
                 {
@@ -42,10 +41,16 @@ namespace DesktopApp
             }
             catch (Exception ex)
             {
-                MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("An error occurred while loading users: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void UsersPage_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }
