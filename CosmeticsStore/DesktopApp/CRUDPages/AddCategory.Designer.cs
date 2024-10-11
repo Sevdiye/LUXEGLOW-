@@ -39,7 +39,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 25F, FontStyle.Bold);
-            label1.ForeColor = Color.IndianRed;
+            label1.ForeColor = Color.PaleVioletRed;
             label1.Location = new Point(42, 27);
             label1.Name = "label1";
             label1.Size = new Size(301, 57);
@@ -50,6 +50,7 @@
             // 
             label2.AccessibleRole = AccessibleRole.ScrollBar;
             label2.AutoSize = true;
+            label2.ForeColor = Color.DimGray;
             label2.Location = new Point(42, 128);
             label2.Name = "label2";
             label2.Size = new Size(52, 20);
@@ -66,9 +67,9 @@
             // 
             // btnAddNewProduct
             // 
-            btnAddNewProduct.BackColor = Color.IndianRed;
+            btnAddNewProduct.BackColor = Color.PaleVioletRed;
             btnAddNewProduct.Font = new Font("Segoe UI", 10F);
-            btnAddNewProduct.ForeColor = Color.WhiteSmoke;
+            btnAddNewProduct.ForeColor = Color.White;
             btnAddNewProduct.Location = new Point(148, 248);
             btnAddNewProduct.Name = "btnAddNewProduct";
             btnAddNewProduct.Size = new Size(209, 49);
@@ -94,7 +95,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.WhiteSmoke;
+            BackColor = Color.Gainsboro;
             ClientSize = new Size(515, 324);
             Controls.Add(btnClosePage);
             Controls.Add(btnAddNewProduct);

@@ -95,6 +95,11 @@ namespace DesktopApp
                 }
             }
         }
+
+        private void CategoryPage_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 

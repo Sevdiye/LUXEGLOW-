@@ -39,7 +39,6 @@
             panelLeft = new Panel();
             btnHomePage = new Button();
             panelCentral = new Panel();
-            label2 = new Label();
             panel1 = new Panel();
             pictureBox2 = new PictureBox();
             label1 = new Label();
@@ -65,7 +64,7 @@
             btnOrderPage.BackColor = Color.MistyRose;
             btnOrderPage.Font = new Font("Segoe UI", 14F);
             btnOrderPage.ForeColor = Color.Maroon;
-            btnOrderPage.Location = new Point(13, 587);
+            btnOrderPage.Location = new Point(11, 708);
             btnOrderPage.Name = "btnOrderPage";
             btnOrderPage.Size = new Size(178, 80);
             btnOrderPage.TabIndex = 14;
@@ -78,7 +77,7 @@
             btnProductPage.BackColor = Color.MistyRose;
             btnProductPage.Font = new Font("Segoe UI", 14F);
             btnProductPage.ForeColor = Color.DarkRed;
-            btnProductPage.Location = new Point(13, 350);
+            btnProductPage.Location = new Point(11, 338);
             btnProductPage.Name = "btnProductPage";
             btnProductPage.Size = new Size(178, 80);
             btnProductPage.TabIndex = 15;
@@ -91,7 +90,7 @@
             btnUserPage.BackColor = Color.MistyRose;
             btnUserPage.Font = new Font("Segoe UI", 14F);
             btnUserPage.ForeColor = Color.Maroon;
-            btnUserPage.Location = new Point(13, 464);
+            btnUserPage.Location = new Point(11, 572);
             btnUserPage.Name = "btnUserPage";
             btnUserPage.Size = new Size(178, 80);
             btnUserPage.TabIndex = 16;
@@ -124,13 +123,14 @@
             btnReviewPage.TabIndex = 17;
             btnReviewPage.Text = "Review";
             btnReviewPage.UseVisualStyleBackColor = false;
+            btnReviewPage.Click += btnReviewPage_Click;
             // 
             // btnCategoryPage
             // 
             btnCategoryPage.BackColor = Color.MistyRose;
             btnCategoryPage.Font = new Font("Segoe UI", 14F);
             btnCategoryPage.ForeColor = Color.Maroon;
-            btnCategoryPage.Location = new Point(12, 706);
+            btnCategoryPage.Location = new Point(13, 454);
             btnCategoryPage.Name = "btnCategoryPage";
             btnCategoryPage.Size = new Size(178, 80);
             btnCategoryPage.TabIndex = 18;
@@ -169,22 +169,12 @@
             // 
             // panelCentral
             // 
-            panelCentral.Controls.Add(label2);
             panelCentral.Controls.Add(panel1);
             panelCentral.Dock = DockStyle.Fill;
             panelCentral.Location = new Point(205, 0);
             panelCentral.Name = "panelCentral";
             panelCentral.Size = new Size(1672, 1077);
             panelCentral.TabIndex = 0;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(75, 179);
-            label2.Name = "label2";
-            label2.Size = new Size(47, 20);
-            label2.TabIndex = 3;
-            label2.Text = "home";
             // 
             // panel1
             // 
@@ -215,7 +205,7 @@
             label1.TabIndex = 0;
             label1.Text = "Home";
             // 
-            // HomePage
+            // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -225,14 +215,12 @@
             Controls.Add(pictureBox1);
             Controls.Add(panelLeft);
             FormBorderStyle = FormBorderStyle.None;
-            Name = "HomePage";
+            Name = "MainForm";
             Text = "5";
             WindowState = FormWindowState.Maximized;
-            Load += HomePage_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panelLeft.ResumeLayout(false);
             panelCentral.ResumeLayout(false);
-            panelCentral.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
@@ -253,6 +241,5 @@
         private Panel panel1;
         private PictureBox pictureBox2;
         private Label label1;
-        private Label label2;
     }
 }

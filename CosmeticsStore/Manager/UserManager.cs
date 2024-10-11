@@ -60,6 +60,10 @@ namespace Manager
             return null;
 
         }
+        public List<UserEntity> GetAllUsers()
+        {
+            return this.userDAO.GetAllUsers();
+        }
     }
 
 }

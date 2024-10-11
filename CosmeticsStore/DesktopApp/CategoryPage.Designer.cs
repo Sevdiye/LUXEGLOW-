@@ -145,7 +145,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
-            ClientSize = new Size(1602, 1096);
+            ClientSize = new Size(1733, 1096);
             Controls.Add(label3);
             Controls.Add(button2);
             Controls.Add(btnAddNewProduct);
@@ -156,6 +156,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "CategoryPage";
             Text = "CategoryPage";
+            Load += CategoryPage_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();

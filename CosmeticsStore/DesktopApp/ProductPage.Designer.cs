@@ -42,9 +42,9 @@
             label1.ForeColor = Color.White;
             label1.Location = new Point(247, 38);
             label1.Name = "label1";
-            label1.Size = new Size(199, 57);
+            label1.Size = new Size(181, 57);
             label1.TabIndex = 0;
-            label1.Text = "Products";
+            label1.Text = "Product";
             // 
             // panel1
             // 
