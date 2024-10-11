@@ -16,5 +16,10 @@ namespace DesktopApp.CRUDPages
         {
             InitializeComponent();
         }
+
+        private void btnClosePage_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
