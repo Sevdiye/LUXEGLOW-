@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             label3 = new Label();
-            cbbType = new ComboBox();
             btnClosePage = new Button();
             btnAddNewProduct = new Button();
             txtNameProduct = new TextBox();
@@ -42,6 +41,18 @@
             label7 = new Label();
             txtDescription = new TextBox();
             txtPrice = new TextBox();
+            radioButtonMakeup = new RadioButton();
+            radioButtonSkincare = new RadioButton();
+            lblColor = new Label();
+            lblFinishType = new Label();
+            lblCoverage = new Label();
+            txtColor = new TextBox();
+            comboBoxFinishType = new ComboBox();
+            comboBoxCoverage = new ComboBox();
+            lblSkinType = new Label();
+            comboBoxSkinType = new ComboBox();
+            lblHowToUse = new Label();
+            txtHowToUse = new TextBox();
             SuspendLayout();
             // 
             // label3
@@ -54,15 +65,6 @@
             label3.Size = new Size(43, 20);
             label3.TabIndex = 14;
             label3.Text = "Type:";
-            // 
-            // cbbType
-            // 
-            cbbType.FormattingEnabled = true;
-            cbbType.Items.AddRange(new object[] { "Makeup", "Skincare" });
-            cbbType.Location = new Point(39, 257);
-            cbbType.Name = "cbbType";
-            cbbType.Size = new Size(374, 28);
-            cbbType.TabIndex = 13;
             // 
             // btnClosePage
             // 
@@ -82,12 +84,13 @@
             btnAddNewProduct.BackColor = Color.PaleVioletRed;
             btnAddNewProduct.Font = new Font("Segoe UI", 10F);
             btnAddNewProduct.ForeColor = Color.White;
-            btnAddNewProduct.Location = new Point(141, 730);
+            btnAddNewProduct.Location = new Point(150, 924);
             btnAddNewProduct.Name = "btnAddNewProduct";
             btnAddNewProduct.Size = new Size(209, 49);
             btnAddNewProduct.TabIndex = 11;
             btnAddNewProduct.Text = "Add";
             btnAddNewProduct.UseVisualStyleBackColor = false;
+            btnAddNewProduct.Click += btnAddNewProduct_Click;
             // 
             // txtNameProduct
             // 
@@ -122,7 +125,6 @@
             // cbbCategory
             // 
             cbbCategory.FormattingEnabled = true;
-            cbbCategory.Items.AddRange(new object[] { "Makeup", "Skincare" });
             cbbCategory.Location = new Point(39, 359);
             cbbCategory.Name = "cbbCategory";
             cbbCategory.Size = new Size(374, 28);
@@ -174,7 +176,7 @@
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(39, 548);
+            txtDescription.Location = new Point(39, 566);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
             txtDescription.Size = new Size(407, 144);
@@ -187,12 +189,152 @@
             txtPrice.Size = new Size(125, 27);
             txtPrice.TabIndex = 21;
             // 
+            // radioButtonMakeup
+            // 
+            radioButtonMakeup.AutoSize = true;
+            radioButtonMakeup.Location = new Point(39, 267);
+            radioButtonMakeup.Name = "radioButtonMakeup";
+            radioButtonMakeup.Size = new Size(83, 24);
+            radioButtonMakeup.TabIndex = 22;
+            radioButtonMakeup.TabStop = true;
+            radioButtonMakeup.Text = "Makeup";
+            radioButtonMakeup.UseVisualStyleBackColor = true;
+            radioButtonMakeup.CheckedChanged += radioButtonMakeup_CheckedChanged;
+            // 
+            // radioButtonSkincare
+            // 
+            radioButtonSkincare.AutoSize = true;
+            radioButtonSkincare.Location = new Point(191, 267);
+            radioButtonSkincare.Name = "radioButtonSkincare";
+            radioButtonSkincare.Size = new Size(85, 24);
+            radioButtonSkincare.TabIndex = 23;
+            radioButtonSkincare.TabStop = true;
+            radioButtonSkincare.Text = "Skincare";
+            radioButtonSkincare.UseVisualStyleBackColor = true;
+            radioButtonSkincare.CheckedChanged += radioButtonSkincare_CheckedChanged;
+            // 
+            // lblColor
+            // 
+            lblColor.AccessibleRole = AccessibleRole.ScrollBar;
+            lblColor.AutoSize = true;
+            lblColor.ForeColor = Color.DimGray;
+            lblColor.Location = new Point(47, 747);
+            lblColor.Name = "lblColor";
+            lblColor.Size = new Size(48, 20);
+            lblColor.TabIndex = 24;
+            lblColor.Text = "Color:";
+            lblColor.Visible = false;
+            // 
+            // lblFinishType
+            // 
+            lblFinishType.AccessibleRole = AccessibleRole.ScrollBar;
+            lblFinishType.AutoSize = true;
+            lblFinishType.ForeColor = Color.DimGray;
+            lblFinishType.Location = new Point(47, 800);
+            lblFinishType.Name = "lblFinishType";
+            lblFinishType.Size = new Size(82, 20);
+            lblFinishType.TabIndex = 25;
+            lblFinishType.Text = "Finish type:";
+            lblFinishType.Visible = false;
+            // 
+            // lblCoverage
+            // 
+            lblCoverage.AccessibleRole = AccessibleRole.ScrollBar;
+            lblCoverage.AutoSize = true;
+            lblCoverage.ForeColor = Color.DimGray;
+            lblCoverage.Location = new Point(47, 854);
+            lblCoverage.Name = "lblCoverage";
+            lblCoverage.Size = new Size(75, 20);
+            lblCoverage.TabIndex = 26;
+            lblCoverage.Text = "Coverage:";
+            lblCoverage.Visible = false;
+            // 
+            // txtColor
+            // 
+            txtColor.Location = new Point(174, 740);
+            txtColor.Name = "txtColor";
+            txtColor.Size = new Size(125, 27);
+            txtColor.TabIndex = 27;
+            txtColor.Visible = false;
+            // 
+            // comboBoxFinishType
+            // 
+            comboBoxFinishType.FormattingEnabled = true;
+            comboBoxFinishType.Location = new Point(174, 797);
+            comboBoxFinishType.Name = "comboBoxFinishType";
+            comboBoxFinishType.Size = new Size(151, 28);
+            comboBoxFinishType.TabIndex = 28;
+            comboBoxFinishType.Visible = false;
+            // 
+            // comboBoxCoverage
+            // 
+            comboBoxCoverage.FormattingEnabled = true;
+            comboBoxCoverage.Location = new Point(174, 846);
+            comboBoxCoverage.Name = "comboBoxCoverage";
+            comboBoxCoverage.Size = new Size(151, 28);
+            comboBoxCoverage.TabIndex = 29;
+            comboBoxCoverage.Visible = false;
+            // 
+            // lblSkinType
+            // 
+            lblSkinType.AccessibleRole = AccessibleRole.ScrollBar;
+            lblSkinType.AutoSize = true;
+            lblSkinType.ForeColor = Color.DimGray;
+            lblSkinType.Location = new Point(47, 747);
+            lblSkinType.Name = "lblSkinType";
+            lblSkinType.Size = new Size(72, 20);
+            lblSkinType.TabIndex = 30;
+            lblSkinType.Text = "Skin type:";
+            lblSkinType.Visible = false;
+            // 
+            // comboBoxSkinType
+            // 
+            comboBoxSkinType.FormattingEnabled = true;
+            comboBoxSkinType.Location = new Point(174, 740);
+            comboBoxSkinType.Name = "comboBoxSkinType";
+            comboBoxSkinType.Size = new Size(151, 28);
+            comboBoxSkinType.TabIndex = 31;
+            comboBoxSkinType.Visible = false;
+            // 
+            // lblHowToUse
+            // 
+            lblHowToUse.AccessibleRole = AccessibleRole.ScrollBar;
+            lblHowToUse.AutoSize = true;
+            lblHowToUse.ForeColor = Color.DimGray;
+            lblHowToUse.Location = new Point(47, 805);
+            lblHowToUse.Name = "lblHowToUse";
+            lblHowToUse.Size = new Size(87, 20);
+            lblHowToUse.TabIndex = 32;
+            lblHowToUse.Text = "How to use:";
+            lblHowToUse.Visible = false;
+            // 
+            // txtHowToUse
+            // 
+            txtHowToUse.Location = new Point(174, 797);
+            txtHowToUse.Multiline = true;
+            txtHowToUse.Name = "txtHowToUse";
+            txtHowToUse.Size = new Size(272, 77);
+            txtHowToUse.TabIndex = 33;
+            txtHowToUse.Visible = false;
+            // 
             // AddProduct
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gainsboro;
-            ClientSize = new Size(512, 812);
+            ClientSize = new Size(512, 1028);
+            Controls.Add(txtHowToUse);
+            Controls.Add(lblHowToUse);
+            Controls.Add(comboBoxSkinType);
+            Controls.Add(lblSkinType);
+            Controls.Add(comboBoxCoverage);
+            Controls.Add(comboBoxFinishType);
+            Controls.Add(txtColor);
+            Controls.Add(lblCoverage);
+            Controls.Add(lblFinishType);
+            Controls.Add(lblColor);
+            Controls.Add(radioButtonSkincare);
+            Controls.Add(radioButtonMakeup);
             Controls.Add(txtPrice);
             Controls.Add(txtDescription);
             Controls.Add(label7);
@@ -201,7 +343,6 @@
             Controls.Add(label4);
             Controls.Add(cbbCategory);
             Controls.Add(label3);
-            Controls.Add(cbbType);
             Controls.Add(btnClosePage);
             Controls.Add(btnAddNewProduct);
             Controls.Add(txtNameProduct);
@@ -217,7 +358,6 @@
         #endregion
 
         private Label label3;
-        private ComboBox cbbType;
         private Button btnClosePage;
         private Button btnAddNewProduct;
         private TextBox txtNameProduct;
@@ -230,5 +370,17 @@
         private Label label7;
         private TextBox txtDescription;
         private TextBox txtPrice;
+        private RadioButton radioButtonMakeup;
+        private RadioButton radioButtonSkincare;
+        private Label lblColor;
+        private Label lblFinishType;
+        private Label lblCoverage;
+        private TextBox txtColor;
+        private ComboBox comboBoxFinishType;
+        private ComboBox comboBoxCoverage;
+        private Label lblSkinType;
+        private ComboBox comboBoxSkinType;
+        private Label lblHowToUse;
+        private TextBox txtHowToUse;
     }
 }

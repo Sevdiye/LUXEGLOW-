@@ -1,4 +1,6 @@
-﻿using Manager;
+﻿using Entity;
+using Manager;
+using Microsoft.VisualBasic.ApplicationServices;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -25,23 +27,26 @@ namespace DesktopApp
             try
             {
                 var users = userManager.GetAllUsers();
-
-                if (users != null && users.Count > 0)
-                {
-                    dataGridView1.DataSource = users;
-
-                   
-                    dataGridView1.Columns["Password"].Visible = false;
-                    dataGridView1.Columns["PasswordSalt"].Visible = false;
-                }
-                else
-                {
-                    MessageBox.Show("No users found.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                BindUsersToGrid(users);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("An error occurred while loading users: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void BindUsersToGrid(List<UserEntity> users)
+        {
+            if (users != null && users.Count > 0)
+            {
+                dataGridView1.DataSource = users; 
+
+                dataGridView1.Columns["Password"].Visible = false; 
+                dataGridView1.Columns["PasswordSalt"].Visible = false; 
+            }
+            else
+            {
+                MessageBox.Show("No users found.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -54,5 +59,42 @@ namespace DesktopApp
         {
 
         }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            string searchTerm = txtSearch.Text.Trim();
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                SearchUsers(searchTerm);
+            }
+            else
+            {
+                LoadIntoGrid(); 
+            }
+
+        }
+        private void SearchUsers(string searchTerm)
+        {
+            try
+            {
+                var allUsers = userManager.GetAllUsers(); 
+              
+                var filteredUsers = allUsers
+                    .Where(u => u.FirstName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                                u.LastName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                                u.Email.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                                u.PhoneNumber.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                                u.Address.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                BindUsersToGrid(filteredUsers);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while searching users: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
     }
 }

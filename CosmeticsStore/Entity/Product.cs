@@ -12,18 +12,27 @@ namespace Entity
         private string name;
         private decimal price;
         private string description;
+        private Category category;
+        private int quantity;
+        private string type;
 
         public int Id => id;
         public string Name => name;
         public decimal Price => price;
         public string Description => description;
-
-        public Product(int id, string name, decimal price, string description)
+        public Category Category => category;
+        public int Quantity => quantity;
+        public string Type => type;
+        
+        public Product(int id, string name, decimal price, string description, Category category, int quantity, string type)
         {
             this.id = id;
             this.name = name;
             this.price = price;
             this.description = description;
+            this.category = category;
+            this.quantity = quantity;
+            this.type = type;
         }    
         public decimal CalculateShippingCost()
         {
