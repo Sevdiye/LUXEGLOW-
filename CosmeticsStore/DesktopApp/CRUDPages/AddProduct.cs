@@ -9,17 +9,22 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace DesktopApp.CRUDPages
 {
     public partial class AddProduct : Form
     {
         private ProductManager productManager;
-        public AddProduct(ProductManager productManager)
+        private CategoryManager categoryManager;
+        public AddProduct(ProductManager productManager, CategoryManager categoryManager)
         {
             InitializeComponent();
             PopulateComboBoxes();
             this.productManager = productManager;
+            this.categoryManager =categoryManager;
+
+
         }
         protected override void WndProc(ref Message m)
         {
@@ -40,6 +45,18 @@ namespace DesktopApp.CRUDPages
             comboBoxFinishType.DataSource = Enum.GetValues(typeof(FinishType));
             comboBoxSkinType.DataSource = Enum.GetValues(typeof(SkinType));
         }
+        private void PopulateCategoryComboBox(string categoryType)
+        {
+            List<Category> categories = categoryManager.GetAllCategories(); 
+
+            
+            List<Category> filteredCategories = categories.Where(c => c.Type == categoryType).ToList();
+
+            cbbCategory.DataSource = filteredCategories;
+            cbbCategory.DisplayMember = "Name";  
+            cbbCategory.ValueMember = "Id";      
+        }
+
 
         private void btnClosePage_Click(object sender, EventArgs e)
         {
@@ -48,14 +65,81 @@ namespace DesktopApp.CRUDPages
 
         private void btnAddNewProduct_Click(object sender, EventArgs e)
         {
+            if (!decimal.TryParse(txtPrice.Text, out decimal price) || price <= 0)
+            {
+                MessageBox.Show("Please enter a valid price greater than 0.", "Invalid Price", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
+            
+            string name = txtNameProduct.Text;
+            string description = txtDescription.Text;
+            int quantity = (int)numericUpDownQuantity.Value;
+            if (cbbCategory.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a category.", "Category Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            
+            var selectedCategory = (Category)cbbCategory.SelectedItem;
+
+            if (radioButtonMakeup.Checked)
+            {
+                string type = "Makeup";
+                string color = txtColor.Text;
+                FinishType finishType = (FinishType)comboBoxFinishType.SelectedItem; 
+                Coverage coverage = (Coverage)comboBoxCoverage.SelectedItem; 
+
+              
+                var product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage);
+                productManager.AddProduct(product);
+            }
+            else if (radioButtonSkincare.Checked)
+            {
+                string type = "Skincare";
+                SkinType skinType = (SkinType)comboBoxFinishType.SelectedItem;
+                string howToUse = txtHowToUse.Text;
+
+                
+                var product = new Skincare(0, name,  price, description,selectedCategory, quantity, type, skinType, howToUse);
+                productManager.AddProduct(product);
+            }
+            else
+            {
+                MessageBox.Show("Please select either Makeup or Skincare.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            
+            MessageBox.Show("Product added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+       
+
+            ClearForm();
         }
-
+        private void ClearForm()
+        {
+            txtNameProduct.Clear();
+            txtPrice.Clear();
+            txtDescription.Clear();
+            cbbCategory.SelectedIndex = -1;
+            numericUpDownQuantity.Value = 0;
+            txtColor.Clear();
+            comboBoxCoverage.SelectedIndex = -1;
+            comboBoxFinishType.SelectedIndex = -1;
+            txtHowToUse.Clear();   
+            comboBoxSkinType.SelectedIndex = -1;
+            radioButtonMakeup.Checked = false;
+            radioButtonSkincare.Checked = false;
+            HideMakeupControls();
+            HideSkincareControls();
+        }
         private void radioButtonMakeup_CheckedChanged(object sender, EventArgs e)
         {
             if (radioButtonMakeup.Checked)
             {
                 ShowMakeupControls();
+                PopulateCategoryComboBox("Makeup");
             }
             else
             {
@@ -68,6 +152,7 @@ namespace DesktopApp.CRUDPages
             if (radioButtonSkincare.Checked)
             {
                 ShowSkincareControls();
+                PopulateCategoryComboBox("Skincare");
             }
             else
             {

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Entity
 {
-    public abstract class Product
+    public class Product
     {
         private int id;
         private string name;

@@ -1,4 +1,5 @@
-﻿using Entity;
+﻿using DataAcceessLayer;
+using Entity;
 using Manager;
 using Microsoft.VisualBasic.ApplicationServices;
 using System;
@@ -19,7 +20,7 @@ namespace DesktopApp
         public UsersPage()
         {
             InitializeComponent();
-            this.userManager = new UserManager();
+            this.userManager = new UserManager(new UserDAO());
             LoadIntoGrid();
         }
         private void LoadIntoGrid()
@@ -39,10 +40,10 @@ namespace DesktopApp
         {
             if (users != null && users.Count > 0)
             {
-                dataGridView1.DataSource = users; 
+                dataGridView1.DataSource = users;
 
-                dataGridView1.Columns["Password"].Visible = false; 
-                dataGridView1.Columns["PasswordSalt"].Visible = false; 
+                dataGridView1.Columns["Password"].Visible = false;
+                dataGridView1.Columns["PasswordSalt"].Visible = false;
             }
             else
             {
@@ -69,7 +70,7 @@ namespace DesktopApp
             }
             else
             {
-                LoadIntoGrid(); 
+                LoadIntoGrid();
             }
 
         }
@@ -77,8 +78,8 @@ namespace DesktopApp
         {
             try
             {
-                var allUsers = userManager.GetAllUsers(); 
-              
+                var allUsers = userManager.GetAllUsers();
+
                 var filteredUsers = allUsers
                     .Where(u => u.FirstName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
                                 u.LastName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
@@ -95,6 +96,14 @@ namespace DesktopApp
             }
         }
 
+        private void label3_Click(object sender, EventArgs e)
+        {
 
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

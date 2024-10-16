@@ -12,9 +12,9 @@ namespace Manager
     {
         private ICategoryDAO categoryDAO;
 
-        public CategoryManager()
+        public CategoryManager(ICategoryDAO category)
         {
-            this.categoryDAO = new CategoryDAO();
+            this.categoryDAO = category;
         }
         
         public void AddCategory(Category category)
@@ -28,13 +28,10 @@ namespace Manager
             this.categoryDAO.UpdateCategory(category);
         }
 
-        
         public void DeleteCategory(int categoryId)
         {
             this.categoryDAO.DeleteCategory(categoryId);
-        }
-
-        
+        }        
         public List<Category> GetAllCategories()
         {
             return this.categoryDAO.GetAllCategories();

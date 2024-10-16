@@ -99,6 +99,7 @@
             label3.Size = new Size(85, 32);
             label3.TabIndex = 10;
             label3.Text = "Search";
+            label3.Click += label3_Click;
             // 
             // txtSearch
             // 
@@ -106,6 +107,7 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(583, 27);
             txtSearch.TabIndex = 11;
+            txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // btnSearch
             // 

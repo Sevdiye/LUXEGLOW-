@@ -1,4 +1,6 @@
-﻿using Manager;
+﻿using DataAcceessLayer;
+using Entity;
+using Manager;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,10 +19,9 @@ namespace DesktopApp
         public CategoryPage()
         {
             InitializeComponent();
-            this.categoryManager = new CategoryManager();
+            this.categoryManager = new CategoryManager(new CategoryDAO());
             LoadCategoriesIntoGrid();
         }
-
 
         private void LoadCategoriesIntoGrid()
         {
@@ -48,6 +49,7 @@ namespace DesktopApp
             }
         }
 
+
         private void label2_Click(object sender, EventArgs e)
         {
 
@@ -57,7 +59,7 @@ namespace DesktopApp
         {
             CRUDPages.AddCategory addCategoryForm = new CRUDPages.AddCategory(categoryManager);
             addCategoryForm.ShowDialog();
-            LoadCategoriesIntoGrid();
+           LoadCategoriesIntoGrid();
 
         }
 
@@ -65,7 +67,7 @@ namespace DesktopApp
         {
             CRUDPages.EditCategory updateCategoryForm = new CRUDPages.EditCategory(categoryManager);
             updateCategoryForm.ShowDialog();
-            LoadCategoriesIntoGrid();
+           LoadCategoriesIntoGrid();
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -99,6 +101,42 @@ namespace DesktopApp
         private void CategoryPage_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            string searchTerm = txtSearch.Text.Trim();
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                SearchUsers(searchTerm);
+            }
+            else
+            {
+                LoadCategoriesIntoGrid();
+            }
+        }
+        private void BindCategoriesToGrid(List<Entity.Category> categories)
+        {
+            dataGridView1.DataSource = null;
+            dataGridView1.DataSource = categories;
+        }
+        private void SearchUsers(string searchTerm)
+        {
+            try
+            {
+                var all = categoryManager.GetAllCategories();
+
+                var filtered = all
+                    .Where(c => c.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                                c.Type.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                BindCategoriesToGrid(filtered);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while searching users: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

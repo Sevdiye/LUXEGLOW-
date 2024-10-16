@@ -1,4 +1,5 @@
 ﻿using DataAcceessLayer;
+using DataAccessLayer;
 using Entity;
 using System;
 using System.Collections.Generic;
@@ -12,9 +13,9 @@ namespace Manager
     {
         private IUserDAO userDAO;
 
-        public UserManager()
+        public UserManager(IUserDAO user)
         {
-            this.userDAO = new UserDAO();
+            this.userDAO = user;
         }
         public void AddUser(UserEntity user)
         {

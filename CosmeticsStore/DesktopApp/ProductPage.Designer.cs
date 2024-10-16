@@ -36,10 +36,10 @@
             btnAddNewProduct = new Button();
             button1 = new Button();
             label2 = new Label();
-            dataGridView1 = new DataGridView();
+            dataGridViewProducts = new DataGridView();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewProducts).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -128,14 +128,15 @@
             label2.TabIndex = 10;
             label2.Text = "All products";
             // 
-            // dataGridView1
+            // dataGridViewProducts
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(64, 219);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(962, 734);
-            dataGridView1.TabIndex = 9;
+            dataGridViewProducts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewProducts.Location = new Point(64, 219);
+            dataGridViewProducts.Name = "dataGridViewProducts";
+            dataGridViewProducts.RowHeadersWidth = 51;
+            dataGridViewProducts.Size = new Size(962, 734);
+            dataGridViewProducts.TabIndex = 9;
+            dataGridViewProducts.CellContentClick += dataGridViewProducts_CellContentClick;
             // 
             // ProductPage
             // 
@@ -148,7 +149,7 @@
             Controls.Add(btnAddNewProduct);
             Controls.Add(button1);
             Controls.Add(label2);
-            Controls.Add(dataGridView1);
+            Controls.Add(dataGridViewProducts);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "ProductPage";
@@ -157,7 +158,7 @@
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewProducts).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -172,6 +173,6 @@
         private Button btnAddNewProduct;
         private Button button1;
         private Label label2;
-        private DataGridView dataGridView1;
+        private DataGridView dataGridViewProducts;
     }
 }

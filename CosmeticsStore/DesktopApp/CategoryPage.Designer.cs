@@ -37,6 +37,9 @@
             button1 = new Button();
             button2 = new Button();
             label3 = new Label();
+            btnSearch = new Button();
+            txtSearch = new TextBox();
+            label4 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -87,17 +90,17 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(57, 236);
+            dataGridView1.Location = new Point(57, 321);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(962, 734);
+            dataGridView1.Size = new Size(962, 649);
             dataGridView1.TabIndex = 3;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 14F);
-            label2.Location = new Point(57, 185);
+            label2.Location = new Point(57, 271);
             label2.Name = "label2";
             label2.Size = new Size(157, 32);
             label2.TabIndex = 4;
@@ -140,12 +143,45 @@
             label3.TabIndex = 7;
             label3.Text = "Select the category you want to delete";
             // 
+            // btnSearch
+            // 
+            btnSearch.BackColor = SystemColors.ControlDarkDark;
+            btnSearch.Font = new Font("Segoe UI", 10F);
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Location = new Point(698, 210);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(105, 43);
+            btnSearch.TabIndex = 15;
+            btnSearch.Text = "Search";
+            btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(57, 219);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(583, 27);
+            txtSearch.TabIndex = 14;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 14F);
+            label4.Location = new Point(57, 172);
+            label4.Name = "label4";
+            label4.Size = new Size(85, 32);
+            label4.TabIndex = 13;
+            label4.Text = "Search";
+            // 
             // CategoryPage
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
             ClientSize = new Size(1733, 1096);
+            Controls.Add(btnSearch);
+            Controls.Add(txtSearch);
+            Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(button2);
             Controls.Add(btnAddNewProduct);
@@ -176,5 +212,8 @@
         private Button button1;
         private Button button2;
         private Label label3;
+        private Button btnSearch;
+        private TextBox txtSearch;
+        private Label label4;
     }
 }

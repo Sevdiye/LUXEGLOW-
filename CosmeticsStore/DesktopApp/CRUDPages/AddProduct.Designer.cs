@@ -53,6 +53,9 @@
             comboBoxSkinType = new ComboBox();
             lblHowToUse = new Label();
             txtHowToUse = new TextBox();
+            label8 = new Label();
+            numericUpDownQuantity = new NumericUpDown();
+            ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).BeginInit();
             SuspendLayout();
             // 
             // label3
@@ -317,12 +320,32 @@
             txtHowToUse.TabIndex = 33;
             txtHowToUse.Visible = false;
             // 
+            // label8
+            // 
+            label8.AccessibleRole = AccessibleRole.ScrollBar;
+            label8.AutoSize = true;
+            label8.ForeColor = Color.DimGray;
+            label8.Location = new Point(270, 416);
+            label8.Name = "label8";
+            label8.Size = new Size(68, 20);
+            label8.TabIndex = 34;
+            label8.Text = "Quantity:";
+            // 
+            // numericUpDownQuantity
+            // 
+            numericUpDownQuantity.Location = new Point(274, 458);
+            numericUpDownQuantity.Name = "numericUpDownQuantity";
+            numericUpDownQuantity.Size = new Size(64, 27);
+            numericUpDownQuantity.TabIndex = 35;
+            // 
             // AddProduct
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gainsboro;
             ClientSize = new Size(512, 1028);
+            Controls.Add(numericUpDownQuantity);
+            Controls.Add(label8);
             Controls.Add(txtHowToUse);
             Controls.Add(lblHowToUse);
             Controls.Add(comboBoxSkinType);
@@ -351,6 +374,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "AddProduct";
             Text = "AddProduct";
+            ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -382,5 +406,7 @@
         private ComboBox comboBoxSkinType;
         private Label lblHowToUse;
         private TextBox txtHowToUse;
+        private Label label8;
+        private NumericUpDown numericUpDownQuantity;
     }
 }

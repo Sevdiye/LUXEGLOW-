@@ -24,10 +24,10 @@ namespace DataAccessLayer
                     command.Parameters.AddWithValue("@Quantity", product.Quantity);
                     command.Parameters.AddWithValue("@Type", product.Type);
 
-                    // Execute and get the inserted product ID
+                 
                     int productId = Convert.ToInt32(command.ExecuteScalar());
 
-                    // Insert into Makeup or Skincare based on product type
+                  
                     if (product is Makeup makeup)
                     {
                         AddMakeupProduct(makeup, productId);
@@ -46,6 +46,7 @@ namespace DataAccessLayer
 
             using (SqlConnection connection = GetConnection())
             {
+                connection.Open();
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@ProductId", productId);
@@ -63,6 +64,7 @@ namespace DataAccessLayer
 
             using (SqlConnection connection = GetConnection())
             {
+                connection.Open();
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@ProductId", productId);
@@ -280,6 +282,7 @@ namespace DataAccessLayer
                     {
                         while (reader.Read())
                         {
+
                             int id = reader.GetInt32(0);
                             string name = reader.GetString(1);
                             decimal price = reader.GetDecimal(2);
@@ -288,22 +291,16 @@ namespace DataAccessLayer
                             int quantity = reader.GetInt32(5);
                             string type = reader.GetString(6);
 
-                            Category category = new CategoryDAO().GetCategoryById(categoryId);
+                        //  Product product = new Product(id, name, price, description, categoryId, quantity, type);
+                    
+                   // products.Add(product);
 
-                            if (type == "Makeup")
-                            {
-                                products.Add(GetMakeupById(id, name, price, description, category, quantity));
-                            }
-                            else if (type == "Skincare")
-                            {
-                                products.Add(GetSkincareById(id, name, price, description, category, quantity));
-                            }
                         }
                     }
                 }
             }
 
-            return products;
+            return products; ;
         }
         public List<Makeup> GetAllMakeupProducts()
         {

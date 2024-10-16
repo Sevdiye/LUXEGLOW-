@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using DataAcceessLayer;
 using DataAccessLayer;
 using Entity;
 
@@ -9,9 +10,9 @@ namespace Manager
     {
         private IProductDAO productDAO;
 
-        public ProductManager()
+        public ProductManager(IProductDAO product)
         {
-            this.productDAO = new ProductDAO();
+            this.productDAO = product;
         }
 
         public void AddProduct(Product product)

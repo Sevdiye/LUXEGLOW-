@@ -2,18 +2,19 @@ using Entity;
 using Manager;
 using System.ComponentModel.DataAnnotations;
 
-using Models;  // Namespace where LoginDTO resides
+using Models;
+using DataAcceessLayer;  // Namespace where LoginDTO resides
 
 
 namespace DesktopApp
 {
     public partial class Login : Form
     {
-        private  UserManager userManager;
+        private UserManager userManager;
         public Login()
         {
             InitializeComponent();
-            userManager = new UserManager();
+            userManager = new UserManager(new UserDAO());
         }
 
         private void Login_Load(object sender, EventArgs e)
