@@ -182,7 +182,7 @@
             txtDescription.Location = new Point(39, 566);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(407, 144);
+            txtDescription.Size = new Size(374, 144);
             txtDescription.TabIndex = 20;
             // 
             // txtPrice
@@ -207,7 +207,7 @@
             // radioButtonSkincare
             // 
             radioButtonSkincare.AutoSize = true;
-            radioButtonSkincare.Location = new Point(191, 267);
+            radioButtonSkincare.Location = new Point(206, 267);
             radioButtonSkincare.Name = "radioButtonSkincare";
             radioButtonSkincare.Size = new Size(85, 24);
             radioButtonSkincare.TabIndex = 23;
@@ -256,7 +256,7 @@
             // 
             txtColor.Location = new Point(174, 740);
             txtColor.Name = "txtColor";
-            txtColor.Size = new Size(125, 27);
+            txtColor.Size = new Size(239, 27);
             txtColor.TabIndex = 27;
             txtColor.Visible = false;
             // 
@@ -265,7 +265,7 @@
             comboBoxFinishType.FormattingEnabled = true;
             comboBoxFinishType.Location = new Point(174, 797);
             comboBoxFinishType.Name = "comboBoxFinishType";
-            comboBoxFinishType.Size = new Size(151, 28);
+            comboBoxFinishType.Size = new Size(239, 28);
             comboBoxFinishType.TabIndex = 28;
             comboBoxFinishType.Visible = false;
             // 
@@ -274,7 +274,7 @@
             comboBoxCoverage.FormattingEnabled = true;
             comboBoxCoverage.Location = new Point(174, 846);
             comboBoxCoverage.Name = "comboBoxCoverage";
-            comboBoxCoverage.Size = new Size(151, 28);
+            comboBoxCoverage.Size = new Size(239, 28);
             comboBoxCoverage.TabIndex = 29;
             comboBoxCoverage.Visible = false;
             // 
@@ -293,9 +293,9 @@
             // comboBoxSkinType
             // 
             comboBoxSkinType.FormattingEnabled = true;
-            comboBoxSkinType.Location = new Point(174, 740);
+            comboBoxSkinType.Location = new Point(174, 739);
             comboBoxSkinType.Name = "comboBoxSkinType";
-            comboBoxSkinType.Size = new Size(151, 28);
+            comboBoxSkinType.Size = new Size(239, 28);
             comboBoxSkinType.TabIndex = 31;
             comboBoxSkinType.Visible = false;
             // 
@@ -316,7 +316,7 @@
             txtHowToUse.Location = new Point(174, 797);
             txtHowToUse.Multiline = true;
             txtHowToUse.Name = "txtHowToUse";
-            txtHowToUse.Size = new Size(272, 77);
+            txtHowToUse.Size = new Size(239, 77);
             txtHowToUse.TabIndex = 33;
             txtHowToUse.Visible = false;
             // 
@@ -325,7 +325,7 @@
             label8.AccessibleRole = AccessibleRole.ScrollBar;
             label8.AutoSize = true;
             label8.ForeColor = Color.DimGray;
-            label8.Location = new Point(270, 416);
+            label8.Location = new Point(345, 416);
             label8.Name = "label8";
             label8.Size = new Size(68, 20);
             label8.TabIndex = 34;
@@ -333,7 +333,7 @@
             // 
             // numericUpDownQuantity
             // 
-            numericUpDownQuantity.Location = new Point(274, 458);
+            numericUpDownQuantity.Location = new Point(349, 458);
             numericUpDownQuantity.Name = "numericUpDownQuantity";
             numericUpDownQuantity.Size = new Size(64, 27);
             numericUpDownQuantity.TabIndex = 35;

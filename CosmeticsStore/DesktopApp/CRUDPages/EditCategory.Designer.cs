@@ -44,7 +44,7 @@
             btnUpdateProduct.BackColor = Color.PaleVioletRed;
             btnUpdateProduct.Font = new Font("Segoe UI", 10F);
             btnUpdateProduct.ForeColor = Color.White;
-            btnUpdateProduct.Location = new Point(172, 409);
+            btnUpdateProduct.Location = new Point(140, 422);
             btnUpdateProduct.Name = "btnUpdateProduct";
             btnUpdateProduct.Size = new Size(209, 49);
             btnUpdateProduct.TabIndex = 16;
@@ -63,7 +63,7 @@
             // 
             // txtNameCategory
             // 
-            txtNameCategory.Location = new Point(24, 236);
+            txtNameCategory.Location = new Point(24, 248);
             txtNameCategory.Multiline = true;
             txtNameCategory.Name = "txtNameCategory";
             txtNameCategory.Size = new Size(374, 34);
@@ -73,7 +73,8 @@
             // 
             label2.AccessibleRole = AccessibleRole.ScrollBar;
             label2.AutoSize = true;
-            label2.Location = new Point(28, 203);
+            label2.ForeColor = SystemColors.GrayText;
+            label2.Location = new Point(25, 213);
             label2.Name = "label2";
             label2.Size = new Size(134, 20);
             label2.TabIndex = 13;
@@ -84,7 +85,7 @@
             btnClosePage.BackColor = Color.DarkGray;
             btnClosePage.Font = new Font("Segoe UI", 10F);
             btnClosePage.ForeColor = Color.White;
-            btnClosePage.Location = new Point(491, 23);
+            btnClosePage.Location = new Point(449, 23);
             btnClosePage.Name = "btnClosePage";
             btnClosePage.Size = new Size(42, 37);
             btnClosePage.TabIndex = 12;
@@ -107,7 +108,8 @@
             // 
             label3.AccessibleRole = AccessibleRole.ScrollBar;
             label3.AutoSize = true;
-            label3.Location = new Point(24, 115);
+            label3.ForeColor = SystemColors.GrayText;
+            label3.Location = new Point(24, 121);
             label3.Name = "label3";
             label3.Size = new Size(114, 20);
             label3.TabIndex = 17;
@@ -127,7 +129,8 @@
             // 
             label4.AccessibleRole = AccessibleRole.ScrollBar;
             label4.AutoSize = true;
-            label4.Location = new Point(28, 303);
+            label4.ForeColor = SystemColors.GrayText;
+            label4.Location = new Point(24, 309);
             label4.Name = "label4";
             label4.Size = new Size(99, 20);
             label4.TabIndex = 19;
@@ -138,7 +141,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gainsboro;
-            ClientSize = new Size(553, 508);
+            ClientSize = new Size(503, 508);
             Controls.Add(label4);
             Controls.Add(cbbType);
             Controls.Add(label3);

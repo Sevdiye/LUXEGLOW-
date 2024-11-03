@@ -333,7 +333,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "UpdateProduct";
             Text = "UpdateProduct";
-            Load += UpdateProduct_Load;
+           // Load += UpdateProduct_Load;
             ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).EndInit();
             ResumeLayout(false);
             PerformLayout();
