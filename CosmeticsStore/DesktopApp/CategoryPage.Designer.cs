@@ -162,6 +162,7 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(583, 27);
             txtSearch.TabIndex = 14;
+       //     txtSearch.TextChanged += this.txtSearch_TextChanged;
             // 
             // label4
             // 
@@ -172,6 +173,7 @@
             label4.Size = new Size(85, 32);
             label4.TabIndex = 13;
             label4.Text = "Search";
+            label4.Click += label4_Click;
             // 
             // CategoryPage
             // 

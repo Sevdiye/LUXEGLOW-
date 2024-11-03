@@ -14,6 +14,8 @@ namespace WebApp.Pages
     {
         private readonly UserManager userManager;
 
+        public UserEntity UserProfile { get;  set; } 
+
         public ProfileModel(UserManager userManager)
         {
             this.userManager = userManager;
@@ -21,8 +23,13 @@ namespace WebApp.Pages
 
         public void OnGet()
         {
-
             
+            var userIdClaim = User.FindFirstValue("Id");
+            if (int.TryParse(userIdClaim, out int id))
+            {
+                
+                UserProfile = userManager.GetUserById(id);
+            }
         }
     }
 }

@@ -324,3 +324,94 @@ section {
     margin-top: 20px;
     border-radius: 8px; 
 }
+
+.profile-details {
+    background-color: #fdf0e3;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+}
+
+.profile-item {
+    margin-bottom: 20px;
+}
+
+    .profile-item label {
+        font-size: 18px;
+        color: #f181a3;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .profile-item p {
+        font-size: 16px;
+        color: #333;
+        padding: 8px 12px;
+        border-radius: 5px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        width: 100%;
+    }
+
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-change-info {
+    background-color: #f181a3;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+/* Custom navbar */
+.navbar-custom {
+    background-color: #212529;
+}
+
+    .navbar-custom .nav-link {
+        color: #ffffff;
+    }
+
+        .navbar-custom .nav-link:hover {
+            color: #ffc107;
+        }
+
+/* Footer styling */
+.footer-custom {
+    background-color: #212529;
+    color: #ffffff;
+}
+
+/* Custom button color */
+.btn-custom-primary {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+    .btn-custom-primary:hover {
+        background-color: #e0a800;
+        color: #ffffff;
+    }
+
+/* Category image styling */
+.category-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+/* Category container styling */
+.category-container .p-3 {
+    flex: 1 1 45%;
+    max-width: 45%;
+    margin: 0 1rem 1rem 1rem;
+}

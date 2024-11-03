@@ -1,6 +1,37 @@
 ﻿@page
 @model WebApp.Pages.ProfileModel
 @{
-    ViewData["Title"] = "MyProfile";
 }
-<h4 class="mt-5">MyProfile not implemented yet</h4>
+
+<div class="contact-container my-5">
+    <h1 class="text-center">My profile</h1>
+
+    <div class="profile-details">
+        <div class="profile-item">
+            <label for="name">Name:</label>
+            <p id="name">@Model.UserProfile.FirstName @Model.UserProfile.LastName</p>
+        </div>
+
+        <div class="profile-item">
+            <label for="email">Email Address:</label>
+            <p id="email">@Model.UserProfile.Email</p>
+        </div>
+
+        <div class="profile-item">
+            <label for="phone">Phone Number:</label>
+            <p id="phone">@Model.UserProfile?.PhoneNumber</p>
+        </div>
+
+        <div class="profile-item">
+            <label for="address">Address:</label>
+            <p id="address">@Model.UserProfile.Address</p>
+        </div>
+    </div>
+    <div class="button-container">
+        <a href="#" class="btn-change-info">Change Information</a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

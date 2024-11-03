@@ -8,5 +8,6 @@ namespace DataAcceessLayer
         void UpdateUser(UserEntity user);
         List<UserEntity> GetAllUsers();
         UserEntity GetUserByEmail(string email);
+        UserEntity GetUserById(int id);
     }
 }

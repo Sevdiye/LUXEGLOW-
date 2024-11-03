@@ -65,6 +65,11 @@ namespace Manager
         {
             return this.userDAO.GetAllUsers();
         }
+        public UserEntity GetUserById(int id)
+        {
+            return this.userDAO.GetUserById(id);
+        }
     }
+
 
 }

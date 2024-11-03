@@ -42,18 +42,16 @@ namespace WebApp.Pages
                 return Page();
             }
 
-            
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.Name, userEntity.Email),
-                new Claim(ClaimTypes.GivenName, userEntity.FirstName),
-                new Claim(ClaimTypes.Surname, userEntity.LastName),
+                new Claim("Id", userEntity.Id.ToString()),
+                new Claim(ClaimTypes.Email, userEntity.Email),
                 new Claim(ClaimTypes.Role, userEntity.UserRole.ToString())
             };
 
        
             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            var principal = new ClaimsPrincipal(identity);
+            ClaimsPrincipal principal = new ClaimsPrincipal(identity);
 
             
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);

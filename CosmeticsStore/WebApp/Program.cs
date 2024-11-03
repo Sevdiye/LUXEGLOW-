@@ -2,21 +2,18 @@
 
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Manager;
+using DataAcceessLayer;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddScoped<UserManager>();
-
+builder.Services.AddScoped<IUserDAO, UserDAO>();
 // Add services to the container.
 builder.Services.AddRazorPages();
-
-
-
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-     
         options.LoginPath = new PathString("/Login");
         options.LogoutPath = new PathString("/Logout");
         options.AccessDeniedPath = new PathString("/AccessDeniedPage");
@@ -26,9 +23,6 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 
 var app = builder.Build();
-
-
-
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

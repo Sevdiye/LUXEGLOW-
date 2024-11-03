@@ -141,29 +141,48 @@ namespace DataAccessLayer
 
         public void DeleteProduct(int productId)
         {
-            string deleteMakeupQuery = "DELETE FROM Makeup WHERE fk_id = @ProductId";
-            string deleteSkincareQuery = "DELETE FROM Skincare WHERE fk_id = @ProductId";
-            string deleteProductQuery = "DELETE FROM Product WHERE Id = @Id";
+            // First, retrieve the product type to determine the corresponding table
+            string productTypeQuery = "SELECT Type FROM Product WHERE Id = @Id";
 
             using (SqlConnection connection = GetConnection())
             {
                 connection.Open();
 
-                // Delete from Makeup
-                using (SqlCommand command = new SqlCommand(deleteMakeupQuery, connection))
+                string productType = string.Empty;
+
+                // Get the product type
+                using (SqlCommand command = new SqlCommand(productTypeQuery, connection))
                 {
-                    command.Parameters.AddWithValue("@ProductId", productId);
-                    command.ExecuteNonQuery();
+                    command.Parameters.AddWithValue("@Id", productId);
+                    object result = command.ExecuteScalar();
+                    if (result != null)
+                    {
+                        productType = result.ToString();
+                    }
                 }
 
-                // Delete from Skincare
-                using (SqlCommand command = new SqlCommand(deleteSkincareQuery, connection))
+                // Delete from the specific product table based on the type
+                if (productType == "Makeup")
                 {
-                    command.Parameters.AddWithValue("@ProductId", productId);
-                    command.ExecuteNonQuery();
+                    string deleteMakeupQuery = "DELETE FROM Makeup WHERE fk_id = @ProductId";
+                    using (SqlCommand command = new SqlCommand(deleteMakeupQuery, connection))
+                    {
+                        command.Parameters.AddWithValue("@ProductId", productId);
+                        command.ExecuteNonQuery();
+                    }
+                }
+                else if (productType == "Skincare")
+                {
+                    string deleteSkincareQuery = "DELETE FROM Skincare WHERE fk_id = @ProductId";
+                    using (SqlCommand command = new SqlCommand(deleteSkincareQuery, connection))
+                    {
+                        command.Parameters.AddWithValue("@ProductId", productId);
+                        command.ExecuteNonQuery();
+                    }
                 }
 
-                // Delete from Product
+                // Finally, delete from the Product table
+                string deleteProductQuery = "DELETE FROM Product WHERE Id = @Id";
                 using (SqlCommand command = new SqlCommand(deleteProductQuery, connection))
                 {
                     command.Parameters.AddWithValue("@Id", productId);
@@ -171,6 +190,7 @@ namespace DataAccessLayer
                 }
             }
         }
+
 
         public Product GetProductById(int productId)
         {
@@ -282,7 +302,6 @@ namespace DataAccessLayer
                     {
                         while (reader.Read())
                         {
-
                             int id = reader.GetInt32(0);
                             string name = reader.GetString(1);
                             decimal price = reader.GetDecimal(2);
@@ -291,17 +310,42 @@ namespace DataAccessLayer
                             int quantity = reader.GetInt32(5);
                             string type = reader.GetString(6);
 
-                        //  Product product = new Product(id, name, price, description, categoryId, quantity, type);
-                    
-                   // products.Add(product);
+                            // Retrieve the category object
+                            Category category = new CategoryDAO().GetCategoryById(categoryId);
+
+                            // Determine if the product is Makeup or Skincare and get the corresponding details
+                            if (type == "Makeup")
+                            {
+                                // Add Makeup specific properties
+                                Makeup makeup = GetMakeupById(id, name, price, description, category, quantity);
+                                if (makeup != null)
+                                {
+                                    products.Add(makeup);
+                                }
+                            }
+                            else if (type == "Skincare")
+                            {
+                                // Add Skincare specific properties
+                                Skincare skincare = GetSkincareById(id, name, price, description, category, quantity);
+                                if (skincare != null)
+                                {
+                                    products.Add(skincare);
+                                }
+                            }
+                            else
+                            {
+                                // Add generic product without specific type details
+                                products.Add(new Product(id, name, price, description, category, quantity, type));
+                            }
 
                         }
                     }
                 }
             }
 
-            return products; ;
+            return products;
         }
+
         public List<Makeup> GetAllMakeupProducts()
         {
             List<Makeup> makeupProducts = new List<Makeup>();
@@ -380,5 +424,6 @@ namespace DataAccessLayer
 
             return skincareProducts;
         }
+
     }
 }

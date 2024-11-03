@@ -59,7 +59,7 @@ namespace DesktopApp
         {
             CRUDPages.AddCategory addCategoryForm = new CRUDPages.AddCategory(categoryManager);
             addCategoryForm.ShowDialog();
-           LoadCategoriesIntoGrid();
+            LoadCategoriesIntoGrid();
 
         }
 
@@ -67,7 +67,7 @@ namespace DesktopApp
         {
             CRUDPages.EditCategory updateCategoryForm = new CRUDPages.EditCategory(categoryManager);
             updateCategoryForm.ShowDialog();
-           LoadCategoriesIntoGrid();
+            LoadCategoriesIntoGrid();
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -108,7 +108,7 @@ namespace DesktopApp
             string searchTerm = txtSearch.Text.Trim();
             if (!string.IsNullOrEmpty(searchTerm))
             {
-                SearchUsers(searchTerm);
+                SearchCategory(searchTerm);
             }
             else
             {
@@ -120,7 +120,7 @@ namespace DesktopApp
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = categories;
         }
-        private void SearchUsers(string searchTerm)
+        private void SearchCategory(string searchTerm)
         {
             try
             {
@@ -137,6 +137,11 @@ namespace DesktopApp
             {
                 MessageBox.Show("An error occurred while searching users: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
