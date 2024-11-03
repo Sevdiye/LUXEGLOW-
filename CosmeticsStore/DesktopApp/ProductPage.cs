@@ -25,12 +25,19 @@ namespace DesktopApp
             this.productManager = new ProductManager(new ProductDAO());
             this.categoryManager = new CategoryManager(new CategoryDAO());
             LoadIntoGrid();
+            LoadIntoGridSkincare();
+            LoadIntoGridMakeup();
         }
 
         private void btnAddNewProduct_Click(object sender, EventArgs e)
         {
             CRUDPages.AddProduct addCategoryForm = new CRUDPages.AddProduct(productManager, categoryManager);
             addCategoryForm.ShowDialog();
+
+            LoadIntoGrid();
+            LoadIntoGridSkincare();
+            LoadIntoGridMakeup();
+
         }
         private void LoadIntoGrid()
         {
@@ -52,7 +59,6 @@ namespace DesktopApp
             {
                 dataGridViewProducts.DataSource = products;
                 dataGridViewProducts.Columns["Category"].Visible = false;
-
             }
             else
             {
@@ -74,6 +80,8 @@ namespace DesktopApp
             else
             {
                 LoadIntoGrid();
+                LoadIntoGridSkincare();
+                LoadIntoGridMakeup();
             }
         }
 
@@ -83,7 +91,7 @@ namespace DesktopApp
             {
                 var allProducts = productManager.GetAllProducts();
 
-            
+
                 string lowerCaseSearchTerm = searchTerm.ToLower();
 
                 var filteredProducts = allProducts
@@ -123,11 +131,11 @@ namespace DesktopApp
                 {
                     try
                     {
-                     
                         productManager.DeleteProduct(selectedProduct.Id);
 
-                        
                         LoadIntoGrid();
+                        LoadIntoGridMakeup();
+                        LoadIntoGridSkincare();
 
                         MessageBox.Show("Product deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
@@ -141,6 +149,45 @@ namespace DesktopApp
             {
                 MessageBox.Show("Please select a product to delete.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+        private void LoadIntoGridMakeup()
+        {
+            try
+            {
+
+                var products = productManager.GetAllMakeupProducts();
+                dataGridViewMakeup.AutoGenerateColumns = true;
+                dataGridViewProducts.Columns["Category"].Visible = false;
+                dataGridViewMakeup.DataSource = products;
+                // BindCategoriesToGrid(products);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        }
+        private void LoadIntoGridSkincare()
+        {
+            try
+            {
+
+                var products = productManager.GetAllSkincareProducts();
+                dataGridViewSkincare.AutoGenerateColumns = true;
+                dataGridViewProducts.Columns["Category"].Visible = false;
+                dataGridViewSkincare.DataSource = products;
+                //BindCategoriesToGrid(products);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
