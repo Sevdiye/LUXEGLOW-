@@ -9,7 +9,7 @@ namespace DataAcceessLayer
     {
         public void AddCategory(Category category)
         {
-            string query = "INSERT INTO Category (Name, Type) VALUES (@Name, @Type)";
+            string query = "INSERT INTO Category (Name, Type, IsActive) VALUES (@Name, @Type, @IsActive)";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -18,6 +18,7 @@ namespace DataAcceessLayer
                 {
                     command.Parameters.AddWithValue("@Name", category.Name);
                     command.Parameters.AddWithValue("@Type", category.Type);
+                    command.Parameters.AddWithValue("@IsActive", true); // Set new category as active
                     command.ExecuteNonQuery();
                 }
             }
@@ -25,7 +26,7 @@ namespace DataAcceessLayer
 
         public void UpdateCategory(Category category)
         {
-            string query = "UPDATE Category SET Name = @Name, Type = @Type WHERE Id = @Id";
+            string query = "UPDATE Category SET Name = @Name, Type = @Type WHERE Id = @Id AND IsActive = 1";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -42,7 +43,7 @@ namespace DataAcceessLayer
 
         public void DeleteCategory(int categoryId)
         {
-            string query = "DELETE FROM Category WHERE Id = @Id";
+            string query = "UPDATE Category SET IsActive = 0 WHERE Id = @Id";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -58,7 +59,7 @@ namespace DataAcceessLayer
         public List<Category> GetAllCategories()
         {
             List<Category> categories = new List<Category>();
-            string query = "SELECT Id, Name, Type FROM Category";
+            string query = "SELECT Id, Name, Type FROM Category WHERE IsActive = 1";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -69,11 +70,10 @@ namespace DataAcceessLayer
                     {
                         while (reader.Read())
                         {
-                           
                             Category category = new Category(
-                                reader.GetInt32(0),   
-                                reader.GetString(1),  
-                                reader.GetString(2)   
+                                reader.GetInt32(0),
+                                reader.GetString(1),
+                                reader.GetString(2)
                             );
                             categories.Add(category);
                         }
@@ -83,9 +83,10 @@ namespace DataAcceessLayer
 
             return categories;
         }
+
         public Category GetCategoryById(int categoryId)
         {
-            string query = "SELECT Id, Name, Type FROM Category WHERE Id = @Id";
+            string query = "SELECT Id, Name, Type FROM Category WHERE Id = @Id AND IsActive = 1";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -108,7 +109,6 @@ namespace DataAcceessLayer
                 }
             }
 
-            
             return null;
         }
     }
