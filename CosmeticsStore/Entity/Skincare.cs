@@ -15,8 +15,8 @@ namespace Entity
         public string HowToUse => howToUse;
 
 
-        public Skincare(int id, string name, decimal price, string description, Category category, int quantity, string type, SkinType skinType, string howToUse)
-            : base(id, name, price, description, category, quantity, type)
+        public Skincare(int id, string name, decimal price, string description, Category category, int quantity, string type, SkinType skinType, string howToUse, byte[] picture = null)
+     : base(id, name, price, description, category, quantity, type, picture)
         {
             this.skinType = skinType;
             this.howToUse = howToUse;

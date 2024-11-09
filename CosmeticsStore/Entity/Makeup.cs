@@ -16,8 +16,8 @@ namespace Entity
         public Coverage Coverage => coverage;
         public string Color => color;
 
-        public Makeup(int id, string name, decimal price, string description, Category category, int quantity, string type, string color, FinishType finishType, Coverage coverage)
-            : base(id, name, price, description, category, quantity, type)
+        public Makeup(int id, string name, decimal price, string description, Category category, int quantity, string type, string color, FinishType finishType, Coverage coverage, byte[] picture = null)
+      : base(id, name, price, description, category, quantity, type, picture)
         {
             this.color = color;
             this.finishType = finishType;

@@ -55,7 +55,10 @@
             txtHowToUse = new TextBox();
             label8 = new Label();
             numericUpDownQuantity = new NumericUpDown();
+            pictureBox1 = new PictureBox();
+            btnUploadPic = new Button();
             ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // label3
@@ -74,7 +77,7 @@
             btnClosePage.BackColor = Color.DarkGray;
             btnClosePage.Font = new Font("Segoe UI", 10F);
             btnClosePage.ForeColor = Color.White;
-            btnClosePage.Location = new Point(444, 33);
+            btnClosePage.Location = new Point(846, 33);
             btnClosePage.Name = "btnClosePage";
             btnClosePage.Size = new Size(42, 37);
             btnClosePage.TabIndex = 12;
@@ -87,7 +90,7 @@
             btnAddNewProduct.BackColor = Color.PaleVioletRed;
             btnAddNewProduct.Font = new Font("Segoe UI", 10F);
             btnAddNewProduct.ForeColor = Color.White;
-            btnAddNewProduct.Location = new Point(150, 924);
+            btnAddNewProduct.Location = new Point(349, 931);
             btnAddNewProduct.Name = "btnAddNewProduct";
             btnAddNewProduct.Size = new Size(209, 49);
             btnAddNewProduct.TabIndex = 11;
@@ -338,12 +341,37 @@
             numericUpDownQuantity.Size = new Size(64, 27);
             numericUpDownQuantity.TabIndex = 35;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Location = new Point(537, 167);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(307, 351);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 36;
+            pictureBox1.TabStop = false;
+            pictureBox1.Click += pictureBox1_Click;
+            // 
+            // btnUploadPic
+            // 
+            btnUploadPic.BackColor = Color.LightPink;
+            btnUploadPic.Font = new Font("Segoe UI", 10F);
+            btnUploadPic.ForeColor = Color.White;
+            btnUploadPic.Location = new Point(620, 566);
+            btnUploadPic.Name = "btnUploadPic";
+            btnUploadPic.Size = new Size(170, 44);
+            btnUploadPic.TabIndex = 37;
+            btnUploadPic.Text = "Upload";
+            btnUploadPic.UseVisualStyleBackColor = false;
+            btnUploadPic.Click += btnUploadPic_Click;
+            // 
             // AddProduct
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gainsboro;
-            ClientSize = new Size(512, 1028);
+            ClientSize = new Size(915, 1028);
+            Controls.Add(btnUploadPic);
+            Controls.Add(pictureBox1);
             Controls.Add(numericUpDownQuantity);
             Controls.Add(label8);
             Controls.Add(txtHowToUse);
@@ -375,6 +403,7 @@
             Name = "AddProduct";
             Text = "AddProduct";
             ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -408,5 +437,7 @@
         private TextBox txtHowToUse;
         private Label label8;
         private NumericUpDown numericUpDownQuantity;
+        private PictureBox pictureBox1;
+        private Button btnUploadPic;
     }
 }

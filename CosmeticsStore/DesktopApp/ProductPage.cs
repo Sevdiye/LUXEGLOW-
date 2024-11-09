@@ -187,7 +187,12 @@ namespace DesktopApp
 
         private void button1_Click(object sender, EventArgs e)
         {
+            CRUDPages.UpdateProduct updateCategoryForm = new CRUDPages.UpdateProduct(productManager, categoryManager);
+            updateCategoryForm.ShowDialog();
 
+            LoadIntoGrid();
+            LoadIntoGridSkincare();
+            LoadIntoGridMakeup();
         }
     }
 }

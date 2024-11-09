@@ -17,12 +17,13 @@ namespace DesktopApp.CRUDPages
     {
         private ProductManager productManager;
         private CategoryManager categoryManager;
+        private byte[] productImage;
         public AddProduct(ProductManager productManager, CategoryManager categoryManager)
         {
             InitializeComponent();
             PopulateComboBoxes();
             this.productManager = productManager;
-            this.categoryManager =categoryManager;
+            this.categoryManager = categoryManager;
 
 
         }
@@ -47,14 +48,14 @@ namespace DesktopApp.CRUDPages
         }
         private void PopulateCategoryComboBox(string categoryType)
         {
-            List<Category> categories = categoryManager.GetAllCategories(); 
+            List<Category> categories = categoryManager.GetAllCategories();
 
-            
+
             List<Category> filteredCategories = categories.Where(c => c.Type == categoryType).ToList();
 
             cbbCategory.DataSource = filteredCategories;
-            cbbCategory.DisplayMember = "Name";  
-            cbbCategory.ValueMember = "Id";      
+            cbbCategory.DisplayMember = "Name";
+            cbbCategory.ValueMember = "Id";
         }
 
 
@@ -71,38 +72,35 @@ namespace DesktopApp.CRUDPages
                 return;
             }
 
-            
             string name = txtNameProduct.Text;
             string description = txtDescription.Text;
             int quantity = (int)numericUpDownQuantity.Value;
+
             if (cbbCategory.SelectedItem == null)
             {
                 MessageBox.Show("Please select a category.", "Category Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            
             var selectedCategory = (Category)cbbCategory.SelectedItem;
 
             if (radioButtonMakeup.Checked)
             {
                 string type = "Makeup";
                 string color = txtColor.Text;
-                FinishType finishType = (FinishType)comboBoxFinishType.SelectedItem; 
-                Coverage coverage = (Coverage)comboBoxCoverage.SelectedItem; 
+                FinishType finishType = (FinishType)comboBoxFinishType.SelectedItem;
+                Coverage coverage = (Coverage)comboBoxCoverage.SelectedItem;
 
-              
-                var product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage);
+                var product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage, productImage);
                 productManager.AddProduct(product);
             }
             else if (radioButtonSkincare.Checked)
             {
                 string type = "Skincare";
-                SkinType skinType = (SkinType)comboBoxFinishType.SelectedItem;
+                SkinType skinType = (SkinType)comboBoxSkinType.SelectedItem;
                 string howToUse = txtHowToUse.Text;
 
-                
-                var product = new Skincare(0, name,  price, description,selectedCategory, quantity, type, skinType, howToUse);
+                var product = new Skincare(0, name, price, description, selectedCategory, quantity, type, skinType, howToUse, productImage);
                 productManager.AddProduct(product);
             }
             else
@@ -111,9 +109,7 @@ namespace DesktopApp.CRUDPages
                 return;
             }
 
-            
             MessageBox.Show("Product added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-       
 
             ClearForm();
         }
@@ -127,7 +123,7 @@ namespace DesktopApp.CRUDPages
             txtColor.Clear();
             comboBoxCoverage.SelectedIndex = -1;
             comboBoxFinishType.SelectedIndex = -1;
-            txtHowToUse.Clear();   
+            txtHowToUse.Clear();
             comboBoxSkinType.SelectedIndex = -1;
             radioButtonMakeup.Checked = false;
             radioButtonSkincare.Checked = false;
@@ -183,7 +179,7 @@ namespace DesktopApp.CRUDPages
             comboBoxSkinType.Visible = true;
             lblHowToUse.Visible = true;
             txtHowToUse.Visible = true;
-           
+
         }
         private void HideSkincareControls()
         {
@@ -191,8 +187,33 @@ namespace DesktopApp.CRUDPages
             comboBoxSkinType.Visible = false;
             lblHowToUse.Visible = false;
             txtHowToUse.Visible = false;
-            
+
         }
 
+        private void btnUploadPic_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    // Display the selected image in the PictureBox
+                    pictureBox1.Image = Image.FromFile(openFileDialog.FileName);
+
+                    // Convert the image to a byte array for saving
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        pictureBox1.Image.Save(ms, pictureBox1.Image.RawFormat);
+                        productImage = ms.ToArray();
+                    }
+                }
+            }
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

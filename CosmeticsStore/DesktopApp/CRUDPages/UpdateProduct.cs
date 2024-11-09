@@ -16,13 +16,40 @@ namespace DesktopApp.CRUDPages
     {
         private ProductManager productManager;
         private CategoryManager categoryManager;
+        private byte[] productImage;
         public UpdateProduct(ProductManager productManager, CategoryManager categoryManager)
         {
             InitializeComponent();
             InitializeComponent();
-            PopulateComboBoxes();
+            //PopulateComboBoxes();
             this.productManager = productManager;
             this.categoryManager = categoryManager;
+            PopulateProductDropdown();
+        }
+        private void PopulateProductDropdown()
+        {
+            try
+            {
+                List<Entity.Product> products = productManager.GetAllProducts();
+
+                cbbUpdate.Items.Clear();
+
+                foreach (var product in products)
+                {
+                    cbbUpdate.Items.Add(new
+                    {
+                        Text = $"{product.Id} - {product.Name}",
+                        Value = product.Id
+                    });
+                }
+
+                cbbUpdate.DisplayMember = "Text";
+                cbbUpdate.ValueMember = "Value";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
         protected override void WndProc(ref Message m)
         {
@@ -34,7 +61,7 @@ namespace DesktopApp.CRUDPages
         private const int WM_NCHITTEST = 0x84;
         private const int HT_CLIENT = 0x1;
         private const int HT_CAPTION = 0x2;
-     
+
         private void btnClosePage_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -49,9 +76,7 @@ namespace DesktopApp.CRUDPages
         private void PopulateCategoryComboBox(string categoryType)
         {
             List<Category> categories = categoryManager.GetAllCategories();
-
-
-            List<Category> filteredCategories = categories.Where(c => c.Type == categoryType).ToList();
+            var filteredCategories = categories.Where(c => c.Type == categoryType).ToList();
 
             cbbCategory.DataSource = filteredCategories;
             cbbCategory.DisplayMember = "Name";
@@ -69,7 +94,7 @@ namespace DesktopApp.CRUDPages
             comboBoxFinishType.SelectedIndex = -1;
             txtHowToUse.Clear();
             comboBoxSkinType.SelectedIndex = -1;
-           
+
             HideMakeupControls();
             HideSkincareControls();
         }
@@ -107,10 +132,106 @@ namespace DesktopApp.CRUDPages
             txtHowToUse.Visible = false;
 
         }
-       
+
         private void btnUpdateProduct_Click(object sender, EventArgs e)
         {
 
+            int selectedProductId = (int)cbbUpdate.SelectedValue;
+            Product selectedProduct = productManager.GetProductById(selectedProductId);
+
+            // Populate common fields first
+            txtPrice.Text = selectedProduct.Price.ToString();
+            txtDescription.Text = selectedProduct.Description;
+            numericUpDownQuantity.Value = selectedProduct.Quantity;
+            cbbCategory.SelectedItem = selectedProduct.Category;
+
+            // Now handle specific fields for Makeup or Skincare via polymorphism
+            if (selectedProduct is Makeup makeupProduct)
+            {
+                ShowMakeupControls();
+                txtColor.Text = makeupProduct.Color;
+                comboBoxFinishType.SelectedItem = makeupProduct.FinishType;
+                comboBoxCoverage.SelectedItem = makeupProduct.Coverage;
+            }
+            else if (selectedProduct is Skincare skincareProduct)
+            {
+                ShowSkincareControls();
+                comboBoxSkinType.SelectedItem = skincareProduct.SkinType;
+                txtHowToUse.Text = skincareProduct.HowToUse;
+            }
+
+            // If there's an image, show it in the picture box
+            if (selectedProduct.Picture != null)
+            {
+                using (MemoryStream ms = new MemoryStream(selectedProduct.Picture))
+                {
+                    pictureBox1.Image = Image.FromStream(ms);
+                }
+            }
+
         }
+
+        private void numericUpDownQuantity_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnUploadPic_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    // Display the selected image in the PictureBox
+                    pictureBox1.Image = Image.FromFile(openFileDialog.FileName);
+
+                    // Convert the image to a byte array for saving
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        pictureBox1.Image.Save(ms, pictureBox1.Image.RawFormat);
+                        productImage = ms.ToArray();
+                    }
+                }
+            }
+        }
+        private void LoadProductDetails(Product product)
+        {
+            // Load common product details
+            txtProductName.Text = product.Name;
+            txtPrice.Text = product.Price.ToString();
+            txtDescription.Text = product.Description;
+            numericUpDownQuantity.Value = product.Quantity;
+            cbbCategory.SelectedItem = product.Category;
+
+            // Display the image in PictureBox, if applicable
+            if (product.Picture != null)
+            {
+                using (var ms = new MemoryStream(product.Picture))
+                {
+                    pictureBox1.Image = Image.FromStream(ms);
+                }
+            }
+            else
+            {
+                pictureBox1.Image = null; // Clear the picture box if no image is available
+            }
+
+            // Check if the product is of type Makeup and load specific details
+            if (product is Makeup makeupProduct)
+            {
+                txtColor.Text = makeupProduct.Color;
+                comboBoxFinishType.SelectedItem = makeupProduct.FinishType;
+                comboBoxCoverage.SelectedItem = makeupProduct.Coverage;
+            }
+            // Check if the product is of type Skincare and load specific details
+            else if (product is Skincare skincareProduct)
+            {
+                comboBoxSkinType.SelectedItem = skincareProduct.SkinType;
+                txtHowToUse.Text = skincareProduct.HowToUse;
+            }
+        }
+
+       
     }
 }

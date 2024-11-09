@@ -13,11 +13,11 @@ namespace WebApp.Pages
 {
     public class MakeupAllModel : PageModel
     {
-        //private readonly ILogger<MakeupAllModel> logger;
-        //private readonly ProductManager productManager;
-        //public List<Makeup> MakeupProducts { get; private set; }
-        //public int CurrentPage { get; private set; }
-        //public int TotalPages { get; private set; }
+        private readonly ILogger<MakeupAllModel> logger;
+        private readonly ProductManager productManager;
+        public List<Makeup> MakeupProducts { get; private set; }
+        public int CurrentPage { get; private set; }
+        public int TotalPages { get; private set; }
 
         //public MakeupAllModel(ILogger<MakeupAllModel> logger)
         //{
@@ -27,24 +27,24 @@ namespace WebApp.Pages
 
         //public IActionResult OnGet(int? pageNumber)
         //{
-        //    int currentPageNumber = pageNumber ?? 1;
-        //    int pageSize = 12;
+        //    //int currentPageNumber = pageNumber ?? 1;
+        //    //int pageSize = 12;
 
-        //    if (currentPageNumber < 1)
-        //    {
-        //        return RedirectToPage("/Index", new { pageNumber = 1 });
-        //    }
-        //    List<Product> allProducts = productManager.GetAllProducts();
+        //    //if (currentPageNumber < 1)
+        //    //{
+        //    //    return RedirectToPage("/Index", new { pageNumber = 1 });
+        //    //}
+        //    //List<Product> allProducts = productManager.GetAllProducts();
 
-        //    Product = allProducts.Skip((currentPageNumber - 1) * pageSize)
-        //                           .Take(pageSize)
-        //                           .ToList();
+        //    //Product = allProducts.Skip((currentPageNumber - 1) * pageSize)
+        //    //                       .Take(pageSize)
+        //    //                       .ToList();
 
-        //    TotalPages = (int)Math.Ceiling((double)allProducts.Count / pageSize);
+        //    //TotalPages = (int)Math.Ceiling((double)allProducts.Count / pageSize);
 
-        //    CurrentPage = currentPageNumber;
+        //    //CurrentPage = currentPageNumber;
 
-        //    return Page();
+        //    //return Page();
         //}
 
     }

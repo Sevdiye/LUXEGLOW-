@@ -10,7 +10,7 @@ namespace DataAccessLayer
     {
         public void AddProduct(Product product)
         {
-            string query = "INSERT INTO Product (Name, Price, Description, fk_category_id, Quantity, Type) VALUES (@Name, @Price, @Description, @CategoryId, @Quantity, @Type); SELECT SCOPE_IDENTITY();";
+            string query = "INSERT INTO Product (Name, Price, Description, fk_category_id, Quantity, Type, Picture) VALUES (@Name, @Price, @Description, @CategoryId, @Quantity, @Type, @Picture); SELECT SCOPE_IDENTITY();";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -23,11 +23,10 @@ namespace DataAccessLayer
                     command.Parameters.AddWithValue("@CategoryId", product.Category.Id);
                     command.Parameters.AddWithValue("@Quantity", product.Quantity);
                     command.Parameters.AddWithValue("@Type", product.Type);
+                    command.Parameters.AddWithValue("@Picture", product.Picture ?? (object)DBNull.Value);
 
-                 
                     int productId = Convert.ToInt32(command.ExecuteScalar());
 
-                  
                     if (product is Makeup makeup)
                     {
                         AddMakeupProduct(makeup, productId);
@@ -39,6 +38,7 @@ namespace DataAccessLayer
                 }
             }
         }
+
 
         private void AddMakeupProduct(Makeup makeup, int productId)
         {
@@ -77,7 +77,7 @@ namespace DataAccessLayer
 
         public void UpdateProduct(Product product)
         {
-            string query = "UPDATE Product SET Name = @Name, Price = @Price, Description = @Description, fk_category_id = @CategoryId, Quantity = @Quantity, Type = @Type WHERE Id = @Id";
+            string query = "UPDATE Product SET Name = @Name, Price = @Price, Description = @Description, fk_category_id = @CategoryId, Quantity = @Quantity, Type = @Type, Picture = @Picture WHERE Id = @Id";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -91,9 +91,10 @@ namespace DataAccessLayer
                     command.Parameters.AddWithValue("@CategoryId", product.Category.Id);
                     command.Parameters.AddWithValue("@Quantity", product.Quantity);
                     command.Parameters.AddWithValue("@Type", product.Type);
+                    command.Parameters.AddWithValue("@Picture", product.Picture ?? (object)DBNull.Value);
+
                     command.ExecuteNonQuery();
 
-                    // Update in Makeup or Skincare based on product type
                     if (product is Makeup makeup)
                     {
                         UpdateMakeupProduct(makeup);
@@ -194,7 +195,7 @@ namespace DataAccessLayer
 
         public Product GetProductById(int productId)
         {
-            string query = "SELECT Id, Name, Price, Description, fk_category_id, Quantity, Type FROM Product WHERE Id = @Id";
+            string query = "SELECT Id, Name, Price, Description, fk_category_id, Quantity, Type, Picture FROM Product WHERE Id = @Id";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -214,16 +215,17 @@ namespace DataAccessLayer
                             int categoryId = reader.GetInt32(4);
                             int quantity = reader.GetInt32(5);
                             string type = reader.GetString(6);
+                            byte[] picture = reader.IsDBNull(7) ? null : (byte[])reader["Picture"];
 
                             Category category = new CategoryDAO().GetCategoryById(categoryId);
 
                             if (type == "Makeup")
                             {
-                                return GetMakeupById(id, name, price, description, category, quantity);
+                                return GetMakeupById(id, name, price, description, category, quantity, picture);
                             }
                             else if (type == "Skincare")
                             {
-                                return GetSkincareById(id, name, price, description, category, quantity);
+                                return GetSkincareById(id, name, price, description, category, quantity, picture);
                             }
                         }
                     }
@@ -233,7 +235,7 @@ namespace DataAccessLayer
             return null;
         }
 
-        private Makeup GetMakeupById(int productId, string name, decimal price, string description, Category category, int quantity)
+        private Makeup GetMakeupById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] picture)
         {
             string query = "SELECT Color, FinishType, Coverage FROM Makeup WHERE fk_id = @ProductId";
 
@@ -252,7 +254,7 @@ namespace DataAccessLayer
                             FinishType finishType = Enum.Parse<FinishType>(reader.GetString(1));
                             Coverage coverage = Enum.Parse<Coverage>(reader.GetString(2));
 
-                            return new Makeup(productId, name, price, description, category, quantity, "Makeup", color, finishType, coverage);
+                            return new Makeup(productId, name, price, description, category, quantity, "Makeup", color, finishType, coverage, picture);
                         }
                     }
                 }
@@ -261,7 +263,7 @@ namespace DataAccessLayer
             return null;
         }
 
-        private Skincare GetSkincareById(int productId, string name, decimal price, string description, Category category, int quantity)
+        private Skincare GetSkincareById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] picture)
         {
             string query = "SELECT SkinType, HowToUse FROM Skincare WHERE fk_id = @ProductId";
 
@@ -279,7 +281,7 @@ namespace DataAccessLayer
                             SkinType skinType = Enum.Parse<SkinType>(reader.GetString(0));
                             string howToUse = reader.GetString(1);
 
-                            return new Skincare(productId, name, price, description, category, quantity, "Skincare", skinType, howToUse);
+                            return new Skincare(productId, name, price, description, category, quantity, "Skincare", skinType, howToUse, picture);
                         }
                     }
                 }
@@ -291,7 +293,7 @@ namespace DataAccessLayer
         public List<Product> GetAllProducts()
         {
             List<Product> products = new List<Product>();
-            string query = "SELECT Id, Name, Price, Description, fk_category_id, Quantity, Type FROM Product";
+            string query = "SELECT Id, Name, Price, Description, fk_category_id, Quantity, Type, Picture FROM Product";
 
             using (SqlConnection connection = GetConnection())
             {
@@ -309,6 +311,7 @@ namespace DataAccessLayer
                             int categoryId = reader.GetInt32(4);
                             int quantity = reader.GetInt32(5);
                             string type = reader.GetString(6);
+                            byte[] picture = reader.IsDBNull(7) ? null : (byte[])reader["Picture"];
 
                             // Retrieve the category object
                             Category category = new CategoryDAO().GetCategoryById(categoryId);
@@ -316,8 +319,7 @@ namespace DataAccessLayer
                             // Determine if the product is Makeup or Skincare and get the corresponding details
                             if (type == "Makeup")
                             {
-                                // Add Makeup specific properties
-                                Makeup makeup = GetMakeupById(id, name, price, description, category, quantity);
+                                Makeup makeup = GetMakeupById(id, name, price, description, category, quantity, picture);
                                 if (makeup != null)
                                 {
                                     products.Add(makeup);
@@ -325,8 +327,7 @@ namespace DataAccessLayer
                             }
                             else if (type == "Skincare")
                             {
-                                // Add Skincare specific properties
-                                Skincare skincare = GetSkincareById(id, name, price, description, category, quantity);
+                                Skincare skincare = GetSkincareById(id, name, price, description, category, quantity, picture);
                                 if (skincare != null)
                                 {
                                     products.Add(skincare);
@@ -334,10 +335,8 @@ namespace DataAccessLayer
                             }
                             else
                             {
-                                // Add generic product without specific type details
-                                products.Add(new Product(id, name, price, description, category, quantity, type));
+                                products.Add(new Product(id, name, price, description, category, quantity, type, picture));
                             }
-
                         }
                     }
                 }
@@ -346,11 +345,12 @@ namespace DataAccessLayer
             return products;
         }
 
+
         public List<Makeup> GetAllMakeupProducts()
         {
             List<Makeup> makeupProducts = new List<Makeup>();
 
-            string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, M.Color, M.FinishType, M.Coverage " +
+            string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Picture, M.Color, M.FinishType, M.Coverage " +
                            "FROM Product P " +
                            "INNER JOIN Makeup M ON P.Id = M.fk_id " +
                            "WHERE P.Type = 'Makeup'";
@@ -370,13 +370,14 @@ namespace DataAccessLayer
                             string description = reader.GetString(3);
                             int categoryId = reader.GetInt32(4);
                             int quantity = reader.GetInt32(5);
-                            string color = reader.GetString(6);
-                            FinishType finishType = Enum.Parse<FinishType>(reader.GetString(7));
-                            Coverage coverage = Enum.Parse<Coverage>(reader.GetString(8));
+                            byte[] picture = reader.IsDBNull(6) ? null : (byte[])reader["Picture"];
+                            string color = reader.GetString(7);
+                            FinishType finishType = Enum.Parse<FinishType>(reader.GetString(8));
+                            Coverage coverage = Enum.Parse<Coverage>(reader.GetString(9));
 
                             Category category = new CategoryDAO().GetCategoryById(categoryId);
 
-                            Makeup makeup = new Makeup(id, name, price, description, category, quantity, "Makeup", color, finishType, coverage);
+                            Makeup makeup = new Makeup(id, name, price, description, category, quantity, "Makeup", color, finishType, coverage, picture);
                             makeupProducts.Add(makeup);
                         }
                     }
@@ -386,11 +387,12 @@ namespace DataAccessLayer
             return makeupProducts;
         }
 
+
         public List<Skincare> GetAllSkincareProducts()
         {
             List<Skincare> skincareProducts = new List<Skincare>();
 
-            string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, S.SkinType, S.HowToUse " +
+            string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Picture, S.SkinType, S.HowToUse " +
                            "FROM Product P " +
                            "INNER JOIN Skincare S ON P.Id = S.fk_id " +
                            "WHERE P.Type = 'Skincare'";
@@ -410,12 +412,13 @@ namespace DataAccessLayer
                             string description = reader.GetString(3);
                             int categoryId = reader.GetInt32(4);
                             int quantity = reader.GetInt32(5);
-                            SkinType skinType = Enum.Parse<SkinType>(reader.GetString(6));
-                            string howToUse = reader.GetString(7);
+                            byte[] picture = reader.IsDBNull(6) ? null : (byte[])reader["Picture"];
+                            SkinType skinType = Enum.Parse<SkinType>(reader.GetString(7));
+                            string howToUse = reader.GetString(8);
 
                             Category category = new CategoryDAO().GetCategoryById(categoryId);
 
-                            Skincare skincare = new Skincare(id, name, price, description, category, quantity, "Skincare", skinType, howToUse);
+                            Skincare skincare = new Skincare(id, name, price, description, category, quantity, "Skincare", skinType, howToUse, picture);
                             skincareProducts.Add(skincare);
                         }
                     }
@@ -424,6 +427,7 @@ namespace DataAccessLayer
 
             return skincareProducts;
         }
+
 
     }
 }

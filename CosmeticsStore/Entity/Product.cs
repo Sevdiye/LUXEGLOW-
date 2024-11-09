@@ -15,6 +15,7 @@ namespace Entity
         private Category category;
         private int quantity;
         private string type;
+        private byte[] picture;
 
         public int Id => id;
         public string Name => name;
@@ -23,8 +24,9 @@ namespace Entity
         public Category Category => category;
         public int Quantity => quantity;
         public string Type => type;
-        
-        public Product(int id, string name, decimal price, string description, Category category, int quantity, string type)
+        public byte[] Picture => picture;
+
+        public Product(int id, string name, decimal price, string description, Category category, int quantity, string type, byte[] picture = null)
         {
             this.id = id;
             this.name = name;
@@ -33,17 +35,16 @@ namespace Entity
             this.category = category;
             this.quantity = quantity;
             this.type = type;
-        }    
+            this.picture = picture;
+        }
         public decimal CalculateShippingCost()
-        {
-       
+        {   
             if (Price > 50)
             {
                 return 0m; 
             }
             else
             {
-                
                 return 5m;
             }
         }

@@ -12,6 +12,7 @@ namespace Entity
         Processing,
         Shipped,
         Delivered,
-        Cancelled
+        Cancelled,
+        Cart
     }
 }
