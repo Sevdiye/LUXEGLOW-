@@ -3,11 +3,16 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Manager;
 using DataAcceessLayer;
+using DataAccessLayer;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IUserDAO, UserDAO>();
+
+
+builder.Services.AddScoped<ProductManager>();
+builder.Services.AddScoped<IProductDAO, ProductDAO>();
 // Add services to the container.
 builder.Services.AddRazorPages();
 

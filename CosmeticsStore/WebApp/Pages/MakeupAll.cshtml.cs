@@ -1,13 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Authorization;
-using System.Data;
+using Microsoft.Extensions.Logging;
 using Entity;
-using System.Security.Claims;
 using Manager;
-using Microsoft.AspNetCore.Identity;
-using Models;
-using static System.Reflection.Metadata.BlobBuilder;
+using System.Collections.Generic;
 
 namespace WebApp.Pages
 {
@@ -15,37 +11,31 @@ namespace WebApp.Pages
     {
         private readonly ILogger<MakeupAllModel> logger;
         private readonly ProductManager productManager;
+
         public List<Makeup> MakeupProducts { get; private set; }
         public int CurrentPage { get; private set; }
         public int TotalPages { get; private set; }
+        private const int PageSize = 10; 
 
-        //public MakeupAllModel(ILogger<MakeupAllModel> logger)
-        //{
-        //    this.logger = logger;
-        //    this.productManager = new ProductManager(());
-        //}
+        public MakeupAllModel(ILogger<MakeupAllModel> logger, ProductManager productManager)
+        {
+            this.logger = logger;
+            this.productManager = productManager;
+        }
 
-        //public IActionResult OnGet(int? pageNumber)
-        //{
-        //    //int currentPageNumber = pageNumber ?? 1;
-        //    //int pageSize = 12;
+        public void OnGet(int pageNumber = 1)
+        {
+            CurrentPage = pageNumber;
 
-        //    //if (currentPageNumber < 1)
-        //    //{
-        //    //    return RedirectToPage("/Index", new { pageNumber = 1 });
-        //    //}
-        //    //List<Product> allProducts = productManager.GetAllProducts();
+            // Fetch all makeup products
+            var allMakeupProducts = productManager.GetAllMakeupProducts();
 
-        //    //Product = allProducts.Skip((currentPageNumber - 1) * pageSize)
-        //    //                       .Take(pageSize)
-        //    //                       .ToList();
-
-        //    //TotalPages = (int)Math.Ceiling((double)allProducts.Count / pageSize);
-
-        //    //CurrentPage = currentPageNumber;
-
-        //    //return Page();
-        //}
-
+            // Calculate pagination details
+            TotalPages = (int)Math.Ceiling(allMakeupProducts.Count / (double)PageSize);
+            MakeupProducts = allMakeupProducts
+                .Skip((CurrentPage - 1) * PageSize)
+                .Take(PageSize)
+                .ToList();
+        }
     }
 }
