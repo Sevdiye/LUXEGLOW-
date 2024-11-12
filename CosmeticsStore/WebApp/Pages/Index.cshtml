@@ -3,7 +3,12 @@
 @{
     ViewData["Title"] = "Home page";
 }
-
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
 <div class="container">
 
     <section class="hero-banner text-center mb-5">

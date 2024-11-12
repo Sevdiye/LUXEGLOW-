@@ -69,6 +69,11 @@ namespace Manager
         {
             return this.userDAO.GetUserById(id);
         }
+        public bool IsEmailInUse(string email)
+        {
+            return this.userDAO.GetUserByEmail(email) != null;
+        }
+
     }
 
 
