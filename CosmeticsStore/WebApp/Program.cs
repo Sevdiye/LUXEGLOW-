@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Manager;
 using DataAcceessLayer;
 using DataAccessLayer;
+using Manager.EmailStrategy;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,8 @@ builder.Services.AddScoped<IUserDAO, UserDAO>();
 
 builder.Services.AddScoped<ProductManager>();
 builder.Services.AddScoped<IProductDAO, ProductDAO>();
+builder.Services.AddScoped<IEmailStrategy, RegistrationEmail>();
+
 // Add services to the container.
 builder.Services.AddRazorPages();
 

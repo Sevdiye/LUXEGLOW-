@@ -73,6 +73,10 @@ namespace Manager
         {
             return this.userDAO.GetUserByEmail(email) != null;
         }
+        public UserEntity GetUserByEmail(string email)
+        {
+            return this.userDAO.GetUserByEmail(email);
+        }
 
     }
 
