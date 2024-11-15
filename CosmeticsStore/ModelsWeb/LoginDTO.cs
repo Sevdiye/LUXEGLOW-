@@ -5,16 +5,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Models
+namespace ModelsWeb
 {
     public class LoginDTO
     {
-       
-        [Required(ErrorMessage = "Please input your email address")]
-        [EmailAddress(ErrorMessage = "Invalid email address")]
+        [Required(ErrorMessage = "Please input your email address.")]
         public string EmailAddress { get; set; }
 
-        [Required(ErrorMessage = "Please input password")]
+        [Required(ErrorMessage = "Please input your password.")]       
         public string Password { get; set; }
     }
 }

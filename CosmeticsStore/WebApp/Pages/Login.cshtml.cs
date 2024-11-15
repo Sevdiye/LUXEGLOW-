@@ -6,7 +6,7 @@ using Manager;
 using Entity;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Models;
+using ModelsWeb;
 
 namespace WebApp.Pages
 {

@@ -2,8 +2,8 @@ using Entity;
 using Manager;
 using System.ComponentModel.DataAnnotations;
 
-using Models;
-using DataAcceessLayer;  // Namespace where LoginDTO resides
+using ModelsWeb;
+using DataAcceessLayer; 
 
 
 namespace DesktopApp

@@ -13,6 +13,7 @@
     <ProjectReference Include="..\DTO\Models.csproj" />
     <ProjectReference Include="..\Entity\Entity.csproj" />
     <ProjectReference Include="..\Manager\Manager.csproj" />
+    <ProjectReference Include="..\ModelsWeb\ModelsWeb.csproj" />
   </ItemGroup>
 
   <ItemGroup>
