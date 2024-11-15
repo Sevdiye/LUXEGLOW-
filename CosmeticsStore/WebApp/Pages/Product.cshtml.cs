@@ -6,7 +6,7 @@ using Entity;
 using System.Security.Claims;
 using Manager;
 using Microsoft.AspNetCore.Identity;
-using Models;
+
 namespace WebApp.Pages
 {
     public class ProductModel : PageModel

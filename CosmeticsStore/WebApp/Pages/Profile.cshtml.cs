@@ -6,7 +6,7 @@ using Entity;
 using System.Security.Claims;
 using Manager;
 using Microsoft.AspNetCore.Identity;
-using Models;
+using ModelsWeb;
 namespace WebApp.Pages
 {
     [Authorize(Roles = nameof(UserRole.Customer))]
