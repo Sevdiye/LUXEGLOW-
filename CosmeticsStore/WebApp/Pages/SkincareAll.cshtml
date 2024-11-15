@@ -4,7 +4,7 @@
     ViewData["Title"] = "Skincare Products";
 }
 
-<h1>Skincare Products</h1>
+<h1 class="text-center" style="margin:30px">Skincare Products</h1>
 
 @if (Model.SkincareProducts?.Any() == true)
 {
@@ -15,18 +15,18 @@
                 <div class="card h-100 product-card">
                     <div class="image-box">
                         <!-- Consistent image sizing, with placeholder if no image exists -->
-                        <img src="@product.Picture ?? " /images/placeholder.png""
+                        <img src="@product.Picture 
                              class="card-img-top"
                              alt="@product.Name" />
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">@product.Name</h5>
-                        <p class="card-text">$@product.Price</p>
+                        <p class="card-text">€@product.Price</p>
                         <div class="d-flex justify-content-center">
-                            <a href="/ProductDetails/@product.Id" class="btn btn-primary mr-3">View Details</a>
-                            <button class="btn btn-secondary add-to-cart-btn">
-                                <i class="fas fa-shopping-cart"></i>
-                            </button>
+                            <a href="/ProductDetails/@product.Id" class="btn btn-change-info mr-3">View Details</a>
+                            <a href="/Cart/Add/@product.Id" class="ml-3">
+                                <img src="~/images/cart-icon.png" alt="Add to Cart" style="width: 28px; height: 28px; margin-left: 30px" />
+                            </a>
                         </div>
 
                     </div>

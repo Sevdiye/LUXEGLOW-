@@ -4,7 +4,9 @@
     ViewData["Title"] = "Makeup Products";
 }
 
-<h1>Makeup Products</h1>
+
+<h1 class="text-center" style="margin:30px">Makeup Products</h1>
+
 
 @if (Model.MakeupProducts?.Any() == true)
 {
@@ -12,12 +14,22 @@
         @foreach (var product in Model.MakeupProducts)
         {
             <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <img src="@product.Picture" class="card-img-top" alt="@product.Name" />
+                <div class="card h-100 product-card">
+                    <div class="image-box">
+                        <!-- Consistent image sizing, with placeholder if no image exists -->
+                        <img src="@product.Picture"
+                             class="card-img-top"
+                             alt="@product.Name" />
+                    </div>
                     <div class="card-body">
                         <h5 class="card-title">@product.Name</h5>
-                        <p class="card-text">$@product.Price</p>
-                        <a href="/ProductDetails/@product.Id" class="btn btn-primary">View Details</a>
+                        <p class="card-text">€@product.Price</p>
+                        <div class="d-flex justify-content-center">
+                            <a href="/ProductDetails/@product.Id" class="btn btn-change-info mr-3">View Details</a>
+                            <a href="/Cart/Add/@product.Id" class="ml-3">
+                                <img src="~/images/cart-icon.png" alt="Add to Cart" style="width: 28px; height: 28px; margin-left: 30px" />
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
