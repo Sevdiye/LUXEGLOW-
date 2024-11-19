@@ -160,15 +160,18 @@ namespace DesktopApp.CRUDPages
                 txtHowToUse.Text = skincareProduct.HowToUse;
             }
 
-            // If there's an image, show it in the picture box
-            if (selectedProduct.Picture != null)
+            // If there's an image path, load and show the image in the picture box
+            if (!string.IsNullOrEmpty(selectedProduct.Picture))
             {
-                using (MemoryStream ms = new MemoryStream(selectedProduct.Picture))
+                try
                 {
-                    pictureBox1.Image = Image.FromStream(ms);
+                    pictureBox1.Image = Image.FromFile(selectedProduct.Picture); // Load from file path
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error loading image: {ex.Message}", "Image Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-
         }
 
         private void numericUpDownQuantity_ValueChanged(object sender, EventArgs e)
@@ -197,7 +200,6 @@ namespace DesktopApp.CRUDPages
         }
         private void LoadProductDetails(Product product)
         {
-            // Load common product details
             txtProductName.Text = product.Name;
             txtPrice.Text = product.Price.ToString();
             txtDescription.Text = product.Description;
@@ -205,11 +207,15 @@ namespace DesktopApp.CRUDPages
             cbbCategory.SelectedItem = product.Category;
 
             // Display the image in PictureBox, if applicable
-            if (product.Picture != null)
+            if (!string.IsNullOrEmpty(product.Picture))
             {
-                using (var ms = new MemoryStream(product.Picture))
+                try
                 {
-                    pictureBox1.Image = Image.FromStream(ms);
+                    pictureBox1.Image = Image.FromFile(product.Picture); // Load from file path
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error loading image: {ex.Message}", "Image Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else
@@ -230,8 +236,7 @@ namespace DesktopApp.CRUDPages
                 comboBoxSkinType.SelectedItem = skincareProduct.SkinType;
                 txtHowToUse.Text = skincareProduct.HowToUse;
             }
-        }
 
-       
+        }
     }
 }

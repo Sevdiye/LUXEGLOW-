@@ -11,9 +11,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<IUserDAO, UserDAO>();
 
-
+builder.Services.AddScoped<CategoryManager>();
 builder.Services.AddScoped<ProductManager>();
 builder.Services.AddScoped<IProductDAO, ProductDAO>();
+builder.Services.AddScoped<ICategoryDAO, CategoryDAO>();
 builder.Services.AddScoped<IEmailStrategy, RegistrationEmailStrategy>();
 
 // Add services to the container.

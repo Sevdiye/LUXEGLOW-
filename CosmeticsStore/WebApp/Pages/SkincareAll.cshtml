@@ -5,6 +5,19 @@
 }
 
 <h1 class="text-center" style="margin:30px">Skincare Products</h1>
+<div class="d-flex justify-content-between mb-4">
+    <div>
+        <form method="get">
+            <label for="sortBy">Sort by:</label>
+            <select id="sortBy" class="form-control" asp-for="SortBy" onchange="this.form.submit()">
+                <option value="NameAsc" selected="@((Model.SortBy == "NameAsc") ? "selected" : null)">Name (A to Z)</option>
+                <option value="NameDesc" selected="@((Model.SortBy == "NameDesc") ? "selected" : null)">Name (Z to A)</option>
+                <option value="PriceAsc" selected="@((Model.SortBy == "PriceAsc") ? "selected" : null)">Price (Low to High)</option>
+                <option value="PriceDesc" selected="@((Model.SortBy == "PriceDesc") ? "selected" : null)">Price (High to Low)</option>
+            </select>
+        </form>
+    </div>
+</div>
 
 @if (Model.SkincareProducts?.Any() == true)
 {
@@ -14,8 +27,8 @@
             <div class="col-md-4 mb-4">
                 <div class="card h-100 product-card">
                     <div class="image-box">
-                        <!-- Consistent image sizing, with placeholder if no image exists -->
-                        <img src="@product.Picture 
+                        <!-- Load the image from the file path -->
+                        <img src="@Url.Content(product.Picture)"
                              class="card-img-top"
                              alt="@product.Name" />
                     </div>
@@ -28,7 +41,6 @@
                                 <img src="~/images/cart-icon.png" alt="Add to Cart" style="width: 28px; height: 28px; margin-left: 30px" />
                             </a>
                         </div>
-
                     </div>
                 </div>
             </div>

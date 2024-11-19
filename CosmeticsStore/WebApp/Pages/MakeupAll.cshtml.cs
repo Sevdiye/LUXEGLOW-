@@ -27,10 +27,10 @@ namespace WebApp.Pages
         {
             CurrentPage = pageNumber;
 
-            // Fetch all makeup products
+
             var allMakeupProducts = productManager.GetAllMakeupProducts();
 
-            // Calculate pagination details
+           
             TotalPages = (int)Math.Ceiling(allMakeupProducts.Count / (double)PageSize);
             MakeupProducts = allMakeupProducts
                 .Skip((CurrentPage - 1) * PageSize)

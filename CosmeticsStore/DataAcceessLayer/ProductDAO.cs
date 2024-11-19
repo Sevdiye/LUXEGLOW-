@@ -215,7 +215,7 @@ namespace DataAccessLayer
                             int categoryId = reader.GetInt32(4);
                             int quantity = reader.GetInt32(5);
                             string type = reader.GetString(6);
-                            byte[] picture = reader.IsDBNull(7) ? null : (byte[])reader["Picture"];
+                            string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
 
                             Category category = new CategoryDAO().GetCategoryById(categoryId);
 
@@ -235,7 +235,7 @@ namespace DataAccessLayer
             return null;
         }
 
-        private Makeup GetMakeupById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] picture)
+        private Makeup GetMakeupById(int productId, string name, decimal price, string description, Category category, int quantity, string picture)
         {
             string query = "SELECT Color, FinishType, Coverage FROM Makeup WHERE fk_id = @ProductId";
 
@@ -263,7 +263,7 @@ namespace DataAccessLayer
             return null;
         }
 
-        private Skincare GetSkincareById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] picture)
+        private Skincare GetSkincareById(int productId, string name, decimal price, string description, Category category, int quantity, string picture)
         {
             string query = "SELECT SkinType, HowToUse FROM Skincare WHERE fk_id = @ProductId";
 
@@ -311,7 +311,7 @@ namespace DataAccessLayer
                             int categoryId = reader.GetInt32(4);
                             int quantity = reader.GetInt32(5);
                             string type = reader.GetString(6);
-                            byte[] picture = reader.IsDBNull(7) ? null : (byte[])reader["Picture"];
+                            string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
 
                             // Retrieve the category object
                             Category category = new CategoryDAO().GetCategoryById(categoryId);
@@ -370,7 +370,9 @@ namespace DataAccessLayer
                             string description = reader.GetString(3);
                             int categoryId = reader.GetInt32(4);
                             int quantity = reader.GetInt32(5);
-                            byte[] picture = reader.IsDBNull(6) ? null : (byte[])reader["Picture"];
+
+                            string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
+
                             string color = reader.GetString(7);
                             FinishType finishType = Enum.Parse<FinishType>(reader.GetString(8));
                             Coverage coverage = Enum.Parse<Coverage>(reader.GetString(9));
@@ -412,7 +414,7 @@ namespace DataAccessLayer
                             string description = reader.GetString(3);
                             int categoryId = reader.GetInt32(4);
                             int quantity = reader.GetInt32(5);
-                            byte[] picture = reader.IsDBNull(6) ? null : (byte[])reader["Picture"];
+                            string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
                             SkinType skinType = Enum.Parse<SkinType>(reader.GetString(7));
                             string howToUse = reader.GetString(8);
 

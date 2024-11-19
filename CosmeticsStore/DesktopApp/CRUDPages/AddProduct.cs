@@ -17,7 +17,7 @@ namespace DesktopApp.CRUDPages
     {
         private ProductManager productManager;
         private CategoryManager categoryManager;
-        private byte[] productImage;
+        private string productImagePath;
         public AddProduct(ProductManager productManager, CategoryManager categoryManager)
         {
             InitializeComponent();
@@ -91,7 +91,7 @@ namespace DesktopApp.CRUDPages
                 FinishType finishType = (FinishType)comboBoxFinishType.SelectedItem;
                 Coverage coverage = (Coverage)comboBoxCoverage.SelectedItem;
 
-                var product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage, productImage);
+                var product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage, productImagePath); // Pass image path
                 productManager.AddProduct(product);
             }
             else if (radioButtonSkincare.Checked)
@@ -100,7 +100,7 @@ namespace DesktopApp.CRUDPages
                 SkinType skinType = (SkinType)comboBoxSkinType.SelectedItem;
                 string howToUse = txtHowToUse.Text;
 
-                var product = new Skincare(0, name, price, description, selectedCategory, quantity, type, skinType, howToUse, productImage);
+                var product = new Skincare(0, name, price, description, selectedCategory, quantity, type, skinType, howToUse, productImagePath); // Pass image path
                 productManager.AddProduct(product);
             }
             else
@@ -113,6 +113,7 @@ namespace DesktopApp.CRUDPages
 
             ClearForm();
         }
+    
         private void ClearForm()
         {
             txtNameProduct.Clear();
@@ -200,12 +201,8 @@ namespace DesktopApp.CRUDPages
                     // Display the selected image in the PictureBox
                     pictureBox1.Image = Image.FromFile(openFileDialog.FileName);
 
-                    // Convert the image to a byte array for saving
-                    using (MemoryStream ms = new MemoryStream())
-                    {
-                        pictureBox1.Image.Save(ms, pictureBox1.Image.RawFormat);
-                        productImage = ms.ToArray();
-                    }
+                    // Save the file path of the selected image
+                    productImagePath = openFileDialog.FileName;
                 }
             }
 

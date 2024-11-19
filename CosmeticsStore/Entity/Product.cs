@@ -15,7 +15,7 @@ namespace Entity
         private Category category;
         private int quantity;
         private string type;
-        private byte[] picture;
+        private string picture;
 
         public int Id => id;
         public string Name => name;
@@ -24,9 +24,9 @@ namespace Entity
         public Category Category => category;
         public int Quantity => quantity;
         public string Type => type;
-        public byte[] Picture => picture;
+        public string Picture => picture;
 
-        public Product(int id, string name, decimal price, string description, Category category, int quantity, string type, byte[] picture = null)
+        public Product(int id, string name, decimal price, string description, Category category, int quantity, string type, string picture = null)
         {
             this.id = id;
             this.name = name;
