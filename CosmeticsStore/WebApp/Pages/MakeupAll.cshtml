@@ -4,9 +4,21 @@
     ViewData["Title"] = "Makeup Products";
 }
 
-
 <h1 class="text-center" style="margin:30px">Makeup Products</h1>
 
+<div class="d-flex justify-content-between mb-4">
+    <div>
+        <form method="get">
+            <label for="sortBy">Sort by:</label>
+             <select id="sortBy" class="form-control" asp-for="SortBy" onchange="this.form.submit()">
+                <option value="NameAsc" selected="@((Model.SortBy == "NameAsc") ? "selected" : null)">Name (A to Z)</option>
+                <option value="NameDesc" selected="@((Model.SortBy == "NameDesc") ? "selected" : null)">Name (Z to A)</option>
+                <option value="PriceAsc" selected="@((Model.SortBy == "PriceAsc") ? "selected" : null)">Price (Low to High)</option>
+                <option value="PriceDesc" selected="@((Model.SortBy == "PriceDesc") ? "selected" : null)">Price (High to Low)</option>
+            </select>
+        </form>
+    </div>
+</div>
 
 @if (Model.MakeupProducts?.Any() == true)
 {
@@ -16,10 +28,7 @@
             <div class="col-md-4 mb-4">
                 <div class="card h-100 product-card">
                     <div class="image-box">
-                        <!-- Consistent image sizing, with placeholder if no image exists -->
-                        <img src="@product.Picture"
-                             class="card-img-top"
-                             alt="@product.Name" />
+                        <img src="@product.Picture" class="card-img-top" alt="@product.Name" />
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">@product.Name</h5>
