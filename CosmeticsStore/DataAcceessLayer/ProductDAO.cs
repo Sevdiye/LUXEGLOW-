@@ -10,185 +10,233 @@ namespace DataAccessLayer
     {
         public void AddProduct(Product product)
         {
-            string query = "INSERT INTO Product (Name, Price, Description, fk_category_id, Quantity, Type, Picture) VALUES (@Name, @Price, @Description, @CategoryId, @Quantity, @Type, @Picture); SELECT SCOPE_IDENTITY();";
-
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                string query = "INSERT INTO Product (Name, Price, Description, fk_category_id, Quantity, Type, Picture) VALUES (@Name, @Price, @Description, @CategoryId, @Quantity, @Type, @Picture); SELECT SCOPE_IDENTITY();";
+
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@Name", product.Name);
-                    command.Parameters.AddWithValue("@Price", product.Price);
-                    command.Parameters.AddWithValue("@Description", product.Description);
-                    command.Parameters.AddWithValue("@CategoryId", product.Category.Id);
-                    command.Parameters.AddWithValue("@Quantity", product.Quantity);
-                    command.Parameters.AddWithValue("@Type", product.Type);
-                    command.Parameters.AddWithValue("@Picture", product.Picture ?? (object)DBNull.Value);
-
-                    int productId = Convert.ToInt32(command.ExecuteScalar());
-
-                    if (product is Makeup makeup)
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        AddMakeupProduct(makeup, productId);
-                    }
-                    else if (product is Skincare skincare)
-                    {
-                        AddSkincareProduct(skincare, productId);
+                        command.Parameters.AddWithValue("@Name", product.Name);
+                        command.Parameters.AddWithValue("@Price", product.Price);
+                        command.Parameters.AddWithValue("@Description", product.Description);
+                        command.Parameters.AddWithValue("@CategoryId", product.Category.Id);
+                        command.Parameters.AddWithValue("@Quantity", product.Quantity);
+                        command.Parameters.AddWithValue("@Type", product.Type);
+                        command.Parameters.AddWithValue("@Picture", product.Picture ?? (object)DBNull.Value);
+
+                        int productId = Convert.ToInt32(command.ExecuteScalar());
+
+                        if (product is Makeup makeup)
+                        {
+                            AddMakeupProduct(makeup, productId);
+                        }
+                        else if (product is Skincare skincare)
+                        {
+                            AddSkincareProduct(skincare, productId);
+                        }
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while adding the product.", ex);
+            }
         }
-
 
         private void AddMakeupProduct(Makeup makeup, int productId)
         {
-            string query = "INSERT INTO Makeup (fk_id, Color, FinishType, Coverage) VALUES (@ProductId, @Color, @FinishType, @Coverage)";
-
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                string query = "INSERT INTO Makeup (fk_id, Color, FinishType, Coverage) VALUES (@ProductId, @Color, @FinishType, @Coverage)";
+
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@ProductId", productId);
-                    command.Parameters.AddWithValue("@Color", makeup.Color);
-                    command.Parameters.AddWithValue("@FinishType", makeup.FinishType.ToString());
-                    command.Parameters.AddWithValue("@Coverage", makeup.Coverage.ToString());
-                    command.ExecuteNonQuery();
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ProductId", productId);
+                        command.Parameters.AddWithValue("@Color", makeup.Color);
+                        command.Parameters.AddWithValue("@FinishType", makeup.FinishType.ToString());
+                        command.Parameters.AddWithValue("@Coverage", makeup.Coverage.ToString());
+                        command.ExecuteNonQuery();
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while adding the makeup product details.", ex);
             }
         }
 
         private void AddSkincareProduct(Skincare skincare, int productId)
         {
-            string query = "INSERT INTO Skincare (fk_id, SkinType, HowToUse) VALUES (@ProductId, @SkinType, @HowToUse)";
-
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                string query = "INSERT INTO Skincare (fk_id, SkinType, HowToUse) VALUES (@ProductId, @SkinType, @HowToUse)";
+
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@ProductId", productId);
-                    command.Parameters.AddWithValue("@SkinType", skincare.SkinType.ToString());
-                    command.Parameters.AddWithValue("@HowToUse", skincare.HowToUse);
-                    command.ExecuteNonQuery();
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ProductId", productId);
+                        command.Parameters.AddWithValue("@SkinType", skincare.SkinType.ToString());
+                        command.Parameters.AddWithValue("@HowToUse", skincare.HowToUse);
+                        command.ExecuteNonQuery();
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while adding the skincare product details.", ex);
             }
         }
 
         public void UpdateProduct(Product product)
         {
-            string query = "UPDATE Product SET Name = @Name, Price = @Price, Description = @Description, fk_category_id = @CategoryId, Quantity = @Quantity, Type = @Type, Picture = @Picture WHERE Id = @Id";
-
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                string query = "UPDATE Product SET Name = @Name, Price = @Price, Description = @Description, fk_category_id = @CategoryId, Quantity = @Quantity, Type = @Type, Picture = @Picture WHERE Id = @Id";
+
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@Id", product.Id);
-                    command.Parameters.AddWithValue("@Name", product.Name);
-                    command.Parameters.AddWithValue("@Price", product.Price);
-                    command.Parameters.AddWithValue("@Description", product.Description);
-                    command.Parameters.AddWithValue("@CategoryId", product.Category.Id);
-                    command.Parameters.AddWithValue("@Quantity", product.Quantity);
-                    command.Parameters.AddWithValue("@Type", product.Type);
-                    command.Parameters.AddWithValue("@Picture", product.Picture ?? (object)DBNull.Value);
-
-                    command.ExecuteNonQuery();
-
-                    if (product is Makeup makeup)
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        UpdateMakeupProduct(makeup);
-                    }
-                    else if (product is Skincare skincare)
-                    {
-                        UpdateSkincareProduct(skincare);
+                        command.Parameters.AddWithValue("@Id", product.Id);
+                        command.Parameters.AddWithValue("@Name", product.Name);
+                        command.Parameters.AddWithValue("@Price", product.Price);
+                        command.Parameters.AddWithValue("@Description", product.Description);
+                        command.Parameters.AddWithValue("@CategoryId", product.Category.Id);
+                        command.Parameters.AddWithValue("@Quantity", product.Quantity);
+                        command.Parameters.AddWithValue("@Type", product.Type);
+                        command.Parameters.AddWithValue("@Picture", product.Picture ?? (object)DBNull.Value);
+
+                        command.ExecuteNonQuery();
+
+                        if (product is Makeup makeup)
+                        {
+                            UpdateMakeupProduct(makeup);
+                        }
+                        else if (product is Skincare skincare)
+                        {
+                            UpdateSkincareProduct(skincare);
+                        }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while updating the product.", ex);
             }
         }
 
         private void UpdateMakeupProduct(Makeup makeup)
         {
-            string query = "UPDATE Makeup SET Color = @Color, FinishType = @FinishType, Coverage = @Coverage WHERE fk_id = @ProductId";
-
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                using (SqlCommand command = new SqlCommand(query, connection))
+                string query = "UPDATE Makeup SET Color = @Color, FinishType = @FinishType, Coverage = @Coverage WHERE fk_id = @ProductId";
+
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@ProductId", makeup.Id);
-                    command.Parameters.AddWithValue("@Color", makeup.Color);
-                    command.Parameters.AddWithValue("@FinishType", makeup.FinishType.ToString());
-                    command.Parameters.AddWithValue("@Coverage", makeup.Coverage.ToString());
-                    command.ExecuteNonQuery();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ProductId", makeup.Id);
+                        command.Parameters.AddWithValue("@Color", makeup.Color);
+                        command.Parameters.AddWithValue("@FinishType", makeup.FinishType.ToString());
+                        command.Parameters.AddWithValue("@Coverage", makeup.Coverage.ToString());
+                        command.ExecuteNonQuery();
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while updating the makeup product details.", ex);
             }
         }
 
         private void UpdateSkincareProduct(Skincare skincare)
         {
-            string query = "UPDATE Skincare SET SkinType = @SkinType, HowToUse = @HowToUse WHERE fk_id = @ProductId";
-
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                using (SqlCommand command = new SqlCommand(query, connection))
+                string query = "UPDATE Skincare SET SkinType = @SkinType, HowToUse = @HowToUse WHERE fk_id = @ProductId";
+
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@ProductId", skincare.Id);
-                    command.Parameters.AddWithValue("@SkinType", skincare.SkinType.ToString());
-                    command.Parameters.AddWithValue("@HowToUse", skincare.HowToUse);
-                    command.ExecuteNonQuery();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ProductId", skincare.Id);
+                        command.Parameters.AddWithValue("@SkinType", skincare.SkinType.ToString());
+                        command.Parameters.AddWithValue("@HowToUse", skincare.HowToUse);
+                        command.ExecuteNonQuery();
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while updating the skincare product details.", ex);
             }
         }
 
         public void DeleteProduct(int productId)
         {
-            // First, retrieve the product type to determine the corresponding table
-            string productTypeQuery = "SELECT Type FROM Product WHERE Id = @Id";
-
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
+                
+                string productTypeQuery = "SELECT Type FROM Product WHERE Id = @Id";
 
-                string productType = string.Empty;
-
-                // Get the product type
-                using (SqlCommand command = new SqlCommand(productTypeQuery, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@Id", productId);
-                    object result = command.ExecuteScalar();
-                    if (result != null)
+                    connection.Open();
+
+                    string productType = string.Empty;
+
+                    
+                    using (SqlCommand command = new SqlCommand(productTypeQuery, connection))
                     {
-                        productType = result.ToString();
+                        command.Parameters.AddWithValue("@Id", productId);
+                        object result = command.ExecuteScalar();
+                        if (result != null)
+                        {
+                            productType = result.ToString();
+                        }
                     }
-                }
 
-                // Delete from the specific product table based on the type
-                if (productType == "Makeup")
-                {
-                    string deleteMakeupQuery = "DELETE FROM Makeup WHERE fk_id = @ProductId";
-                    using (SqlCommand command = new SqlCommand(deleteMakeupQuery, connection))
+                 
+                    if (productType == "Makeup")
                     {
-                        command.Parameters.AddWithValue("@ProductId", productId);
+                        string deleteMakeupQuery = "DELETE FROM Makeup WHERE fk_id = @ProductId";
+                        using (SqlCommand command = new SqlCommand(deleteMakeupQuery, connection))
+                        {
+                            command.Parameters.AddWithValue("@ProductId", productId);
+                            command.ExecuteNonQuery();
+                        }
+                    }
+                    else if (productType == "Skincare")
+                    {
+                        string deleteSkincareQuery = "DELETE FROM Skincare WHERE fk_id = @ProductId";
+                        using (SqlCommand command = new SqlCommand(deleteSkincareQuery, connection))
+                        {
+                            command.Parameters.AddWithValue("@ProductId", productId);
+                            command.ExecuteNonQuery();
+                        }
+                    }
+
+                   
+                    string deleteProductQuery = "DELETE FROM Product WHERE Id = @Id";
+                    using (SqlCommand command = new SqlCommand(deleteProductQuery, connection))
+                    {
+                        command.Parameters.AddWithValue("@Id", productId);
                         command.ExecuteNonQuery();
                     }
                 }
-                else if (productType == "Skincare")
-                {
-                    string deleteSkincareQuery = "DELETE FROM Skincare WHERE fk_id = @ProductId";
-                    using (SqlCommand command = new SqlCommand(deleteSkincareQuery, connection))
-                    {
-                        command.Parameters.AddWithValue("@ProductId", productId);
-                        command.ExecuteNonQuery();
-                    }
-                }
-
-                // Finally, delete from the Product table
-                string deleteProductQuery = "DELETE FROM Product WHERE Id = @Id";
-                using (SqlCommand command = new SqlCommand(deleteProductQuery, connection))
-                {
-                    command.Parameters.AddWithValue("@Id", productId);
-                    command.ExecuteNonQuery();
-                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error while deleting the product with ID {productId}.", ex);
             }
         }
 
@@ -197,39 +245,46 @@ namespace DataAccessLayer
         {
             string query = "SELECT Id, Name, Price, Description, fk_category_id, Quantity, Type, Picture FROM Product WHERE Id = @Id";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@Id", productId);
-
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        if (reader.Read())
+                        command.Parameters.AddWithValue("@Id", productId);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            int id = reader.GetInt32(0);
-                            string name = reader.GetString(1);
-                            decimal price = reader.GetDecimal(2);
-                            string description = reader.GetString(3);
-                            int categoryId = reader.GetInt32(4);
-                            int quantity = reader.GetInt32(5);
-                            string type = reader.GetString(6);
-                            string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
-
-                            Category category = new CategoryDAO().GetCategoryById(categoryId);
-
-                            if (type == "Makeup")
+                            if (reader.Read())
                             {
-                                return GetMakeupById(id, name, price, description, category, quantity, picture);
-                            }
-                            else if (type == "Skincare")
-                            {
-                                return GetSkincareById(id, name, price, description, category, quantity, picture);
+                                int id = reader.GetInt32(0);
+                                string name = reader.GetString(1);
+                                decimal price = reader.GetDecimal(2);
+                                string description = reader.GetString(3);
+                                int categoryId = reader.GetInt32(4);
+                                int quantity = reader.GetInt32(5);
+                                string type = reader.GetString(6);
+                                string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
+
+                                Category category = new CategoryDAO().GetCategoryById(categoryId);
+
+                                if (type == "Makeup")
+                                {
+                                    return GetMakeupById(id, name, price, description, category, quantity, picture);
+                                }
+                                else if (type == "Skincare")
+                                {
+                                    return GetSkincareById(id, name, price, description, category, quantity, picture);
+                                }
                             }
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error fetching product with ID {productId}. Details: {ex.Message}", ex);
             }
 
             return null;
@@ -239,25 +294,32 @@ namespace DataAccessLayer
         {
             string query = "SELECT Color, FinishType, Coverage FROM Makeup WHERE fk_id = @ProductId";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@ProductId", productId);
-
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        if (reader.Read())
-                        {
-                            string color = reader.GetString(0);
-                            FinishType finishType = Enum.Parse<FinishType>(reader.GetString(1));
-                            Coverage coverage = Enum.Parse<Coverage>(reader.GetString(2));
+                        command.Parameters.AddWithValue("@ProductId", productId);
 
-                            return new Makeup(productId, name, price, description, category, quantity, "Makeup", color, finishType, coverage, picture);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                string color = reader.GetString(0);
+                                FinishType finishType = Enum.Parse<FinishType>(reader.GetString(1));
+                                Coverage coverage = Enum.Parse<Coverage>(reader.GetString(2));
+
+                                return new Makeup(productId, name, price, description, category, quantity, "Makeup", color, finishType, coverage, picture);
+                            }
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error fetching makeup details for product ID {productId}. Details: {ex.Message}", ex);
             }
 
             return null;
@@ -267,24 +329,31 @@ namespace DataAccessLayer
         {
             string query = "SELECT SkinType, HowToUse FROM Skincare WHERE fk_id = @ProductId";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@ProductId", productId);
-
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        if (reader.Read())
-                        {
-                            SkinType skinType = Enum.Parse<SkinType>(reader.GetString(0));
-                            string howToUse = reader.GetString(1);
+                        command.Parameters.AddWithValue("@ProductId", productId);
 
-                            return new Skincare(productId, name, price, description, category, quantity, "Skincare", skinType, howToUse, picture);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                SkinType skinType = Enum.Parse<SkinType>(reader.GetString(0));
+                                string howToUse = reader.GetString(1);
+
+                                return new Skincare(productId, name, price, description, category, quantity, "Skincare", skinType, howToUse, picture);
+                            }
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error fetching skincare details for product ID {productId}. Details: {ex.Message}", ex);
             }
 
             return null;
@@ -295,55 +364,63 @@ namespace DataAccessLayer
             List<Product> products = new List<Product>();
             string query = "SELECT Id, Name, Price, Description, fk_category_id, Quantity, Type, Picture FROM Product";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        while (reader.Read())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            int id = reader.GetInt32(0);
-                            string name = reader.GetString(1);
-                            decimal price = reader.GetDecimal(2);
-                            string description = reader.GetString(3);
-                            int categoryId = reader.GetInt32(4);
-                            int quantity = reader.GetInt32(5);
-                            string type = reader.GetString(6);
-                            string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
+                            while (reader.Read())
+                            {
+                                int id = reader.GetInt32(0);
+                                string name = reader.GetString(1);
+                                decimal price = reader.GetDecimal(2);
+                                string description = reader.GetString(3);
+                                int categoryId = reader.GetInt32(4);
+                                int quantity = reader.GetInt32(5);
+                                string type = reader.GetString(6);
+                                string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
 
-                            // Retrieve the category object
-                            Category category = new CategoryDAO().GetCategoryById(categoryId);
+                                // Retrieve the category object
+                                Category category = new CategoryDAO().GetCategoryById(categoryId);
 
-                            // Determine if the product is Makeup or Skincare and get the corresponding details
-                            if (type == "Makeup")
-                            {
-                                Makeup makeup = GetMakeupById(id, name, price, description, category, quantity, picture);
-                                if (makeup != null)
+                                // Determine if the product is Makeup or Skincare and get the corresponding details
+                                if (type == "Makeup")
                                 {
-                                    products.Add(makeup);
+                                    Makeup makeup = GetMakeupById(id, name, price, description, category, quantity, picture);
+                                    if (makeup != null)
+                                    {
+                                        products.Add(makeup);
+                                    }
                                 }
-                            }
-                            else if (type == "Skincare")
-                            {
-                                Skincare skincare = GetSkincareById(id, name, price, description, category, quantity, picture);
-                                if (skincare != null)
+                                else if (type == "Skincare")
                                 {
-                                    products.Add(skincare);
+                                    Skincare skincare = GetSkincareById(id, name, price, description, category, quantity, picture);
+                                    if (skincare != null)
+                                    {
+                                        products.Add(skincare);
+                                    }
                                 }
-                            }
-                            else
-                            {
-                                products.Add(new Product(id, name, price, description, category, quantity, type, picture));
+                                else
+                                {
+                                    products.Add(new Product(id, name, price, description, category, quantity, type, picture));
+                                }
                             }
                         }
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error fetching all products. Details: {ex.Message}", ex);
+            }
 
             return products;
         }
+
 
 
         public List<Makeup> GetAllMakeupProducts()
@@ -354,37 +431,44 @@ namespace DataAccessLayer
                            "FROM Product P " +
                            "INNER JOIN Makeup M ON P.Id = M.fk_id " +
                            "WHERE P.Type = 'Makeup'";
-
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        while (reader.Read())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            int id = reader.GetInt32(0);
-                            string name = reader.GetString(1);
-                            decimal price = reader.GetDecimal(2);
-                            string description = reader.GetString(3);
-                            int categoryId = reader.GetInt32(4);
-                            int quantity = reader.GetInt32(5);
+                            while (reader.Read())
+                            {
+                                int id = reader.GetInt32(0);
+                                string name = reader.GetString(1);
+                                decimal price = reader.GetDecimal(2);
+                                string description = reader.GetString(3);
+                                int categoryId = reader.GetInt32(4);
+                                int quantity = reader.GetInt32(5);
 
-                            string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
+                                string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
 
-                            string color = reader.GetString(7);
-                            FinishType finishType = Enum.Parse<FinishType>(reader.GetString(8));
-                            Coverage coverage = Enum.Parse<Coverage>(reader.GetString(9));
+                                string color = reader.GetString(7);
+                                FinishType finishType = Enum.Parse<FinishType>(reader.GetString(8));
+                                Coverage coverage = Enum.Parse<Coverage>(reader.GetString(9));
 
-                            Category category = new CategoryDAO().GetCategoryById(categoryId);
+                                Category category = new CategoryDAO().GetCategoryById(categoryId);
 
-                            Makeup makeup = new Makeup(id, name, price, description, category, quantity, "Makeup", color, finishType, coverage, picture);
-                            makeupProducts.Add(makeup);
+                                Makeup makeup = new Makeup(id, name, price, description, category, quantity, "Makeup", color, finishType, coverage, picture);
+                                makeupProducts.Add(makeup);
+                            }
                         }
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error fetching makeup products. Details: {ex.Message}", ex);
+            }
+
 
             return makeupProducts;
         }
@@ -398,35 +482,40 @@ namespace DataAccessLayer
                            "FROM Product P " +
                            "INNER JOIN Skincare S ON P.Id = S.fk_id " +
                            "WHERE P.Type = 'Skincare'";
-
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        while (reader.Read())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            int id = reader.GetInt32(0);
-                            string name = reader.GetString(1);
-                            decimal price = reader.GetDecimal(2);
-                            string description = reader.GetString(3);
-                            int categoryId = reader.GetInt32(4);
-                            int quantity = reader.GetInt32(5);
-                            string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
-                            SkinType skinType = Enum.Parse<SkinType>(reader.GetString(7));
-                            string howToUse = reader.GetString(8);
+                            while (reader.Read())
+                            {
+                                int id = reader.GetInt32(0);
+                                string name = reader.GetString(1);
+                                decimal price = reader.GetDecimal(2);
+                                string description = reader.GetString(3);
+                                int categoryId = reader.GetInt32(4);
+                                int quantity = reader.GetInt32(5);
+                                string picture = reader.IsDBNull(7) ? null : reader.GetString(7);
+                                SkinType skinType = Enum.Parse<SkinType>(reader.GetString(7));
+                                string howToUse = reader.GetString(8);
 
-                            Category category = new CategoryDAO().GetCategoryById(categoryId);
+                                Category category = new CategoryDAO().GetCategoryById(categoryId);
 
-                            Skincare skincare = new Skincare(id, name, price, description, category, quantity, "Skincare", skinType, howToUse, picture);
-                            skincareProducts.Add(skincare);
+                                Skincare skincare = new Skincare(id, name, price, description, category, quantity, "Skincare", skinType, howToUse, picture);
+                                skincareProducts.Add(skincare);
+                            }
                         }
                     }
                 }
             }
-
+            catch (Exception ex)
+            {
+                throw new Exception($"Error fetching skincare products. Details: {ex.Message}", ex);
+            }
             return skincareProducts;
         }
 

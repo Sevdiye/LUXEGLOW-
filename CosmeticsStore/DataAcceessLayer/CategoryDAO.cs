@@ -11,16 +11,23 @@ namespace DataAcceessLayer
         {
             string query = "INSERT INTO Category (Name, Type, IsActive) VALUES (@Name, @Type, @IsActive)";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@Name", category.Name);
-                    command.Parameters.AddWithValue("@Type", category.Type);
-                    command.Parameters.AddWithValue("@IsActive", true); // Set new category as active
-                    command.ExecuteNonQuery();
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Name", category.Name);
+                        command.Parameters.AddWithValue("@Type", category.Type);
+                        command.Parameters.AddWithValue("@IsActive", true); 
+                        command.ExecuteNonQuery();
+                    }
                 }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while adding a category to the database.", ex);
             }
         }
 
@@ -28,16 +35,23 @@ namespace DataAcceessLayer
         {
             string query = "UPDATE Category SET Name = @Name, Type = @Type WHERE Id = @Id AND IsActive = 1";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@Id", category.Id);
-                    command.Parameters.AddWithValue("@Name", category.Name);
-                    command.Parameters.AddWithValue("@Type", category.Type);
-                    command.ExecuteNonQuery();
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Id", category.Id);
+                        command.Parameters.AddWithValue("@Name", category.Name);
+                        command.Parameters.AddWithValue("@Type", category.Type);
+                        command.ExecuteNonQuery();
+                    }
                 }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while updating the category in the database.", ex);
             }
         }
 
@@ -45,14 +59,21 @@ namespace DataAcceessLayer
         {
             string query = "UPDATE Category SET IsActive = 0 WHERE Id = @Id";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@Id", categoryId);
-                    command.ExecuteNonQuery();
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Id", categoryId);
+                        command.ExecuteNonQuery();
+                    }
                 }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while deactivating the category in the database.", ex);
             }
         }
 
@@ -61,24 +82,31 @@ namespace DataAcceessLayer
             List<Category> categories = new List<Category>();
             string query = "SELECT Id, Name, Type FROM Category WHERE IsActive = 1";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        while (reader.Read())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            Category category = new Category(
-                                reader.GetInt32(0),
-                                reader.GetString(1),
-                                reader.GetString(2)
-                            );
-                            categories.Add(category);
+                            while (reader.Read())
+                            {
+                                Category category = new Category(
+                                    reader.GetInt32(0),
+                                    reader.GetString(1),
+                                    reader.GetString(2)
+                                );
+                                categories.Add(category);
+                            }
                         }
                     }
                 }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while retrieving categories from the database.", ex);
             }
 
             return categories;
@@ -88,25 +116,32 @@ namespace DataAcceessLayer
         {
             string query = "SELECT Id, Name, Type FROM Category WHERE Id = @Id AND IsActive = 1";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@Id", categoryId);
-
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        if (reader.Read())
+                        command.Parameters.AddWithValue("@Id", categoryId);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            return new Category(
-                                reader.GetInt32(0),   // Id
-                                reader.GetString(1),  // Name
-                                reader.GetString(2)   // Type
-                            );
+                            if (reader.Read())
+                            {
+                                return new Category(
+                                    reader.GetInt32(0),   // Id
+                                    reader.GetString(1),  // Name
+                                    reader.GetString(2)   // Type
+                                );
+                            }
                         }
                     }
                 }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while retrieving the category by ID from the database.", ex);
             }
 
             return null;
