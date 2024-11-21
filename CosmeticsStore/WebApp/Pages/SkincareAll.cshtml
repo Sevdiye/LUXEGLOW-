@@ -5,6 +5,7 @@
 }
 
 <h1 class="text-center" style="margin:30px">Skincare Products</h1>
+
 <div class="d-flex justify-content-between mb-4">
     <div>
         <form method="get">
@@ -27,17 +28,15 @@
             <div class="col-md-4 mb-4">
                 <div class="card h-100 product-card">
                     <div class="image-box">
-                        <!-- Load the image from the file path -->
-                        <img src="@Url.Content(product.Picture)"
-                             class="card-img-top"
-                             alt="@product.Name" />
+                        <img src="@product.Picture" class="card-img-top" alt="@product.Name" />
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">@product.Name</h5>
                         <p class="card-text">€@product.Price</p>
                         <div class="d-flex justify-content-center">
-                            <a href="/ProductDetails/@product.Id" class="btn btn-change-info mr-3">View Details</a>
-                            <a href="/Cart/Add/@product.Id" class="ml-3">
+                            <a asp-page="/Product" asp-route-id="@product.Id" class="btn btn-change-info mr-3">View Details</a>
+
+                            <a asp-page="/Cart/Add" asp-route-id="@product.Id" class="ml-3">
                                 <img src="~/images/cart-icon.png" alt="Add to Cart" style="width: 28px; height: 28px; margin-left: 30px" />
                             </a>
                         </div>

@@ -135,7 +135,7 @@ namespace DataAcceessLayer
                                     reader.GetString(2)   // Type
                                 );
                             }
-                        }
+                        } 
                     }
                 }
             }
