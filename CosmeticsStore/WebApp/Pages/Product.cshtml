@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "Product Details";
 }
-
+<div class="contact-container my-5">
 <h1 class="text-center">@Model.Product.Name</h1>
 
 <div class="container mt-4">
@@ -12,31 +12,42 @@
             <img src="@Model.Product.Picture" class="img-fluid rounded" />
         </div>
         <div class="col-md-6">
-            <h5>Description</h5>
+                <h5><strong>Description</strong></h5>
             <p>@Model.Product.Description</p>
-            <h5><strong>Price:</strong> €@Model.Product.Price</h5>
-            <h5><strong>Category:</strong> @Model.Product.Category.ToString()</h5>
-            <h5><strong>Available Quantity:</strong> @Model.Product.Quantity</h5>
+                <h5><strong>Price:</strong></h5>
+                <p>€@Model.Product.Price</p>
+            <h5><strong>Category:</strong></h5>
+            <p>@Model.Product.Category.ToString()</p>
+
+                <h5><strong>Available Quantity:</strong></h5>
+                <p>@Model.Product.Quantity</p>
 
             @if (Model.Product.Type == "Makeup")
             {
                 var makeup = (Entity.Makeup)Model.Product;
-                <h5>Color: @makeup.Color</h5>
-                <h5>Finish Type: @makeup.FinishType</h5>
-                <h5>Coverage: @makeup.Coverage</h5>
+                    <h5><strong>Color:</strong></h5>
+                    <p>@makeup.Color</p>
+                    <h5><strong>Finish Type:</strong></h5>
+                    <p>@makeup.FinishType</p>
+                    <h5><strong>Coverage:</strong> @makeup.Coverage</h5>
+                    <p>@makeup.Coverage</p>
+
+                    <a asp-page="/Card" asp-route-id="@makeup.Id" class="btn btn-change-info mr-3">Add to cart</a>
             }
             else if (Model.Product.Type == "Skincare")
             {
                 var skincare = (Entity.Skincare)Model.Product;
-                <h5>Skin Type: @skincare.SkinType</h5>
-                <h5>How to Use: @skincare.HowToUse</h5>
+                    <h5><strong>Skin Type:</strong></h5>
+                    <p>@skincare.SkinType</p>
+                    <h5><strong>How to Use:</strong></h5>
+                     <p>@skincare.HowToUse</p>
+
+                    <a asp-page="/Card" asp-route-id="@skincare.Id" class="btn btn-change-info mr-3">Add to cart</a>
+                 
             }
 
-            <div class="mt-4">
-                <a href="/Cart/Add/@Model.Product.Id" class="btn btn-primary">
-                    Add to Cart
-                </a>
-            </div>
+           
         </div>
     </div>
+</div>
 </div>
