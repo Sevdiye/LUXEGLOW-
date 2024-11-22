@@ -59,11 +59,11 @@ namespace WebApp.Pages
 
             AuthenticationProperties authProperties = new AuthenticationProperties
             {
-                IsPersistent = false, 
-                ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(3) 
+                IsPersistent = true, 
+                ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(10) 
             };
 
-            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authProperties);
 
            
             return RedirectToPage("/Index"); 

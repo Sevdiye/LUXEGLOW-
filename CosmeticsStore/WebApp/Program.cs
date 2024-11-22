@@ -27,13 +27,12 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.LoginPath = new PathString("/Login");
         options.LogoutPath = new PathString("/Logout");
         options.AccessDeniedPath = new PathString("/AccessDeniedPage");
-       
     });
 
 var authProperties = new AuthenticationProperties
 {
-    IsPersistent = false, 
-    ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(3) 
+    IsPersistent = true, 
+    ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(10) 
 };
 
 var app = builder.Build();
