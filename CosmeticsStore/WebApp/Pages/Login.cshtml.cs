@@ -34,7 +34,7 @@ namespace WebApp.Pages
                 return Page();
             }
 
-            var userEntity = userManager.FindUser(Login.EmailAddress, Login.Password);
+            UserEntity userEntity = userManager.FindUser(Login.EmailAddress, Login.Password);
 
             if (userEntity == null)
             {
@@ -45,7 +45,7 @@ namespace WebApp.Pages
             {
                 throw new Exception();
             }
-            var claims = new List<Claim>
+            List<Claim> claims = new List<Claim>
             {
                 new Claim("Id", userEntity.Id.ToString()),
                 
@@ -53,11 +53,16 @@ namespace WebApp.Pages
                 new Claim(ClaimTypes.Role, userEntity.UserRole.ToString())
             };
 
-       
-            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+            ClaimsIdentity identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             ClaimsPrincipal principal = new ClaimsPrincipal(identity);
 
-            
+            AuthenticationProperties authProperties = new AuthenticationProperties
+            {
+                IsPersistent = false, 
+                ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(3) 
+            };
+
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
            

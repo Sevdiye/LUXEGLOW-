@@ -5,6 +5,7 @@ using Manager;
 using DataAcceessLayer;
 using DataAccessLayer;
 using Manager.EmailStrategy;
+using Microsoft.AspNetCore.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,7 +30,11 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
        
     });
 
-
+var authProperties = new AuthenticationProperties
+{
+    IsPersistent = false, 
+    ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(3) 
+};
 
 var app = builder.Build();
 
