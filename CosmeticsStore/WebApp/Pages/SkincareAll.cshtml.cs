@@ -39,7 +39,7 @@ namespace WebApp.Pages
             SortBy = sortBy;
 
             // Fetch all skincare products
-            var allSkincareProducts = productManager.GetAllSkincareProducts();
+            List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts();
 
            
 
