@@ -18,7 +18,6 @@ namespace WebApp.Pages
         public int TotalPages { get; private set; }
         private const int PageSize = 10;
 
-        // New property for sorting
         public string SortBy { get; set; }
 
         public MakeupAllModel(ILogger<MakeupAllModel> logger, ProductManager productManager)
@@ -29,10 +28,12 @@ namespace WebApp.Pages
 
         public void OnGet(int pageNumber = 1, string sortBy = "NameAsc")
         {
-            CurrentPage = pageNumber;
-            SortBy = sortBy; // Set the sort option
 
-            var allMakeupProducts = productManager.GetAllMakeupProducts();
+
+            CurrentPage = pageNumber;
+            SortBy = sortBy;
+
+            List<Makeup> allMakeupProducts = productManager.GetAllMakeupProducts();
 
             // Sorting logic
             switch (SortBy)

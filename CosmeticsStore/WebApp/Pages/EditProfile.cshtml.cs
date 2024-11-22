@@ -24,7 +24,7 @@ namespace WebApp.Pages
 
         public void OnGet()
         {
-            var userIdClaim = User.FindFirstValue("Id");
+            string userIdClaim = User.FindFirstValue("Id");
             if (int.TryParse(userIdClaim, out int id))
             {
                 UserProfile = userManager.GetUserById(id);
