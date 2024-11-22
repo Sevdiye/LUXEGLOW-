@@ -23,6 +23,7 @@ namespace WebApp.Pages
 
         public void OnGet()
         {
+
         }
 
         public IActionResult OnPost()
@@ -32,7 +33,6 @@ namespace WebApp.Pages
                 return Page();
             }
 
-            
             if (userManager.IsEmailInUse(Registration.EmailAddress))
             {
                 ModelState.AddModelError("Registration.EmailAddress", "The email is already in use by another user.");
@@ -41,7 +41,6 @@ namespace WebApp.Pages
 
             try
             {
-         
                 userManager.CreateCustomer(
                     Registration.FirstName,
                     Registration.LastName,
@@ -51,10 +50,8 @@ namespace WebApp.Pages
                     Registration.Address,
                     UserRole.Customer
                 );
-
                 
                 UserEntity userEntity = userManager.GetUserByEmail(Registration.EmailAddress);
-
                
                 emailStrategy.SendEmail(userEntity, "Thank you for registering!");
 

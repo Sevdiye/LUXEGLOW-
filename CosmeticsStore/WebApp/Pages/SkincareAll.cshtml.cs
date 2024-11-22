@@ -37,11 +37,8 @@ namespace WebApp.Pages
             CurrentPage = pageNumber;
             FilterCategory = filterCategory;
             SortBy = sortBy;
-
-            // Fetch all skincare products
-            List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts();
-
            
+            List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts();
 
             // Apply sorting
             switch (SortBy)
@@ -60,7 +57,6 @@ namespace WebApp.Pages
                     break;
             }
 
-            // Calculate pagination details
             TotalPages = (int)Math.Ceiling(allSkincareProducts.Count / (double)PageSize);
             SkincareProducts = allSkincareProducts
                 .Skip((CurrentPage - 1) * PageSize)

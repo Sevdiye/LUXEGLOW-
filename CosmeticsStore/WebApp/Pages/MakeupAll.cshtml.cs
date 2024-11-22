@@ -28,8 +28,6 @@ namespace WebApp.Pages
 
         public void OnGet(int pageNumber = 1, string sortBy = "NameAsc")
         {
-
-
             CurrentPage = pageNumber;
             SortBy = sortBy;
 
@@ -51,7 +49,7 @@ namespace WebApp.Pages
                     allMakeupProducts = allMakeupProducts.OrderByDescending(p => p.Price).ToList();
                     break;
                 default:
-                    allMakeupProducts = allMakeupProducts.OrderBy(p => p.Name).ToList(); // Default sorting by Name
+                    allMakeupProducts = allMakeupProducts.OrderBy(p => p.Name).ToList(); 
                     break;
             }
 

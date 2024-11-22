@@ -25,7 +25,7 @@ namespace DataAccessLayer
                         command.Parameters.AddWithValue("@CategoryId", product.Category.Id);
                         command.Parameters.AddWithValue("@Quantity", product.Quantity);
                         command.Parameters.AddWithValue("@Type", product.Type);
-                        command.Parameters.AddWithValue("@Picture", product.Picture ?? (object)DBNull.Value);
+                        command.Parameters.AddWithValue("@Picture", (object)product.Picture ?? DBNull.Value);
 
                         int productId = Convert.ToInt32(command.ExecuteScalar());
 

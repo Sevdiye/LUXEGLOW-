@@ -23,7 +23,6 @@ namespace WebApp.Pages
 
         public void OnGet()
         {
-            
             string userIdClaim = User.FindFirstValue("Id");
             if (int.TryParse(userIdClaim, out int id))
             {

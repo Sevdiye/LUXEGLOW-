@@ -28,7 +28,10 @@
             <div class="col-md-4 mb-4">
                 <div class="card h-100 product-card">
                     <div class="image-box">
-                        <img src="@product.Picture" class="card-img-top" alt="@product.Name" />
+                        <!-- Debugging image path -->
+                        <img src="@Url.Content("~/images/@product.Picture")" class="card-img-top" alt="@product.Name" />
+
+
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">@product.Name</h5>
