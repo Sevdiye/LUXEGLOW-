@@ -59,6 +59,7 @@ namespace DesktopApp
             {
                 dataGridViewProducts.DataSource = products;
                 dataGridViewProducts.Columns["Category"].Visible = false;
+                dataGridViewProducts.Columns["Picture"].Visible = false;
             }
             else
             {
@@ -117,11 +118,11 @@ namespace DesktopApp
         {
             if (dataGridViewProducts.SelectedRows.Count > 0)
             {
-                // Get the selected product
+               
                 var selectedRow = dataGridViewProducts.SelectedRows[0];
                 var selectedProduct = (Product)selectedRow.DataBoundItem;
 
-                // Confirm deletion
+        
                 var confirmResult = MessageBox.Show($"Are you sure you want to delete the product '{selectedProduct.Name}'?",
                                                      "Confirm Deletion",
                                                      MessageBoxButtons.YesNo,
@@ -157,9 +158,11 @@ namespace DesktopApp
 
                 var products = productManager.GetAllMakeupProducts();
                 dataGridViewMakeup.AutoGenerateColumns = true;
-                dataGridViewProducts.Columns["Category"].Visible = false;
+                
                 dataGridViewMakeup.DataSource = products;
-                // BindCategoriesToGrid(products);
+                dataGridViewMakeup.Columns["Category"].Visible = false;
+                dataGridViewMakeup.Columns["Picture"].Visible = false;
+                dataGridViewMakeup.Columns["Type"].Visible = false;
             }
             catch (Exception ex)
             {
@@ -174,9 +177,12 @@ namespace DesktopApp
 
                 var products = productManager.GetAllSkincareProducts();
                 dataGridViewSkincare.AutoGenerateColumns = true;
-                dataGridViewProducts.Columns["Category"].Visible = false;
+                
                 dataGridViewSkincare.DataSource = products;
-                //BindCategoriesToGrid(products);
+                dataGridViewSkincare.Columns["Category"].Visible = false;
+                dataGridViewSkincare.Columns["Picture"].Visible = false;
+                dataGridViewSkincare.Columns["Type"].Visible = false;
+
             }
             catch (Exception ex)
             {

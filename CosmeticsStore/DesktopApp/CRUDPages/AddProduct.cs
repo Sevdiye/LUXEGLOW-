@@ -199,38 +199,31 @@ namespace DesktopApp.CRUDPages
 
                 if (openFileDialog.ShowDialog() == DialogResult.OK)
                 {
-                    // Get the original file name of the uploaded image
+                  
                     string fileName = Path.GetFileName(openFileDialog.FileName);
 
-                    // Define the path to save the image in the wwwroot/images directory
+            
                     string savePath = Path.Combine(Application.StartupPath, "wwwroot", "images", fileName);
 
-                    // Ensure the directory exists
+         
                     string directoryPath = Path.GetDirectoryName(savePath);
                     if (!Directory.Exists(directoryPath))
                     {
                         Directory.CreateDirectory(directoryPath);
                     }
 
+                 
+                    File.Copy(openFileDialog.FileName, savePath, overwrite: true);
+
                     
-                    if (File.Exists(savePath))
-                    {
-                        MessageBox.Show("This image already exists. Please choose a different image.");
-                        return;
-                    }
-
-                    // Save the image to the defined path
-                    File.Copy(openFileDialog.FileName, savePath);
-
-                    // Display the selected image in the PictureBox
                     pictureBox1.Image = Image.FromFile(savePath);
 
-                    // Save the relative path (stored in the database) instead of the full file path
+                   
                     productImagePath = "/images/" + fileName;
-
                 }
             }
         }
+        
 
 
 

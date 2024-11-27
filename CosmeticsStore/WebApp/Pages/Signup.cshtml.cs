@@ -53,7 +53,7 @@ namespace WebApp.Pages
                 
                 UserEntity userEntity = userManager.GetUserByEmail(Registration.EmailAddress);
                
-                emailStrategy.SendEmail(userEntity, "Thank you for registering!");
+             
 
                 TempData["SuccessMessage"] = "Thank you for registering! Now you can log in.";
             }

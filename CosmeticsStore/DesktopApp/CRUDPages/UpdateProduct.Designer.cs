@@ -49,8 +49,6 @@
             label7 = new Label();
             label6 = new Label();
             label5 = new Label();
-            label4 = new Label();
-            cbbCategory = new ComboBox();
             btnUploadPic = new Button();
             pictureBox1 = new PictureBox();
             txtPrice = new TextBox();
@@ -76,7 +74,7 @@
             btnUpdateProduct.BackColor = Color.PaleVioletRed;
             btnUpdateProduct.Font = new Font("Segoe UI", 10F);
             btnUpdateProduct.ForeColor = Color.White;
-            btnUpdateProduct.Location = new Point(393, 873);
+            btnUpdateProduct.Location = new Point(395, 820);
             btnUpdateProduct.Name = "btnUpdateProduct";
             btnUpdateProduct.Size = new Size(209, 49);
             btnUpdateProduct.TabIndex = 25;
@@ -91,7 +89,7 @@
             cbbUpdate.Name = "cbbUpdate";
             cbbUpdate.Size = new Size(374, 28);
             cbbUpdate.TabIndex = 24;
-            //cbbUpdate.SelectedIndexChanged += cbbUpdate_SelectedIndexChanged;
+            cbbUpdate.SelectedIndexChanged += cbbUpdate_SelectedIndexChanged;
             // 
             // btnClosePage
             // 
@@ -119,7 +117,7 @@
             // 
             // numericUpDownQuantity
             // 
-            numericUpDownQuantity.Location = new Point(343, 413);
+            numericUpDownQuantity.Location = new Point(342, 351);
             numericUpDownQuantity.Name = "numericUpDownQuantity";
             numericUpDownQuantity.Size = new Size(64, 27);
             numericUpDownQuantity.TabIndex = 55;
@@ -130,7 +128,7 @@
             label8.AccessibleRole = AccessibleRole.ScrollBar;
             label8.AutoSize = true;
             label8.ForeColor = Color.DimGray;
-            label8.Location = new Point(339, 371);
+            label8.Location = new Point(338, 309);
             label8.Name = "label8";
             label8.Size = new Size(68, 20);
             label8.TabIndex = 54;
@@ -138,7 +136,7 @@
             // 
             // txtHowToUse
             // 
-            txtHowToUse.Location = new Point(168, 752);
+            txtHowToUse.Location = new Point(167, 690);
             txtHowToUse.Multiline = true;
             txtHowToUse.Name = "txtHowToUse";
             txtHowToUse.Size = new Size(239, 77);
@@ -150,7 +148,7 @@
             lblHowToUse.AccessibleRole = AccessibleRole.ScrollBar;
             lblHowToUse.AutoSize = true;
             lblHowToUse.ForeColor = Color.DimGray;
-            lblHowToUse.Location = new Point(32, 760);
+            lblHowToUse.Location = new Point(31, 698);
             lblHowToUse.Name = "lblHowToUse";
             lblHowToUse.Size = new Size(87, 20);
             lblHowToUse.TabIndex = 52;
@@ -160,7 +158,7 @@
             // comboBoxSkinType
             // 
             comboBoxSkinType.FormattingEnabled = true;
-            comboBoxSkinType.Location = new Point(168, 694);
+            comboBoxSkinType.Location = new Point(167, 632);
             comboBoxSkinType.Name = "comboBoxSkinType";
             comboBoxSkinType.Size = new Size(239, 28);
             comboBoxSkinType.TabIndex = 51;
@@ -171,7 +169,7 @@
             lblSkinType.AccessibleRole = AccessibleRole.ScrollBar;
             lblSkinType.AutoSize = true;
             lblSkinType.ForeColor = Color.DimGray;
-            lblSkinType.Location = new Point(32, 702);
+            lblSkinType.Location = new Point(31, 640);
             lblSkinType.Name = "lblSkinType";
             lblSkinType.Size = new Size(72, 20);
             lblSkinType.TabIndex = 50;
@@ -181,7 +179,7 @@
             // comboBoxCoverage
             // 
             comboBoxCoverage.FormattingEnabled = true;
-            comboBoxCoverage.Location = new Point(168, 801);
+            comboBoxCoverage.Location = new Point(167, 739);
             comboBoxCoverage.Name = "comboBoxCoverage";
             comboBoxCoverage.Size = new Size(239, 28);
             comboBoxCoverage.TabIndex = 49;
@@ -190,7 +188,7 @@
             // comboBoxFinishType
             // 
             comboBoxFinishType.FormattingEnabled = true;
-            comboBoxFinishType.Location = new Point(168, 752);
+            comboBoxFinishType.Location = new Point(167, 690);
             comboBoxFinishType.Name = "comboBoxFinishType";
             comboBoxFinishType.Size = new Size(239, 28);
             comboBoxFinishType.TabIndex = 48;
@@ -198,7 +196,7 @@
             // 
             // txtColor
             // 
-            txtColor.Location = new Point(168, 695);
+            txtColor.Location = new Point(167, 633);
             txtColor.Name = "txtColor";
             txtColor.Size = new Size(239, 27);
             txtColor.TabIndex = 47;
@@ -209,7 +207,7 @@
             lblCoverage.AccessibleRole = AccessibleRole.ScrollBar;
             lblCoverage.AutoSize = true;
             lblCoverage.ForeColor = Color.DimGray;
-            lblCoverage.Location = new Point(32, 809);
+            lblCoverage.Location = new Point(31, 747);
             lblCoverage.Name = "lblCoverage";
             lblCoverage.Size = new Size(75, 20);
             lblCoverage.TabIndex = 46;
@@ -221,7 +219,7 @@
             lblFinishType.AccessibleRole = AccessibleRole.ScrollBar;
             lblFinishType.AutoSize = true;
             lblFinishType.ForeColor = Color.DimGray;
-            lblFinishType.Location = new Point(32, 755);
+            lblFinishType.Location = new Point(31, 693);
             lblFinishType.Name = "lblFinishType";
             lblFinishType.Size = new Size(82, 20);
             lblFinishType.TabIndex = 45;
@@ -233,7 +231,7 @@
             lblColor.AccessibleRole = AccessibleRole.ScrollBar;
             lblColor.AutoSize = true;
             lblColor.ForeColor = Color.DimGray;
-            lblColor.Location = new Point(32, 702);
+            lblColor.Location = new Point(31, 640);
             lblColor.Name = "lblColor";
             lblColor.Size = new Size(48, 20);
             lblColor.TabIndex = 44;
@@ -242,7 +240,7 @@
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(33, 521);
+            txtDescription.Location = new Point(32, 459);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
             txtDescription.Size = new Size(374, 144);
@@ -253,7 +251,7 @@
             label7.AccessibleRole = AccessibleRole.ScrollBar;
             label7.AutoSize = true;
             label7.ForeColor = Color.DimGray;
-            label7.Location = new Point(33, 471);
+            label7.Location = new Point(32, 409);
             label7.Name = "label7";
             label7.Size = new Size(88, 20);
             label7.TabIndex = 41;
@@ -264,7 +262,7 @@
             label6.AccessibleRole = AccessibleRole.ScrollBar;
             label6.AutoSize = true;
             label6.ForeColor = Color.DimGray;
-            label6.Location = new Point(33, 371);
+            label6.Location = new Point(32, 309);
             label6.Name = "label6";
             label6.Size = new Size(44, 20);
             label6.TabIndex = 40;
@@ -275,30 +273,11 @@
             label5.AccessibleRole = AccessibleRole.ScrollBar;
             label5.AutoSize = true;
             label5.ForeColor = Color.DimGray;
-            label5.Location = new Point(33, 420);
+            label5.Location = new Point(32, 358);
             label5.Name = "label5";
             label5.Size = new Size(17, 20);
             label5.TabIndex = 39;
             label5.Text = "€";
-            // 
-            // label4
-            // 
-            label4.AccessibleRole = AccessibleRole.ScrollBar;
-            label4.AutoSize = true;
-            label4.ForeColor = Color.DimGray;
-            label4.Location = new Point(33, 281);
-            label4.Name = "label4";
-            label4.Size = new Size(72, 20);
-            label4.TabIndex = 38;
-            label4.Text = "Category:";
-            // 
-            // cbbCategory
-            // 
-            cbbCategory.FormattingEnabled = true;
-            cbbCategory.Location = new Point(33, 314);
-            cbbCategory.Name = "cbbCategory";
-            cbbCategory.Size = new Size(374, 28);
-            cbbCategory.TabIndex = 37;
             // 
             // btnUploadPic
             // 
@@ -317,14 +296,14 @@
             // 
             pictureBox1.Location = new Point(562, 152);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(307, 351);
+            pictureBox1.Size = new Size(338, 351);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.TabIndex = 56;
             pictureBox1.TabStop = false;
             // 
             // txtPrice
             // 
-            txtPrice.Location = new Point(56, 413);
+            txtPrice.Location = new Point(55, 351);
             txtPrice.Name = "txtPrice";
             txtPrice.Size = new Size(125, 27);
             txtPrice.TabIndex = 43;
@@ -374,8 +353,6 @@
             Controls.Add(label7);
             Controls.Add(label6);
             Controls.Add(label5);
-            Controls.Add(label4);
-            Controls.Add(cbbCategory);
             Controls.Add(label3);
             Controls.Add(btnUpdateProduct);
             Controls.Add(cbbUpdate);
@@ -412,8 +389,6 @@
         private Label label7;
         private Label label6;
         private Label label5;
-        private Label label4;
-        private ComboBox cbbCategory;
         private Button btnUploadPic;
         private PictureBox pictureBox1;
         private TextBox txtPrice;
