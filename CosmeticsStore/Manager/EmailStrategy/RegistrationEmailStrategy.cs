@@ -16,13 +16,11 @@ namespace Manager.EmailStrategy
         {
             try
             {
-                // Parse information (session type, date, and time)
                 string[] infoParts = information.Split(new string[] { "&&" }, StringSplitOptions.None);
                 string sessionType = infoParts[0].Trim();
                 string sessionDate = infoParts[1].Trim();
                 string sessionTime = infoParts[2].Trim();
 
-                // Initialize SMTP client
                 using (SmtpClient client = new SmtpClient(_smtpHost))
                 {
                     client.Port = _smtpPort;
@@ -30,7 +28,6 @@ namespace Manager.EmailStrategy
                     client.UseDefaultCredentials = false;
                     client.Credentials = new NetworkCredential(_senderEmail, _senderPassword);
 
-                    // Create the email message
                     MailMessage message = new MailMessage
                     {
                         From = new MailAddress(_senderEmail),
@@ -54,13 +51,11 @@ namespace Manager.EmailStrategy
                     };
                     message.To.Add(user.Email);
 
-                    // Send the email
                     client.Send(message);
                 }
             }
             catch (Exception ex)
             {
-                // Just throw a new exception
                 throw new Exception("An error occurred while sending the registration email.", ex);
             }
         }

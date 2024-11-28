@@ -26,9 +26,9 @@ namespace DesktopApp.CRUDPages
             this.categoryManager = categoryManager;
             PopulateProductsIntoComboBox();
             cbbUpdate.SelectedIndexChanged += cbbUpdate_SelectedIndexChanged;
-            //FinishType finishType = (FinishType)comboBoxFinishType.SelectedItem;
-            //Coverage coverage = (Coverage)comboBoxCoverage.SelectedItem;
-            //SkinType skinType = (SkinType)comboBoxSkinType.SelectedItem;
+            comboBoxSkinType.DataSource = Enum.GetValues(typeof(SkinType));
+            comboBoxFinishType.DataSource = Enum.GetValues(typeof(FinishType));
+            comboBoxCoverage.DataSource = Enum.GetValues(typeof(Coverage));
         }
         private void PopulateProductsIntoComboBox()
         {
@@ -136,13 +136,11 @@ namespace DesktopApp.CRUDPages
             int selectedProductId = (int)cbbUpdate.SelectedValue;
             Product selectedProduct = productManager.GetProductById(selectedProductId);
 
-            // Populate common fields first
             txtPrice.Text = selectedProduct.Price.ToString();
             txtDescription.Text = selectedProduct.Description;
             numericUpDownQuantity.Value = selectedProduct.Quantity;
-          //  cbbCategory.SelectedItem = selectedProduct.Category;
 
-            // Now handle specific fields for Makeup or Skincare via polymorphism
+            //polymorphism
             if (selectedProduct is Makeup makeupProduct)
             {
                 ShowMakeupControls();
@@ -157,12 +155,11 @@ namespace DesktopApp.CRUDPages
                 txtHowToUse.Text = skincareProduct.HowToUse;
             }
 
-            // If there's an image path, load and show the image in the picture box
             if (!string.IsNullOrEmpty(selectedProduct.Picture))
             {
                 try
                 {
-                    pictureBox1.Image = Image.FromFile(selectedProduct.Picture); // Load from file path
+                    pictureBox1.Image = Image.FromFile(selectedProduct.Picture); 
                 }
                 catch (Exception ex)
                 {
@@ -223,18 +220,16 @@ namespace DesktopApp.CRUDPages
             {
                 try
                 {
-                    // Resolve the full path of the image
                     string fullPath = Path.Combine(baseImagePath, product.Picture.TrimStart('/'));
 
-                    // Check if the file exists before attempting to load it
                     if (File.Exists(fullPath))
                     {
-                        pictureBox1.Image = Image.FromFile(fullPath); // Load the image
+                        pictureBox1.Image = Image.FromFile(fullPath);
                     }
                     else
                     {
                         MessageBox.Show($"Image file not found at path: {fullPath}", "Image Load Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        pictureBox1.Image = null; // Clear the image if not found
+                        pictureBox1.Image = null; 
                     }
                 }
                 catch (Exception ex)
@@ -244,10 +239,9 @@ namespace DesktopApp.CRUDPages
             }
             else
             {
-                pictureBox1.Image = null; // Clear the image if no path is available
+                pictureBox1.Image = null;
             }
 
-            // Product-specific details
             if (product is Makeup makeupProduct)
             {
                 ShowMakeupControls();
@@ -270,15 +264,12 @@ namespace DesktopApp.CRUDPages
             {
                 try
                 {
-                    // Get the selected product's ID
                     var selectedValue = ((dynamic)cbbUpdate.SelectedItem).Value;
 
-                    // Retrieve the product details using the ProductManager
                     Product selectedProduct = productManager.GetProductById(selectedValue);
 
                     if (selectedProduct != null)
                     {
-                        // Load the product details into the form
                         LoadProductDetails(selectedProduct);
                     }
                     else
