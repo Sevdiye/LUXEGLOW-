@@ -14,8 +14,8 @@ namespace WebApp.Pages
     {
         private readonly UserManager userManager;
 
-      //  [BindProperty]
-        public UserEntity UserProfile { get; set; }
+        [BindProperty]
+        public UpdateMyAccount UserProfile { get; set; }
 
         public EditProfileModel(UserManager userManager)
         {
@@ -27,29 +27,71 @@ namespace WebApp.Pages
             string userIdClaim = User.FindFirstValue("Id");
             if (int.TryParse(userIdClaim, out int id))
             {
-                UserProfile = userManager.GetUserById(id);
+                UserEntity user = userManager.GetUserById(id);
+
+                UserProfile = new UpdateMyAccount
+                {
+                    EmailAddress = user.Email,
+                    PhoneNumber = user.PhoneNumber,
+                    Address = user.Address,
+                };
             }
         }
 
         public IActionResult OnPost()
         {
-            //if (!ModelState.IsValid)
-            //{
-            //    return Page();
-            //}
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
 
-            //var userIdClaim = User.FindFirstValue("Id");
-            //if (int.TryParse(userIdClaim, out int id))
-            //{
-            //    var existingUser = userManager.GetUserById(id);
-            //    if (existingUser != null)
-            //    {
-                   
-            //        userManager.UpdateUser(existingUser);
-            //    }
-            //}
+            string userIdClaim = User.FindFirstValue("Id");
+            if (int.TryParse(userIdClaim, out int id))
+            {
+               UserEntity user = userManager.GetUserById(id);
 
-            return RedirectToPage("/Profile");
+               if (user != null)
+               {
+            
+                   if (UserProfile.EmailAddress != null && UserProfile.EmailAddress != user.Email && // Exclude the current user's email
+                       userManager.IsEmailInUse(UserProfile.EmailAddress))
+                   {
+                       ModelState.AddModelError("UserProfile.EmailAddress", "This email address is already in use.");
+                       return Page();
+                   }
+
+                   UserEntity updatedUserInfo = new UserEntity(
+                   id: user.Id,
+                   firstName: user.FirstName,
+                   lastName: user.LastName,
+                   password: user.Password,
+                   passwordSalt: user.PasswordSalt,
+                   email: UserProfile.EmailAddress ?? user.Email,
+                   phoneNumber: !string.IsNullOrEmpty(UserProfile.PhoneNumber)? UserProfile.PhoneNumber: user.PhoneNumber,
+                   address: UserProfile.Address ?? user.Address,
+                   userRole: UserRole.Customer);
+
+                   try
+                   {
+                      userManager.UpdateUser(updatedUserInfo);
+                      return RedirectToPage("/Profile");
+                   }
+                   catch (Exception ex)
+                   {
+                      ModelState.AddModelError(string.Empty, $"An error occurred: {ex.Message}");
+                   }
+               }
+               else
+               {
+                   ModelState.AddModelError(string.Empty, "User not found.");
+               }
+            }
+            else
+            {
+               ModelState.AddModelError(string.Empty, "Invalid user ID.");
+            }
+
+            return Page();
         }
-    }
+    }  
 }

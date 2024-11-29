@@ -326,10 +326,6 @@ section {
 }
 
 .profile-details {
-    background-color: #fdf0e3;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     max-width: 600px;
     margin: 0 auto;
     font-family: Arial, sans-serif;
@@ -351,11 +347,10 @@ section {
     .profile-item p {
         font-size: 16px;
         color: #333;
-        padding: 8px 12px;
-      
+        padding: 0; /* Remove padding */
         width: 100%;
+        background: none; /* Remove background */
     }
-
 .button-container {
     text-align: center;
     margin-top: 20px;
@@ -452,7 +447,100 @@ section {
 /* Placeholder for products without images */
 
 
-/
+.edit-profile-section {
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+}
+
+.page-title {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.edit-profile-form .form-group {
+    margin-bottom: 20px;
+}
+
+.edit-profile-form label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #f181a3;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.edit-profile-form .form-control {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+    .edit-profile-form .form-control:focus {
+        outline: none;
+        border-color: #f181a3;
+        box-shadow: 0 0 5px rgba(241, 129, 163, 0.5);
+    }
+
+.edit-profile-form textarea.form-control {
+    resize: vertical;
+    height: 100px;
+}
+
+.edit-profile-form .text-danger {
+    font-size: 13px;
+    color: red;
+    margin-top: 5px;
+    display: block;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.edit-profile-form .btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.edit-profile-form .btn-primary {
+    background-color: #f181a3;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+    .edit-profile-form .btn-primary:hover {
+        background-color: #e76991;
+    }
+
+.edit-profile-form .btn-secondary {
+    background-color: #ccc;
+    color: #333;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    cursor: pointer;
+}
+
+    .edit-profile-form .btn-secondary:hover {
+        background-color: #b0b0b0;
+    }
+
+
 
 /* Pagination styling */
 .pagination-container {
