@@ -5,7 +5,12 @@
 
 <div class="contact-container my-5">
     <h1 class="text-center">My profile</h1>
-
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
     <div class="profile-details">
         <div class="profile-item">
             <label for="name">Name:</label>
@@ -31,7 +36,7 @@
         <a asp-page="/EditProfile" class="btn btn-change-info mr-3">Change Information</a>
     </div>
     <div class="button-container">
-        <a asp-page="/EditProfile" class="btn btn-change-info mr-3">Change Password</a>
+        <a asp-page="/ChangePassword" class="btn btn-change-info mr-3"> Change Password </a>
     </div>
 </div>
 
