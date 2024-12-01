@@ -15,7 +15,7 @@ namespace WebApp.Pages
         private readonly UserManager userManager;
 
         [BindProperty]
-        public UpdateMyAccount UserProfile { get; set; }
+        public UpdateAccountDTO UserProfile { get; set; }
 
         public EditProfileModel(UserManager userManager)
         {
@@ -29,7 +29,7 @@ namespace WebApp.Pages
             {
                 UserEntity user = userManager.GetUserById(id);
 
-                UserProfile = new UpdateMyAccount
+                UserProfile = new UpdateAccountDTO
                 {
                     EmailAddress = user.Email,
                     PhoneNumber = user.PhoneNumber,

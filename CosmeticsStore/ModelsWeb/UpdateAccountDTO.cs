@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ModelsWeb
 {
-    public class UpdateMyAccount
+    public class UpdateAccountDTO
     {
         [EmailAddress(ErrorMessage = "Invalid email address")]
         public string EmailAddress { get; set; }
