@@ -85,7 +85,7 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@OrderId", orderItem.Id);
+                        command.Parameters.AddWithValue("@OrderId", orderItem.Order.Id);
                         command.Parameters.AddWithValue("@ProductId", orderItem.Product.Id);
                         command.Parameters.AddWithValue("@Quantity", orderItem.Quantity);
                         command.ExecuteNonQuery();
@@ -97,5 +97,44 @@ namespace DataAcceessLayer
                 throw new Exception("Error while adding an order item to the database.", ex);
             }
         }
+        public Order GetCartByUserId(int userId)
+{
+    string query = "SELECT id, order_date, status, total_price FROM [Order] " +
+                   "WHERE fk_user_id = @UserId AND status = @Status";
+
+    try
+    {
+        using (SqlConnection connection = GetConnection())
+        {
+            connection.Open();
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@UserId", userId);
+                command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return new Order(
+                            reader.GetInt32(0), // Id
+                            null,              // User
+                            reader.GetDateTime(1), // OrderDate
+                            reader.GetDecimal(3), // TotalPrice
+                            Enum.Parse<OrderStatus>(reader.GetString(2)) // Status
+                        );
+                    }
+                }
+            }
+        }
+    }
+    catch (SqlException ex)
+    {
+        throw new Exception("Error while retrieving the cart order from the database.", ex);
+    }
+
+    return null;
+}
+
     }
 }

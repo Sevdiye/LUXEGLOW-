@@ -41,10 +41,10 @@ namespace WebApp.Pages
                 ModelState.AddModelError("Password", "Wrong credentials.");
                 return Page();
             }
-            if(userEntity.Id==null || userEntity.Id==0)
-            {
-                throw new Exception();
-            }
+            //if(userEntity.Id==null || userEntity.Id==0)
+            //{
+            //    throw new Exception();
+            //}
             List<Claim> claims = new List<Claim>
             {
                 new Claim("Id", userEntity.Id.ToString()),

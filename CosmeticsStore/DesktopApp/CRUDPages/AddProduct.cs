@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,14 +18,16 @@ namespace DesktopApp.CRUDPages
     {
         private ProductManager productManager;
         private CategoryManager categoryManager;
-        private string productImagePath;
+        //private string productImagePath;
+        private byte[] productImageBytes;
+
         public AddProduct(ProductManager productManager, CategoryManager categoryManager)
         {
             InitializeComponent();
             PopulateComboBoxes();
             this.productManager = productManager;
             this.categoryManager = categoryManager;
-
+            SetDefaultImage();
 
         }
         protected override void WndProc(ref Message m)
@@ -37,7 +40,19 @@ namespace DesktopApp.CRUDPages
         private const int WM_NCHITTEST = 0x84;
         private const int HT_CLIENT = 0x1;
         private const int HT_CAPTION = 0x2;
-
+        private void SetDefaultImage()
+        {
+            string defaultImagePath = Path.Combine(Application.StartupPath, "wwwroot", "images", "noimageavailable.jpg");
+            if (File.Exists(defaultImagePath))
+            {
+                productImageBytes = File.ReadAllBytes(defaultImagePath);
+                pictureBox1.Image = Image.FromFile(defaultImagePath);
+            }
+            else
+            {
+                MessageBox.Show("Default image not found", "Default Image Missing", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
 
         private void PopulateComboBoxes()
         {
@@ -91,7 +106,7 @@ namespace DesktopApp.CRUDPages
                 FinishType finishType = (FinishType)comboBoxFinishType.SelectedItem;
                 Coverage coverage = (Coverage)comboBoxCoverage.SelectedItem;
 
-                var product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage, productImagePath); // Pass image path
+                var product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage, productImageBytes);
                 productManager.AddProduct(product);
             }
             else if (radioButtonSkincare.Checked)
@@ -100,7 +115,7 @@ namespace DesktopApp.CRUDPages
                 SkinType skinType = (SkinType)comboBoxSkinType.SelectedItem;
                 string howToUse = txtHowToUse.Text;
 
-                var product = new Skincare(0, name, price, description, selectedCategory, quantity, type, skinType, howToUse, productImagePath); // Pass image path
+                var product = new Skincare(0, name, price, description, selectedCategory, quantity, type, skinType, howToUse, productImageBytes);
                 productManager.AddProduct(product);
             }
             else
@@ -130,6 +145,7 @@ namespace DesktopApp.CRUDPages
             radioButtonSkincare.Checked = false;
             HideMakeupControls();
             HideSkincareControls();
+            SetDefaultImage();
         }
         private void radioButtonMakeup_CheckedChanged(object sender, EventArgs e)
         {
@@ -199,37 +215,53 @@ namespace DesktopApp.CRUDPages
 
                 if (openFileDialog.ShowDialog() == DialogResult.OK)
                 {
-                  
-                    string fileName = Path.GetFileName(openFileDialog.FileName);
+                    // Display selected image in PictureBox
+                    pictureBox1.Image = Image.FromFile(openFileDialog.FileName);
 
-            
-                    string savePath = Path.Combine(Application.StartupPath, "wwwroot", "images", fileName);
-
-         
-                    string directoryPath = Path.GetDirectoryName(savePath);
-                    if (!Directory.Exists(directoryPath))
+                    // Convert the image to byte[]
+                    using (MemoryStream ms = new MemoryStream())
                     {
-                        Directory.CreateDirectory(directoryPath);
+                        Image.FromFile(openFileDialog.FileName).Save(ms, ImageFormat.Png);
+                        productImageBytes = ms.ToArray();
                     }
-
-                 
-                    File.Copy(openFileDialog.FileName, savePath, overwrite: true);
-
-                    
-                    pictureBox1.Image = Image.FromFile(savePath);
-
-                   
-                    productImagePath = "/images/" + fileName;
                 }
+                //using (OpenFileDialog openFileDialog = new OpenFileDialog())
+                //{
+                //    openFileDialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+
+                //    if (openFileDialog.ShowDialog() == DialogResult.OK)
+                //    {
+
+                //        string fileName = Path.GetFileName(openFileDialog.FileName);
+
+
+                //        string savePath = Path.Combine(Application.StartupPath, "wwwroot", "images", fileName);
+
+
+                //        string directoryPath = Path.GetDirectoryName(savePath);
+                //        if (!Directory.Exists(directoryPath))
+                //        {
+                //            Directory.CreateDirectory(directoryPath);
+                //        }
+
+
+                //        File.Copy(openFileDialog.FileName, savePath, overwrite: true);
+
+
+                //        pictureBox1.Image = Image.FromFile(savePath);
+
+
+                //        productImagePath = "/images/" + fileName;
+                //    }
+                //}
             }
         }
-        
 
 
 
                 private void pictureBox1_Click(object sender, EventArgs e)
-        {
+                {
 
-        }
+                }
     }
 }

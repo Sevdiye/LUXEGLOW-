@@ -59,7 +59,7 @@ namespace DesktopApp
             {
                 dataGridViewProducts.DataSource = products;
                 dataGridViewProducts.Columns["Category"].Visible = false;
-                dataGridViewProducts.Columns["Picture"].Visible = false;
+                dataGridViewProducts.Columns["Image"].Visible = false;
             }
             else
             {
@@ -161,7 +161,7 @@ namespace DesktopApp
                 
                 dataGridViewMakeup.DataSource = products;
                 dataGridViewMakeup.Columns["Category"].Visible = false;
-                dataGridViewMakeup.Columns["Picture"].Visible = false;
+                dataGridViewMakeup.Columns["Image"].Visible = false;
                 dataGridViewMakeup.Columns["Type"].Visible = false;
             }
             catch (Exception ex)
@@ -180,7 +180,7 @@ namespace DesktopApp
                 
                 dataGridViewSkincare.DataSource = products;
                 dataGridViewSkincare.Columns["Category"].Visible = false;
-                dataGridViewSkincare.Columns["Picture"].Visible = false;
+                dataGridViewSkincare.Columns["Image"].Visible = false;
                 dataGridViewSkincare.Columns["Type"].Visible = false;
 
             }

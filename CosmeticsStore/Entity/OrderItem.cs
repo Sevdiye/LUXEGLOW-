@@ -8,17 +8,18 @@ namespace Entity
 {
     public class OrderItem
     {
-        private int id; 
+        private Order order; 
         private int quantity;
         private Product product;
 
-        public int Id => id; 
+        public Order Order => order; 
         public int Quantity => quantity;
         public Product Product => product;
 
         
-        public OrderItem(Product product, int quantity)
+        public OrderItem(Order order, Product product, int quantity)
         {
+            this.order = order;
             this.product = product;
             this.quantity = quantity;
         }

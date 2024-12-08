@@ -133,39 +133,39 @@ namespace DesktopApp.CRUDPages
         private void btnUpdateProduct_Click(object sender, EventArgs e)
         {
 
-            int selectedProductId = (int)cbbUpdate.SelectedValue;
-            Product selectedProduct = productManager.GetProductById(selectedProductId);
+            //int selectedProductId = (int)cbbUpdate.SelectedValue;
+            //Product selectedProduct = productManager.GetProductById(selectedProductId);
 
-            txtPrice.Text = selectedProduct.Price.ToString();
-            txtDescription.Text = selectedProduct.Description;
-            numericUpDownQuantity.Value = selectedProduct.Quantity;
+            //txtPrice.Text = selectedProduct.Price.ToString();
+            //txtDescription.Text = selectedProduct.Description;
+            //numericUpDownQuantity.Value = selectedProduct.Quantity;
 
-            //polymorphism
-            if (selectedProduct is Makeup makeupProduct)
-            {
-                ShowMakeupControls();
-                txtColor.Text = makeupProduct.Color;
-                comboBoxFinishType.SelectedItem = makeupProduct.FinishType;
-                comboBoxCoverage.SelectedItem = makeupProduct.Coverage;
-            }
-            else if (selectedProduct is Skincare skincareProduct)
-            {
-                ShowSkincareControls();
-                comboBoxSkinType.SelectedItem = skincareProduct.SkinType;
-                txtHowToUse.Text = skincareProduct.HowToUse;
-            }
+            ////polymorphism
+            //if (selectedProduct is Makeup makeupProduct)
+            //{
+            //    ShowMakeupControls();
+            //    txtColor.Text = makeupProduct.Color;
+            //    comboBoxFinishType.SelectedItem = makeupProduct.FinishType;
+            //    comboBoxCoverage.SelectedItem = makeupProduct.Coverage;
+            //}
+            //else if (selectedProduct is Skincare skincareProduct)
+            //{
+            //    ShowSkincareControls();
+            //    comboBoxSkinType.SelectedItem = skincareProduct.SkinType;
+            //    txtHowToUse.Text = skincareProduct.HowToUse;
+            //}
 
-            if (!string.IsNullOrEmpty(selectedProduct.Picture))
-            {
-                try
-                {
-                    pictureBox1.Image = Image.FromFile(selectedProduct.Picture); 
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error loading image: {ex.Message}", "Image Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
+            //if (!string.IsNullOrEmpty(selectedProduct.Picture))
+            //{
+            //    try
+            //    {
+            //        pictureBox1.Image = Image.FromFile(selectedProduct.Picture); 
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        MessageBox.Show($"Error loading image: {ex.Message}", "Image Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    }
+            //}
         }
 
         private void numericUpDownQuantity_ValueChanged(object sender, EventArgs e)
@@ -207,54 +207,54 @@ namespace DesktopApp.CRUDPages
         }
         private void LoadProductDetails(Product product)
         {
-            HideMakeupControls();
-            HideSkincareControls();
+            //HideMakeupControls();
+            //HideSkincareControls();
 
-            // Load common product details
-            txtProductName.Text = product.Name;
-            txtPrice.Text = product.Price.ToString();
-            txtDescription.Text = product.Description;
-            numericUpDownQuantity.Value = product.Quantity;
-            string baseImagePath = @"D:\SEM 2\Individual Project\home-interior-design-application\CosmeticsStore\WebApp\wwwroot";
-            if (!string.IsNullOrEmpty(product.Picture))
-            {
-                try
-                {
-                    string fullPath = Path.Combine(baseImagePath, product.Picture.TrimStart('/'));
+            //// Load common product details
+            //txtProductName.Text = product.Name;
+            //txtPrice.Text = product.Price.ToString();
+            //txtDescription.Text = product.Description;
+            //numericUpDownQuantity.Value = product.Quantity;
+            //string baseImagePath = @"D:\SEM 2\Individual Project\home-interior-design-application\CosmeticsStore\WebApp\wwwroot";
+            //if (!string.IsNullOrEmpty(product.Picture))
+            //{
+            //    try
+            //    {
+            //        string fullPath = Path.Combine(baseImagePath, product.Picture.TrimStart('/'));
 
-                    if (File.Exists(fullPath))
-                    {
-                        pictureBox1.Image = Image.FromFile(fullPath);
-                    }
-                    else
-                    {
-                        MessageBox.Show($"Image file not found at path: {fullPath}", "Image Load Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        pictureBox1.Image = null; 
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error loading image: {ex.Message}", "Image Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
-            else
-            {
-                pictureBox1.Image = null;
-            }
+            //        if (File.Exists(fullPath))
+            //        {
+            //            pictureBox1.Image = Image.FromFile(fullPath);
+            //        }
+            //        else
+            //        {
+            //            MessageBox.Show($"Image file not found at path: {fullPath}", "Image Load Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //            pictureBox1.Image = null; 
+            //        }
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        MessageBox.Show($"Error loading image: {ex.Message}", "Image Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    }
+            //}
+            //else
+            //{
+            //    pictureBox1.Image = null;
+            //}
 
-            if (product is Makeup makeupProduct)
-            {
-                ShowMakeupControls();
-                txtColor.Text = makeupProduct.Color;
-                comboBoxFinishType.SelectedItem = makeupProduct.FinishType;
-                comboBoxCoverage.SelectedItem = makeupProduct.Coverage;
-            }
-            else if (product is Skincare skincareProduct)
-            {
-                ShowSkincareControls();
-                comboBoxSkinType.SelectedItem = skincareProduct.SkinType;
-                txtHowToUse.Text = skincareProduct.HowToUse;
-            }
+            //if (product is Makeup makeupProduct)
+            //{
+            //    ShowMakeupControls();
+            //    txtColor.Text = makeupProduct.Color;
+            //    comboBoxFinishType.SelectedItem = makeupProduct.FinishType;
+            //    comboBoxCoverage.SelectedItem = makeupProduct.Coverage;
+            //}
+            //else if (product is Skincare skincareProduct)
+            //{
+            //    ShowSkincareControls();
+            //    comboBoxSkinType.SelectedItem = skincareProduct.SkinType;
+            //    txtHowToUse.Text = skincareProduct.HowToUse;
+            //}
 
         }
 

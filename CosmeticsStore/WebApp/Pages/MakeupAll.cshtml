@@ -10,7 +10,7 @@
     <div>
         <form method="get">
             <label for="sortBy">Sort by:</label>
-             <select id="sortBy" class="form-control" asp-for="SortBy" onchange="this.form.submit()">
+            <select id="sortBy" class="form-control" asp-for="SortBy" onchange="this.form.submit()">
                 <option value="NameAsc" selected="@((Model.SortBy == "NameAsc") ? "selected" : null)">Name (A to Z)</option>
                 <option value="NameDesc" selected="@((Model.SortBy == "NameDesc") ? "selected" : null)">Name (Z to A)</option>
                 <option value="PriceAsc" selected="@((Model.SortBy == "PriceAsc") ? "selected" : null)">Price (Low to High)</option>
@@ -29,7 +29,15 @@
                 <div class="card h-100 product-card">
 
                     <div class="image-box">
-                        <img src="@Url.Content(product.Picture)" class="card-img-top" alt="@product.Name" />
+                        @if (product.Image != null && product.Image.Length > 0)
+                        {
+                            <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)"
+                                 class="card-img-top" alt="@product.Name" />
+                        }
+                        else
+                        {
+                            <img src="~/images/default.png" class="card-img-top" alt="Default Image" />
+                        }
                     </div>
 
                     <div class="card-body">
