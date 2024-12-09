@@ -7,10 +7,10 @@ namespace Manager.EmailStrategy
 {
     public class RegistrationEmailStrategy : IEmailStrategy
     {
-        private readonly string _smtpHost = "smtp.gmail.com";
+        private readonly string _smtpHost = "smtp.sendgrid.net";
         private readonly int _smtpPort = 587;
-        private readonly string _senderEmail = "luxegloweindhoven@gmail.com";
-        private readonly string _senderPassword = "luxeglow12345";
+        private readonly string _senderEmail = "luxegloweindhoven@gmail.com"; // Update with your verified SendGrid sender
+        private readonly string _sendGridApiKey = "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"; // Replace with your SendGrid API Key
 
         public void SendEmail(UserEntity user, string information)
         {
@@ -26,7 +26,7 @@ namespace Manager.EmailStrategy
                     client.Port = _smtpPort;
                     client.EnableSsl = true;
                     client.UseDefaultCredentials = false;
-                    client.Credentials = new NetworkCredential(_senderEmail, _senderPassword);
+                    client.Credentials = new NetworkCredential("apikey", _sendGridApiKey);
 
                     MailMessage message = new MailMessage
                     {
@@ -42,6 +42,7 @@ namespace Manager.EmailStrategy
                                     <ul>
                                         <li>Email: {user.Email}</li>
                                         <li>Phone: {user.PhoneNumber}</li>
+<li>Phone: {user.PhoneNumber}</li>
                                     </ul>
                                     <p>{sessionType}: {sessionDate} at {sessionTime}</p>
                                     <p>Best regards,</p>
@@ -61,3 +62,7 @@ namespace Manager.EmailStrategy
         }
     }
 }
+
+//sendGrid 
+//Luxeglow.12345678
+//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
