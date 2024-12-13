@@ -1,61 +1,69 @@
-﻿using System.Collections.Generic;
-using DataAcceessLayer;
+﻿using System;
+using System.Collections.Generic;
 using Entity;
+using DataAcceessLayer;
 
-namespace Manager
+namespace BusinessLayer
 {
     public class OrderManager
     {
-        private readonly IOrderDAO orderDAO;
-        private readonly IUserDAO userDAO;
-        public OrderManager(IOrderDAO orderDAO, IUserDAO userDAO)
+        private readonly IOrderDAO _orderDAO;
+
+        public OrderManager(IOrderDAO orderDAO)
         {
-            this.orderDAO = orderDAO;
-            this.userDAO = userDAO;
+            _orderDAO = orderDAO ?? throw new ArgumentNullException(nameof(orderDAO));
         }
 
-        public void AddOrder(Order order)
+        public bool AddOrder(Order order)
         {
-            this.orderDAO.AddOrder(order);
+            if (order == null)
+            {
+                return false;
+            }
+
+            _orderDAO.AddOrder(order);
+            return true;
         }
 
         public List<Order> GetOrdersByUserId(int userId)
         {
-            return this.orderDAO.GetOrdersByUserId(userId);
-        }
-
-        public void AddOrderItem(OrderItem orderItem)
-        {
-            this.orderDAO.AddOrderItem(orderItem);
-        }
-        public Order GetUserCart(int userId)
-        {
-            return this.orderDAO.GetCartByUserId(userId);
-        }
-        public bool AddProductToOrder(int userId, Product product, int quantity)
-        {
-            UserEntity user = this.userDAO.GetUserById(userId);
-            if (user == null)
+            if (userId <= 0)
             {
-                throw new Exception("User not found.");
+                return new List<Order>();
             }
 
-            Order cart = GetUserCart(userId);
-            if (cart == null)
+            return _orderDAO.GetOrdersByUserId(userId);
+        }
+
+        public Order GetCartByUserId(int userId)
+        {
+            if (userId <= 0)
             {
-                cart = new Order(0, user, DateTime.Now, 0m, OrderStatus.Cart); 
-                this.orderDAO.AddOrder(cart);
+                return null;
             }
 
-            //var orderItem = new OrderItem(order.Id, product, quantity);
-            //this.orderDAO.AddOrderItem(orderItem);
+            return _orderDAO.GetCartByUserId(userId);
+        }
 
-           
-            //cart.TotalAmount += product.Price * quantity;
-            //this.orderDAO.UpdateOrderTotal(cart.Id, cart.TotalAmount);
+        public bool AddOrderItem(int orderId, int productId, int quantity)
+        {
+            if (orderId <= 0 || productId <= 0 || quantity <= 0)
+            {
+                return false;
+            }
 
+            _orderDAO.AddOrderItem(orderId, productId, quantity);
             return true;
         }
 
+        public List<OrderItem> GetOrderItemsByOrderId(int orderId)
+        {
+            if (orderId <= 0)
+            {
+                return new List<OrderItem>();
+            }
+
+            return _orderDAO.GetOrderItemsByOrderId(orderId);
+        }
     }
 }
