@@ -53,7 +53,6 @@ namespace WebApp.Pages
                 new Claim(ClaimTypes.Role, userEntity.UserRole.ToString())
             };
 
-
             ClaimsIdentity identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             ClaimsPrincipal principal = new ClaimsPrincipal(identity);
 

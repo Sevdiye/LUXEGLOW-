@@ -50,10 +50,12 @@ namespace WebApp.Pages
                     Registration.Address,
                     UserRole.Customer
                 );
-                
-                UserEntity userEntity = userManager.GetUserByEmail(Registration.EmailAddress);
                
-             
+       
+
+               //   string welcomeMessage = "Thank you for registering at LuxeGlow! We are thrilled to have you on board.";
+        
+               // emailStrategy.SendEmail(newUser, welcomeMessage);
 
                 TempData["SuccessMessage"] = "Thank you for registering! Now you can log in.";
             }

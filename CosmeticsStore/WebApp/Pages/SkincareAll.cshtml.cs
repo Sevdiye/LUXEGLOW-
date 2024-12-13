@@ -29,7 +29,6 @@ namespace WebApp.Pages
         {
             this.logger = logger;
             this.productManager = productManager;
-          
         }
 
         public void OnGet(string filterCategory = "", string sortBy = "NameAsc", int pageNumber = 1)
@@ -62,8 +61,6 @@ namespace WebApp.Pages
                 .Skip((CurrentPage - 1) * PageSize)
                 .Take(PageSize)
                 .ToList();
-
-        
         }
     }
 }

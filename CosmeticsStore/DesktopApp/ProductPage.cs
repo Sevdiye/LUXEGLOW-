@@ -193,12 +193,25 @@ namespace DesktopApp
 
         private void button1_Click(object sender, EventArgs e)
         {
-            CRUDPages.UpdateProduct updateCategoryForm = new CRUDPages.UpdateProduct(productManager, categoryManager);
-            updateCategoryForm.ShowDialog();
+            if (dataGridViewProducts.SelectedRows.Count > 0)
+            {
+                // Get the selected product
+                var selectedRow = dataGridViewProducts.SelectedRows[0];
+                var selectedProduct = (Product)selectedRow.DataBoundItem;
 
-            LoadIntoGrid();
-            LoadIntoGridSkincare();
-            LoadIntoGridMakeup();
+                // Redirect to UpdateProduct page with the selected product
+                CRUDPages.UpdateProduct updateProductForm = new CRUDPages.UpdateProduct(selectedProduct, productManager);
+                updateProductForm.ShowDialog();
+
+                // Reload grid to reflect changes
+                LoadIntoGrid();
+                LoadIntoGridSkincare();
+                LoadIntoGridMakeup();
+            }
+            else
+            {
+                MessageBox.Show("Please select a product to edit.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
     }
 }

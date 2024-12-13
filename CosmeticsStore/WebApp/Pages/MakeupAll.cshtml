@@ -27,7 +27,6 @@
         {
             <div class="col-md-4 mb-4">
                 <div class="card h-100 product-card">
-
                     <div class="image-box">
                         @if (product.Image != null && product.Image.Length > 0)
                         {
@@ -55,6 +54,7 @@
             </div>
         }
     </div>
+
 }
 else
 {
@@ -64,13 +64,13 @@ else
 <div class="d-flex justify-content-center mt-4">
     @if (Model.CurrentPage > 1)
     {
-        <a class="btn btn-secondary mr-2" asp-page="MakeupAll" asp-route-pageNumber="@(Model.CurrentPage - 1)">Previous</a>
+        <a class="btn btn-secondary mr-custom" asp-page="MakeupAll" asp-route-pageNumber="@(Model.CurrentPage - 1)">Previous</a>
     }
 
     <span>Page @Model.CurrentPage of @Model.TotalPages</span>
 
     @if (Model.CurrentPage < Model.TotalPages)
     {
-        <a class="btn btn-secondary ml-2" asp-page="MakeupAll" asp-route-pageNumber="@(Model.CurrentPage + 1)">Next</a>
+        <a class="btn btn-secondary ml-custom" asp-page="MakeupAll" asp-route-pageNumber="@(Model.CurrentPage + 1)">Next</a>
     }
 </div>

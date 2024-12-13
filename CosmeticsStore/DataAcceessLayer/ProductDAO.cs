@@ -477,7 +477,6 @@ namespace DataAccessLayer
                 throw new Exception($"Error fetching makeup products. Details: {ex.Message}", ex);
             }
 
-
             return makeupProducts;
         }
 
@@ -526,7 +525,5 @@ namespace DataAccessLayer
             }
             return skincareProducts;
         }
-
-
     }
 }

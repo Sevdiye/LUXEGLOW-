@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             label3 = new Label();
-            btnUpdateProduct = new Button();
+            btnSave = new Button();
             cbbUpdate = new ComboBox();
             btnClosePage = new Button();
             label1 = new Label();
@@ -69,18 +69,18 @@
             label3.TabIndex = 26;
             label3.Text = "Select product:";
             // 
-            // btnUpdateProduct
+            // btnSave
             // 
-            btnUpdateProduct.BackColor = Color.PaleVioletRed;
-            btnUpdateProduct.Font = new Font("Segoe UI", 10F);
-            btnUpdateProduct.ForeColor = Color.White;
-            btnUpdateProduct.Location = new Point(395, 820);
-            btnUpdateProduct.Name = "btnUpdateProduct";
-            btnUpdateProduct.Size = new Size(209, 49);
-            btnUpdateProduct.TabIndex = 25;
-            btnUpdateProduct.Text = "Update";
-            btnUpdateProduct.UseVisualStyleBackColor = false;
-            btnUpdateProduct.Click += btnUpdateProduct_Click;
+            btnSave.BackColor = Color.PaleVioletRed;
+            btnSave.Font = new Font("Segoe UI", 10F);
+            btnSave.ForeColor = Color.White;
+            btnSave.Location = new Point(395, 820);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(209, 49);
+            btnSave.TabIndex = 25;
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = false;
+            btnSave.Click += btnSave_Click;
             // 
             // cbbUpdate
             // 
@@ -354,7 +354,7 @@
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(label3);
-            Controls.Add(btnUpdateProduct);
+            Controls.Add(btnSave);
             Controls.Add(cbbUpdate);
             Controls.Add(btnClosePage);
             Controls.Add(label1);
@@ -369,7 +369,7 @@
 
         #endregion
         private Label label3;
-        private Button btnUpdateProduct;
+        private Button btnSave;
         private ComboBox cbbUpdate;
         private Button btnClosePage;
         private Label label1;

@@ -540,9 +540,15 @@ section {
         background-color: #b0b0b0;
     }
 
+.mr-custom {
+    margin-right: 20px; 
+}
+
+.ml-custom {
+    margin-left: 20px; 
+}
 
 
-/* Pagination styling */
 .pagination-container {
     margin-top: 20px;
     text-align: center;
@@ -552,9 +558,9 @@ section {
         margin: 0 5px;
     }
 
-/* Additional spacing between View Details and Add to Cart buttons */
+/
 .product-card .card-body .btn + .add-to-cart-btn {
-    margin-left: 10px; /* Adjust as needed */
+    margin-left: 10px; 
 }
 
 
