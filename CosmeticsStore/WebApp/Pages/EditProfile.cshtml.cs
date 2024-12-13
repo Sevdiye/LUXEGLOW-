@@ -56,23 +56,20 @@ namespace WebApp.Pages
 
                 if (user != null)
                 {
-                    // Check if the email has changed
                     if (UserProfile.EmailAddress != null && UserProfile.EmailAddress != user.Email)
                     {
-                        // Check if the new email is already in use
+                        
                         if (userManager.IsEmailInUse(UserProfile.EmailAddress))
                         {
                             ModelState.AddModelError("UserProfile.EmailAddress", "This email address is already in use.");
                             return Page();
                         }
 
-                        // Log out the user if the email has changed
                         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
                         ModelState.AddModelError("UserProfile.EmailAddress", "Your email address has been changed. Please log in again.");
                         return RedirectToPage("/Login");
                     }
 
-                    // Update user info with the new profile data
                     UserEntity updatedUserInfo = new UserEntity(
                         id: user.Id,
                         firstName: user.FirstName,

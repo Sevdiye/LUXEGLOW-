@@ -1,12 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using DataAcceessLayer;
 using Entity;
 
-namespace DataAcceessLayer
+namespace DataAccessLayer
 {
     public class OrderDAO : DatabaseConnection, IOrderDAO
     {
+        private readonly ProductDAO _productDAO;
+
+        public OrderDAO(ProductDAO productDAO)
+        {
+            _productDAO = productDAO;
+        }
         public void AddOrder(Order order)
         {
             string query = "INSERT INTO [Order] (fk_user_id, order_date, status, total_price, address) " +
@@ -56,7 +63,7 @@ namespace DataAcceessLayer
                                     reader.GetInt32(0),   // Id
                                     null,                // User 
                                     reader.GetDateTime(1), // OrderDate
-                                    reader.GetDecimal(3), // TotalPrice
+                                    reader.GetDecimal(3), // TotalAmount
                                     Enum.Parse<OrderStatus>(reader.GetString(2)) // Status
                                 );
                                 orders.Add(order);
@@ -97,44 +104,135 @@ namespace DataAcceessLayer
                 throw new Exception("Error while adding an order item to the database.", ex);
             }
         }
-        public Order GetCartByUserId(int userId)
-{
-    string query = "SELECT id, order_date, status, total_price FROM [Order] " +
-                   "WHERE fk_user_id = @UserId AND status = @Status";
 
-    try
-    {
-        using (SqlConnection connection = GetConnection())
+        public void AddOrderItem(int orderId, int productId, int quantity)
         {
-            connection.Open();
-            using (SqlCommand command = new SqlCommand(query, connection))
-            {
-                command.Parameters.AddWithValue("@UserId", userId);
-                command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());
+            string query = "INSERT INTO OrderItem (fk_order_id, fk_product_id, quantity) " +
+                           "VALUES (@OrderId, @ProductId, @Quantity)";
 
-                using (SqlDataReader reader = command.ExecuteReader())
+            try
+            {
+                using (SqlConnection connection = GetConnection())
                 {
-                    if (reader.Read())
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        return new Order(
-                            reader.GetInt32(0), // Id
-                            null,              // User
-                            reader.GetDateTime(1), // OrderDate
-                            reader.GetDecimal(3), // TotalPrice
-                            Enum.Parse<OrderStatus>(reader.GetString(2)) // Status
-                        );
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+                        command.Parameters.AddWithValue("@ProductId", productId);
+                        command.Parameters.AddWithValue("@Quantity", quantity);
+                        command.ExecuteNonQuery();
                     }
                 }
             }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while adding an order item to the database.", ex);
+            }
         }
-    }
-    catch (SqlException ex)
-    {
-        throw new Exception("Error while retrieving the cart order from the database.", ex);
-    }
 
-    return null;
-}
+        public List<OrderItem> GetOrderItemsByOrderId(int orderId)
+        {
+            List<OrderItem> orderItems = new List<OrderItem>();
+            string query = "SELECT p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image, " +
+                           "oi.quantity FROM Product p " +
+                           "JOIN OrderItem oi ON p.id = oi.fk_product_id " +
+                           "WHERE oi.fk_order_id = @OrderId";
 
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int productId = reader.GetInt32(0);
+                                string name = reader.GetString(1);
+                                decimal price = reader.GetDecimal(2);
+                                string description = reader.GetString(3);
+                                int categoryId = reader.GetInt32(4);
+                                int quantity = reader.GetInt32(5);
+                                string type = reader.GetString(6);
+                                byte[] image = (byte[])reader[7];
+                                int orderItemQuantity = reader.GetInt32(8);
+
+                                // Retrieve category
+                                Category category = new CategoryDAO().GetCategoryById(categoryId);
+
+                                Product product;
+                                if (type == "Makeup")
+                                {
+                                    product = new ProductDAO().GetMakeupById(productId, name, price, description, category, quantity, image);
+                                }
+                                else if (type == "Skincare")
+                                {
+                                    product = new ProductDAO().GetSkincareById(productId, name, price, description, category, quantity, image);
+                                }
+                                else
+                                {
+                                    product = new Product(productId, name, price, description, category, quantity, type, image);
+                                }
+
+                                OrderItem orderItem = new OrderItem(null, product, orderItemQuantity);
+                                orderItems.Add(orderItem);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving order items from the database.", ex);
+            }
+
+            return orderItems;
+        }
+
+
+
+
+        public Order GetCartByUserId(int userId)
+        {
+            string query = "SELECT id, order_date, status, total_price FROM [Order] " +
+                           "WHERE fk_user_id = @UserId AND status = @Status";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserId", userId);
+                        command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                return new Order(
+                                    reader.GetInt32(0), // Id
+                                    null,              // User
+                                    reader.GetDateTime(1), // OrderDate
+                                    reader.GetDecimal(3), // TotalPrice
+                                    Enum.Parse<OrderStatus>(reader.GetString(2)) // Status
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while retrieving the cart order from the database.", ex);
+            }
+
+            return null;
+        }
     }
 }
