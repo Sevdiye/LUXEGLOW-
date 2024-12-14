@@ -298,7 +298,7 @@ namespace DataAccessLayer
         }
 
 
-        private Makeup GetMakeupById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] image)
+        public Makeup GetMakeupById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] image)
         {
             string query = "SELECT Color, FinishType, Coverage FROM Makeup WHERE fk_id = @ProductId";
 
@@ -333,7 +333,7 @@ namespace DataAccessLayer
             return null;
         }
 
-        private Skincare GetSkincareById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] image)
+        public Skincare GetSkincareById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] image)
         {
             string query = "SELECT SkinType, HowToUse FROM Skincare WHERE fk_id = @ProductId";
 

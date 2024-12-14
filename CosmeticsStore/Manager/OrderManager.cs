@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Entity;
 using DataAcceessLayer;
 
-namespace BusinessLayer
+namespace Manager
 {
     public class OrderManager
     {
