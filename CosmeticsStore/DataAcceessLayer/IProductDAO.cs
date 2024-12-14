@@ -1,6 +1,6 @@
 ﻿using Entity;
 
-namespace DataAccessLayer
+namespace DataAcceessLayer
 {
     public interface IProductDAO
     {

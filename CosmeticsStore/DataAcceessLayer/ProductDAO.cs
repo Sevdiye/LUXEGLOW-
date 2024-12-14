@@ -4,7 +4,7 @@ using System.Data.SqlClient;
 using DataAcceessLayer;
 using Entity;
 
-namespace DataAccessLayer
+namespace DataAcceessLayer
 {
     public class ProductDAO : DatabaseConnection, IProductDAO
     {

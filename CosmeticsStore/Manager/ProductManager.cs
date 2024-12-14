@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using DataAcceessLayer;
-using DataAccessLayer;
 using Entity;
 
 namespace Manager

@@ -4,20 +4,22 @@ using System.Data.SqlClient;
 using DataAcceessLayer;
 using Entity;
 
-namespace DataAccessLayer
+namespace DataAcceessLayer
 {
     public class OrderDAO : DatabaseConnection, IOrderDAO
     {
-        private readonly ProductDAO _productDAO;
+        private readonly IProductDAO _productDAO;
 
-        public OrderDAO(ProductDAO productDAO)
+        public OrderDAO(IProductDAO productDAO)
         {
             _productDAO = productDAO;
         }
-        public void AddOrder(Order order)
+        public int AddOrder(Order order)
         {
-            string query = "INSERT INTO [Order] (fk_user_id, order_date, status, total_price, address) " +
-                           "VALUES (@UserId, @OrderDate, @Status, @TotalPrice, @Address)";
+            string query = @"
+        INSERT INTO [Order] (fk_user_id, order_date, status, total_price) 
+        VALUES (@UserId, @OrderDate, @Status, @TotalPrice);
+        SELECT SCOPE_IDENTITY();";  
 
             try
             {
@@ -30,8 +32,9 @@ namespace DataAccessLayer
                         command.Parameters.AddWithValue("@OrderDate", order.OrderDate);
                         command.Parameters.AddWithValue("@Status", order.Status.ToString());
                         command.Parameters.AddWithValue("@TotalPrice", order.TotalAmount);
-                        command.Parameters.AddWithValue("@Address", order.User.Address);
-                        command.ExecuteNonQuery();
+
+                        // Get the generated ID and set it on the Order object
+                        return Convert.ToInt32(command.ExecuteScalar());
                     }
                 }
             }
@@ -82,8 +85,9 @@ namespace DataAccessLayer
 
         public void AddOrderItem(OrderItem orderItem)
         {
-            string query = "INSERT INTO OrderItem (fk_order_id, fk_product_id, quantity) " +
-                           "VALUES (@OrderId, @ProductId, @Quantity)";
+            string query = @"
+        INSERT INTO OrderItem (fk_order_id, fk_product_id, quantity) 
+        VALUES (@OrderId, @ProductId, @Quantity);";
 
             try
             {
@@ -92,7 +96,7 @@ namespace DataAccessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@OrderId", orderItem.Order.Id);
+                        command.Parameters.AddWithValue("@OrderId", orderItem.Order.Id);  // Use the correct Order ID
                         command.Parameters.AddWithValue("@ProductId", orderItem.Product.Id);
                         command.Parameters.AddWithValue("@Quantity", orderItem.Quantity);
                         command.ExecuteNonQuery();
@@ -198,8 +202,10 @@ namespace DataAccessLayer
 
         public Order GetCartByUserId(int userId)
         {
-            string query = "SELECT id, order_date, status, total_price FROM [Order] " +
-                           "WHERE fk_user_id = @UserId AND status = @Status";
+            string query = @"
+        SELECT id, order_date, status, total_price 
+        FROM [Order]
+        WHERE fk_user_id = @UserId AND status = @Status";
 
             try
             {
@@ -215,9 +221,11 @@ namespace DataAccessLayer
                         {
                             if (reader.Read())
                             {
+                                // Make sure to fetch the User by ID
+                                var user = new UserDAO().GetUserById(userId); // Ensure GetUserById exists
                                 return new Order(
-                                    reader.GetInt32(0), // Id
-                                    null,              // User
+                                    reader.GetInt32(0),  // Id
+                                    user,               // User (populate this)
                                     reader.GetDateTime(1), // OrderDate
                                     reader.GetDecimal(3), // TotalPrice
                                     Enum.Parse<OrderStatus>(reader.GetString(2)) // Status
@@ -234,5 +242,6 @@ namespace DataAccessLayer
 
             return null;
         }
+
     }
 }

@@ -1,7 +1,6 @@
 ﻿@page "{id:int}"
 @model WebApp.Pages.ProductModel
 @{
-    ViewData["Title"] = "Product Details";
 }
 <div class="contact-container my-5">
     <h1 class="text-center">@Model.Product.Name</h1>
@@ -29,28 +28,37 @@
                 <h5><strong>Available Quantity:</strong></h5>
                 <p>@Model.Product.Quantity</p>
 
-                @if (Model.Product.Type == "Makeup")
-                {
-                    var makeup = (Entity.Makeup)Model.Product;
-                    <h5><strong>Color:</strong></h5>
-                    <p>@makeup.Color</p>
-                    <h5><strong>Finish Type:</strong></h5>
-                    <p>@makeup.FinishType</p>
-                    <h5><strong>Coverage:</strong></h5>
-                    <p>@makeup.Coverage</p>
+                <!-- Form to add the product to the cart -->
+                <form method="post" asp-page-handler="Cart">
+                    <!-- Hidden input to pass the Product.Id -->
+                    <input type="hidden" name="id" value="@Model.Product.Id" />
 
-                    <a asp-page="/Cart" asp-route-id="@makeup.Id" class="btn btn-change-info mr-3">Add to cart</a>
-                }
-                else if (Model.Product.Type == "Skincare")
-                {
-                    var skincare = (Entity.Skincare)Model.Product;
-                    <h5><strong>Skin Type:</strong></h5>
-                    <p>@skincare.SkinType</p>
-                    <h5><strong>How to Use:</strong></h5>
-                    <p>@skincare.HowToUse</p>
+                    <h5><strong>Quantity:</strong></h5>
+                    <input type="number" name="Quantity" min="1" max="@Model.Product.Quantity" value="1" class="form-control mb-3" />
 
-                    <a asp-page="/Cart" asp-route-id="@skincare.Id" class="btn btn-change-info mr-3">Add to cart</a>
-                }
+                    @if (Model.Product.Type == "Makeup")
+                    {
+                        var makeup = (Entity.Makeup)Model.Product;
+                        <h5><strong>Color:</strong></h5>
+                        <p>@makeup.Color</p>
+                        <h5><strong>Finish Type:</strong></h5>
+                        <p>@makeup.FinishType</p>
+                        <h5><strong>Coverage:</strong></h5>
+                        <p>@makeup.Coverage</p>
+
+                        <button type="submit" class="btn btn-change-info mr-3">Add to cart</button>
+                    }
+                    else if (Model.Product.Type == "Skincare")
+                    {
+                        var skincare = (Entity.Skincare)Model.Product;
+                        <h5><strong>Skin Type:</strong></h5>
+                        <p>@skincare.SkinType</p>
+                        <h5><strong>How to Use:</strong></h5>
+                        <p>@skincare.HowToUse</p>
+
+                        <button type="submit" class="btn btn-change-info mr-3">Add to cart</button>
+                    }
+                </form>
             </div>
         </div>
     </div>

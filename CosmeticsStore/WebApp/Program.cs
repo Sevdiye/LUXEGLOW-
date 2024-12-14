@@ -3,18 +3,19 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Manager;
 using DataAcceessLayer;
-using DataAccessLayer;
 using Manager.EmailStrategy;
 using Microsoft.AspNetCore.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddScoped<UserManager>();
-builder.Services.AddScoped<IUserDAO, UserDAO>();
-
-builder.Services.AddScoped<CategoryManager>();
 builder.Services.AddScoped<ProductManager>();
+builder.Services.AddScoped<OrderManager>();
+builder.Services.AddScoped<CategoryManager>();
+
+builder.Services.AddScoped<IUserDAO, UserDAO>();
 builder.Services.AddScoped<IProductDAO, ProductDAO>();
+builder.Services.AddScoped<IOrderDAO, OrderDAO>();
 builder.Services.AddScoped<ICategoryDAO, CategoryDAO>();
 builder.Services.AddScoped<IEmailStrategy, RegistrationEmailStrategy>();
 
