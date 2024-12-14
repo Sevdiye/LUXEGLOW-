@@ -4,6 +4,7 @@ namespace DataAcceessLayer
 {
     public interface IUserDAO
     {
+        bool IsEmailInUse(string email);
         void AddUser(UserEntity user);
         void UpdateUser(UserEntity user);
         List<UserEntity> GetAllUsers();

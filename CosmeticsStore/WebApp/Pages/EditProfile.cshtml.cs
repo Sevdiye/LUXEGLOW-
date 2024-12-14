@@ -1,29 +1,28 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Authorization;
-using System.Data;
-using Entity;
 using System.Security.Claims;
 using Manager;
-using Microsoft.AspNetCore.Identity;
-using ModelsWeb;
-using System.Net;
+using Entity;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using System.Threading.Tasks;
+using ModelsWeb;
+using DataAcceessLayer;
 
 namespace WebApp.Pages
 {
     public class EditProfileModel : PageModel
     {
         private readonly UserManager userManager;
+        private readonly IUserDAO userDAO;
 
         [BindProperty]
         public UpdateAccountDTO UserProfile { get; set; }
 
-        public EditProfileModel(UserManager userManager)
+        public EditProfileModel(UserManager userManager, IUserDAO userDAO)
         {
             this.userManager = userManager;
+            this.userDAO = userDAO;
         }
 
         public void OnGet()
@@ -32,7 +31,6 @@ namespace WebApp.Pages
             if (int.TryParse(userIdClaim, out int id))
             {
                 UserEntity user = userManager.GetUserById(id);
-
                 UserProfile = new UpdateAccountDTO
                 {
                     EmailAddress = user.Email,
@@ -58,32 +56,60 @@ namespace WebApp.Pages
                 {
                     if (UserProfile.EmailAddress != null && UserProfile.EmailAddress != user.Email)
                     {
-                        
-                        if (userManager.IsEmailInUse(UserProfile.EmailAddress))
+
+                        if (userDAO.IsEmailInUse(UserProfile.EmailAddress) && UserProfile.EmailAddress != user.Email)
                         {
-                            ModelState.AddModelError("UserProfile.EmailAddress", "This email address is already in use.");
+                            ModelState.AddModelError("UserProfile.EmailAddress", "The email is already in use by another user");
                             return Page();
                         }
 
-                        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-                        ModelState.AddModelError("UserProfile.EmailAddress", "Your email address has been changed. Please log in again.");
-                        return RedirectToPage("/Login");
+                        try
+                        {
+                            UserEntity updatedUserInfo = new UserEntity(
+                                id: user.Id,
+                                firstName: user.FirstName,
+                                lastName: user.LastName,
+                                phoneNumber: user.PhoneNumber,
+                                email: UserProfile.EmailAddress,
+                                password: user.Password,
+                                passwordSalt: user.PasswordSalt,
+                                address: user.Address,
+                                userRole: user.UserRole
+                            );
+
+                            userManager.UpdateUser(updatedUserInfo);
+
+                            if (UserProfile.EmailAddress != user.Email)
+                            {
+                                await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+                                ModelState.AddModelError("UserProfile.EmailAddress", "Your email address has been changed. Please log in again.");
+                                return RedirectToPage("/Login");
+                            }
+
+                            return RedirectToPage("/Profile");
+                        }
+                        catch (Exception ex)
+                        {
+                            ModelState.AddModelError("Registration.EmailAddress", ex.Message);
+                            return Page();
+                        }
                     }
 
-                    UserEntity updatedUserInfo = new UserEntity(
+                    UserEntity updatedUserInfoWithoutEmail = new UserEntity(
                         id: user.Id,
                         firstName: user.FirstName,
                         lastName: user.LastName,
+                        phoneNumber: user.PhoneNumber,
+                        email: user.Email,
                         password: user.Password,
                         passwordSalt: user.PasswordSalt,
-                        email: UserProfile.EmailAddress ?? user.Email,
-                        phoneNumber: !string.IsNullOrEmpty(UserProfile.PhoneNumber) ? UserProfile.PhoneNumber : user.PhoneNumber,
-                        address: UserProfile.Address ?? user.Address,
-                        userRole: UserRole.Customer);
+                        address: user.Address,
+                        userRole: user.UserRole
+                    );
 
                     try
                     {
-                        userManager.UpdateUser(updatedUserInfo);
+                        userManager.UpdateUser(updatedUserInfoWithoutEmail);
                         return RedirectToPage("/Profile");
                     }
                     catch (Exception ex)

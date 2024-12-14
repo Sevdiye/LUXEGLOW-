@@ -7,8 +7,35 @@ namespace DataAcceessLayer
 {
     public class UserDAO : DatabaseConnection, IUserDAO
     {
+        public bool IsEmailInUse(string email)
+        {
+            string query = "SELECT COUNT(*) FROM [User] WHERE email = @Email";
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Email", email);
+                        int count = (int)command.ExecuteScalar();
+                        return count > 0; // If count > 0, email is already in use
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error checking email existence in the database.", ex);
+            }
+        }
+
         public void AddUser(UserEntity user)
         {
+            if (IsEmailInUse(user.Email))
+            {
+                throw new Exception("The email is already in use by another user");
+            }
+
             string query = "INSERT INTO [User] (first_name, last_name, phone_number, email, password_hash, password_salt, address, user_role) " +
                            "VALUES (@FirstName, @LastName, @PhoneNumber, @Email, @PasswordHash, @PasswordSalt, @Address, @UserRole)";
 
@@ -28,6 +55,7 @@ namespace DataAcceessLayer
                         command.Parameters.AddWithValue("@PasswordSalt", saltString);
                         command.Parameters.AddWithValue("@Address", user.Address);
                         command.Parameters.AddWithValue("@UserRole", user.UserRole.ToString());
+
                         command.ExecuteNonQuery();
                     }
                 }
@@ -40,34 +68,35 @@ namespace DataAcceessLayer
 
         public void UpdateUser(UserEntity user)
         {
-            string query = "UPDATE [User] SET first_name = @FirstName, last_name = @LastName, phone_number = @PhoneNumber, " +
-                           "email = @Email, password_hash = @PasswordHash, password_salt = @PasswordSalt, address = @Address, " +
-                           "user_role = @UserRole WHERE id = @Id";
 
-            try
+            if (IsEmailInUse(user.Email))
             {
-                using (SqlConnection connection = GetConnection())
-                {
-                    connection.Open();
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@Id", user.Id);
-                        command.Parameters.AddWithValue("@FirstName", user.FirstName);
-                        command.Parameters.AddWithValue("@LastName", user.LastName);
-                        command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
-                        command.Parameters.AddWithValue("@Email", user.Email);
-                        command.Parameters.AddWithValue("@PasswordHash", user.Password);
-                        string saltString = Convert.ToBase64String(user.PasswordSalt);
-                        command.Parameters.AddWithValue("@PasswordSalt", saltString);
-                        command.Parameters.AddWithValue("@Address", user.Address);
-                        command.Parameters.AddWithValue("@UserRole", user.UserRole.ToString());
-                        command.ExecuteNonQuery();
-                    }
-                }
+                throw new Exception("The email is already in use by another user");
             }
-            catch (Exception ex)
+
+            string query = "UPDATE [User] SET first_name = @FirstName, last_name = @LastName, " +
+                           "phone_number = @PhoneNumber, email = @Email, password_hash = @PasswordHash, " +
+                           "password_salt = @PasswordSalt, address = @Address, user_role = @UserRole " +
+                           "WHERE id = @Id";
+
+            using (SqlConnection connection = GetConnection())
             {
-                throw new Exception("Error updating user in the database.", ex);
+                connection.Open();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@FirstName", user.FirstName);
+                    command.Parameters.AddWithValue("@LastName", user.LastName);
+                    command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
+                    command.Parameters.AddWithValue("@Email", user.Email);
+                    command.Parameters.AddWithValue("@PasswordHash", user.Password);
+                    string saltString = Convert.ToBase64String(user.PasswordSalt);
+                    command.Parameters.AddWithValue("@PasswordSalt", saltString);
+                    command.Parameters.AddWithValue("@Address", user.Address);
+                    command.Parameters.AddWithValue("@UserRole", user.UserRole.ToString());
+                    command.Parameters.AddWithValue("@Id", user.Id);
+
+                    command.ExecuteNonQuery();
+                }
             }
         }
 

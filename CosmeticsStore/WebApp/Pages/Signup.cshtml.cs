@@ -33,12 +33,6 @@ namespace WebApp.Pages
                 return Page();
             }
 
-            if (userManager.IsEmailInUse(Registration.EmailAddress))
-            {
-                ModelState.AddModelError("Registration.EmailAddress", "The email is already in use by another user.");
-                return Page();
-            }
-
             try
             {
                 userManager.CreateCustomer(
@@ -51,17 +45,12 @@ namespace WebApp.Pages
                     UserRole.Customer
                 );
                
-       
-
-               //   string welcomeMessage = "Thank you for registering at LuxeGlow! We are thrilled to have you on board.";
-        
-               // emailStrategy.SendEmail(newUser, welcomeMessage);
 
                 TempData["SuccessMessage"] = "Thank you for registering! Now you can log in.";
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ModelState.AddModelError(string.Empty, "An error occurred while creating the account. Please try again.");
+                ModelState.AddModelError("Registration.EmailAddress", ex.Message);
                 return Page();
             }
 

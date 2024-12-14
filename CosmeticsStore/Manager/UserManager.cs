@@ -26,7 +26,7 @@ namespace Manager
             byte[] salt = UserEntity.GenerateSalt();
             string hashedPassword = UserEntity.HashPassword(plainPassword, salt);
 
-            var newUser = new UserEntity(
+            UserEntity newUser = new UserEntity(
                 id: 0,
                 firstName: firstName,
                 lastName: lastName,
@@ -69,14 +69,8 @@ namespace Manager
         {
             return this.userDAO.GetUserById(id);
         }
-        public bool IsEmailInUse(string email)
-        {
-            return this.userDAO.GetUserByEmail(email) != null;
-        }
-        public UserEntity GetUserByEmail(string email)
-        {
-            return this.userDAO.GetUserByEmail(email);
-        }
+
+       
 
     }
 
