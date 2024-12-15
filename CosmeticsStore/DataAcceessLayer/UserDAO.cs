@@ -19,7 +19,7 @@ namespace DataAcceessLayer
                     {
                         command.Parameters.AddWithValue("@Email", email);
                         int count = (int)command.ExecuteScalar();
-                        return count > 0; // If count > 0, email is already in use
+                        return count > 0; 
                     }
                 }
             }
