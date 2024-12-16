@@ -11,18 +11,18 @@ namespace Manager
 
         public OrderManager(IOrderDAO orderDAO)
         {
-            _orderDAO = orderDAO ?? throw new ArgumentNullException(nameof(orderDAO));
+            _orderDAO = orderDAO;
         }
 
         public bool AddOrder(Order order)
         {
-            if (order == null)
+            if (order == null || order.User == null || order.OrderItems == null || order.OrderItems.Count == 0)
             {
                 return false;
             }
 
-            _orderDAO.AddOrder(order);
-            return true;
+            int result = _orderDAO.AddOrder(order);
+            return result > 0;
         }
 
         public List<Order> GetOrdersByUserId(int userId)
@@ -45,14 +45,14 @@ namespace Manager
             return _orderDAO.GetCartByUserId(userId);
         }
 
-        public bool AddOrderItem(int orderId, int productId, int quantity)
+        public bool AddOrderItem(OrderItem orderItem)
         {
-            if (orderId <= 0 || productId <= 0 || quantity <= 0)
+            if (orderItem == null || orderItem.Order == null || orderItem.Product == null || orderItem.Quantity <= 0)
             {
                 return false;
             }
 
-            _orderDAO.AddOrderItem(orderId, productId, quantity);
+            _orderDAO.AddOrderItem(orderItem);
             return true;
         }
 

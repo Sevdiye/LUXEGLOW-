@@ -25,7 +25,7 @@ namespace UnitTests
         public void AddCategory_ShouldCallAddCategoryOnDAO()
         {
             // Arrange
-            var category = new Category(1, "Lipstick", "Makeup");
+            Category category = new Category(1, "Lipstick", "Makeup");
 
             // Act
             categoryManager.AddCategory(category);
@@ -38,7 +38,7 @@ namespace UnitTests
         public void UpdateCategory_ShouldCallUpdateCategoryOnDAO()
         {
             // Arrange
-            var category = new Category(1, "Foundation", "Makeup");
+            Category category = new Category(1, "Foundation", "Makeup");
 
             // Act
             categoryManager.UpdateCategory(category);
@@ -64,7 +64,7 @@ namespace UnitTests
         public void GetAllCategories_ShouldReturnListOfCategories()
         {
             // Arrange
-            var categories = new List<Category>
+            List<Category> categories = new List<Category>
             {
                 new Category(1, "Moisturizer", "Skincare"),
                 new Category(2, "Lipstick", "Makeup")
@@ -83,7 +83,7 @@ namespace UnitTests
         public void GetCategoryById_ShouldReturnCorrectCategory()
         {
             // Arrange
-            var category = new Category(1, "Lipstick", "Makeup");
+            Category category = new Category(1, "Lipstick", "Makeup");
             mockCategoryDAO.Setup(dao => dao.GetCategoryById(1)).Returns(category);
 
             // Act

@@ -17,8 +17,6 @@ namespace WebApp.Pages
         public Product Product { get; private set; }
         public Order OrderDetails { get; private set; }
 
-        [BindProperty]
-        public int Quantity { get; set; }
         public ProductModel(ILogger<ProductModel> logger, ProductManager productManager, OrderManager orderManager, UserManager userManager)
         {
             this.logger = logger;
@@ -28,7 +26,7 @@ namespace WebApp.Pages
         }
         public IActionResult OnGet(int id)
         {
-            Product = productManager.GetProductById(id); // Ensure Product is set here
+            Product = productManager.GetProductById(id); 
 
             if (Product == null)
             {
@@ -41,25 +39,25 @@ namespace WebApp.Pages
 
         public IActionResult OnPostCart(int id, int quantity)
         {
-            var userIdClaim = User.FindFirstValue("Id");
+            //var userIdClaim = User.FindFirstValue("Id");
 
-            if (int.TryParse(userIdClaim, out int userId))
-            {
-                // Fetch the product by its ID passed from the form
-                Product = productManager.GetProductById(id);
+            //if (int.TryParse(userIdClaim, out int userId))
+            //{
+            //    // Fetch the product by its ID passed from the form
+            //    Product = productManager.GetProductById(id);
 
-                if (Product != null && userId > 0)
-                {
-                    // Retrieve the user's existing cart or create a new one
-                    OrderDetails = orderManager.GetCartByUserId(userId) ?? new Order(0, userManager.GetUserById(userId), DateTime.Now, 0, OrderStatus.Cart);
+            //    if (Product != null && userId > 0)
+            //    {
+            //        // Retrieve the user's existing cart or create a new one
+            //        OrderDetails = orderManager.GetCartByUserId(userId) ?? new Order(0, userManager.GetUserById(userId), DateTime.Now, 0, OrderStatus.Cart);
 
-                    // Add the product to the cart
-                    orderManager.AddOrderItem(OrderDetails.Id, Product.Id, quantity);
+            //        // Add the product to the cart
+            //        orderManager.AddOrderItem(OrderDetails.Id, Product.Id, quantity);
 
-                    // Redirect to the product page or cart
-                    return RedirectToPage("Product", new { id = Product.Id });
-                }
-            }
+            //        // Redirect to the product page or cart
+            //        return RedirectToPage("Product", new { id = Product.Id });
+            //    }
+            //}
 
             return RedirectToPage("/Error");
         }

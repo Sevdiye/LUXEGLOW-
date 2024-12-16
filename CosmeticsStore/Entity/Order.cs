@@ -14,14 +14,17 @@ namespace Entity
         private OrderStatus status;
         private decimal totalAmount;
         private List<OrderItem> orderItems;
+        private string address;
 
         public int Id => id;
         public UserEntity User => user;
         public DateTime OrderDate => orderDate;
         public OrderStatus Status => status;
         public decimal TotalAmount => totalAmount;
+        public string Address => address;
+        public List<OrderItem> OrderItems => orderItems;
 
-        public Order(int id, UserEntity user, DateTime orderDate, decimal totalAmount, OrderStatus status)
+        public Order(int id, UserEntity user, DateTime orderDate, decimal totalAmount, OrderStatus status, string Address)
         {
             this.id = id;
             this.user = user;
@@ -29,6 +32,21 @@ namespace Entity
             this.totalAmount = totalAmount;
             this.status = status;
             this.orderItems = new List<OrderItem>(); 
+            this.address = Address; 
+        }
+        public void RecalculateTotalAmount()
+        {
+            this.totalAmount = 0m;
+            foreach (var item in orderItems)
+            {
+                totalAmount += item.Quantity * item.Product.Price;
+            }
+        }
+
+        public void AddOrderItem(OrderItem orderItem)
+        {
+            orderItems.Add(orderItem);
+            RecalculateTotalAmount(); 
         }
     }
 }

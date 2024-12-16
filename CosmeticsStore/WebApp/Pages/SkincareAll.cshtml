@@ -28,15 +28,7 @@
             <div class="col-md-4 mb-4">
                 <div class="card h-100 product-card">
                     <div class="image-box">
-                        @if (product.Image != null && product.Image.Length > 0)
-                        {
-                            <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)"
-                                 class="card-img-top" alt="@product.Name" />
-                        }
-                        else
-                        {
-                            <img src="~/images/default.png" class="card-img-top" alt="Default Image" />
-                        }
+                        <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)"  class="card-img-top" alt="@product.Name" />
                     </div>
 
                     <div class="card-body">
