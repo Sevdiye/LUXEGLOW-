@@ -26,7 +26,6 @@ namespace DataAcceessLayer
             return totalAmount;
         }
 
-        // Add a new order, including address
         public int AddOrder(Order order)
         {
             string query = @"
@@ -45,9 +44,7 @@ namespace DataAcceessLayer
                         command.Parameters.AddWithValue("@OrderDate", order.OrderDate);
                         command.Parameters.AddWithValue("@Status", order.Status.ToString());
                         command.Parameters.AddWithValue("@TotalPrice", CalculateTotalAmount(order.OrderItems));
-
-                        // Handle null or empty address
-                        command.Parameters.AddWithValue("@Address", string.IsNullOrEmpty(order.Address) ? DBNull.Value : (object)order.Address);
+                        command.Parameters.AddWithValue("@Address", string.IsNullOrEmpty(order.Address) ? "Default Address" : order.Address);
 
                         return Convert.ToInt32(command.ExecuteScalar());
                     }
@@ -59,7 +56,6 @@ namespace DataAcceessLayer
             }
         }
 
-        // Fetch orders by user ID
         public List<Order> GetOrdersByUserId(int userId)
         {
             List<Order> orders = new List<Order>();
@@ -80,7 +76,7 @@ namespace DataAcceessLayer
                             {
                                 Order order = new Order(
                                     reader.GetInt32(0),   // Id
-                                    null,                 // User (to be fetched separately)
+                                    null,                 // User 
                                     reader.GetDateTime(1), // OrderDate
                                     reader.IsDBNull(3) ? 0m : reader.GetDecimal(3), // TotalAmount
                                     Enum.Parse<OrderStatus>(reader.GetString(2)), // Status
@@ -99,8 +95,6 @@ namespace DataAcceessLayer
 
             return orders;
         }
-
-        // Add an order item and update total price
         public void AddOrderItem(OrderItem orderItem)
         {
             string query = @"
@@ -123,10 +117,8 @@ namespace DataAcceessLayer
                         command.Parameters.AddWithValue("@Quantity", orderItem.Quantity);
                         command.ExecuteNonQuery();
 
-                        // Recalculate total amount for the order
                         orderItem.Order.AddOrderItem(orderItem);
 
-                        // Update total amount in the database
                         command.Parameters.AddWithValue("@TotalPrice", orderItem.Order.TotalAmount);
                         command.ExecuteNonQuery();
                     }
