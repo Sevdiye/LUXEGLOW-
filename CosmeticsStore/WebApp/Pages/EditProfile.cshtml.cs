@@ -54,9 +54,8 @@ namespace WebApp.Pages
 
                 if (user != null)
                 {
-                    if (UserProfile.EmailAddress != null && UserProfile.EmailAddress != user.Email)
+                    if (UserProfile.EmailAddress != user.Email)
                     {
-
                         if (userDAO.IsEmailInUse(UserProfile.EmailAddress) && UserProfile.EmailAddress != user.Email)
                         {
                             ModelState.AddModelError("UserProfile.EmailAddress", "The email is already in use by another user");
@@ -82,7 +81,6 @@ namespace WebApp.Pages
                             if (UserProfile.EmailAddress != user.Email)
                             {
                                 await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-                                ModelState.AddModelError("UserProfile.EmailAddress", "Your email address has been changed. Please log in again.");
                                 return RedirectToPage("/Login");
                             }
 
@@ -90,7 +88,6 @@ namespace WebApp.Pages
                         }
                         catch (Exception ex)
                         {
-                            ModelState.AddModelError("Registration.EmailAddress", ex.Message);
                             return Page();
                         }
                     }
@@ -114,20 +111,13 @@ namespace WebApp.Pages
                     }
                     catch (Exception ex)
                     {
-                        ModelState.AddModelError(string.Empty, $"An error occurred: {ex.Message}");
+                        return Page();
                     }
                 }
-                else
-                {
-                    ModelState.AddModelError(string.Empty, "User not found.");
-                }
-            }
-            else
-            {
-                ModelState.AddModelError(string.Empty, "Invalid user ID.");
             }
 
             return Page();
         }
+
     }
 }

@@ -9,20 +9,20 @@
         <div class="form-group">
             <label for="email">Email Address</label>
             <input type="email" id="email" name="UserProfile.EmailAddress" class="form-control"
-                   value="@Model.UserProfile?.EmailAddress" />
+                   value="@Model.UserProfile.EmailAddress" />
             <span asp-validation-for="UserProfile.EmailAddress" class="text-danger"></span>
         </div>
 
         <div class="form-group">
             <label for="phone">Phone Number</label>
             <input type="text" id="phone" name="UserProfile.PhoneNumber" class="form-control"
-                   value="@Model.UserProfile?.PhoneNumber" />
+                   value="@Model.UserProfile.PhoneNumber" />
             <span asp-validation-for="UserProfile.PhoneNumber" class="text-danger"></span>
         </div>
 
         <div class="form-group">
             <label for="address">Address</label>
-            <textarea id="address" name="UserProfile.Address" class="form-control">@Model.UserProfile?.Address</textarea>
+            <textarea id="address" name="UserProfile.Address" class="form-control">@Model.UserProfile.Address</textarea>
             <span asp-validation-for="UserProfile.Address" class="text-danger"></span>
         </div>
 

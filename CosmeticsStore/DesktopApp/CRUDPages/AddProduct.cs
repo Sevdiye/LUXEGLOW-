@@ -215,10 +215,8 @@ namespace DesktopApp.CRUDPages
 
                 if (openFileDialog.ShowDialog() == DialogResult.OK)
                 {
-                    // Display selected image in PictureBox
                     pictureBox1.Image = Image.FromFile(openFileDialog.FileName);
 
-                    // Convert the image to byte[]
                     using (MemoryStream ms = new MemoryStream())
                     {
                         Image.FromFile(openFileDialog.FileName).Save(ms, ImageFormat.Png);
