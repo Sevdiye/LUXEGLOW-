@@ -244,7 +244,20 @@ namespace DataAcceessLayer
 
         public Product GetProductById(int productId)
         {
-            string query = "SELECT Id, Name, Price, Description, fk_category_id, Quantity, Type, Image FROM Product WHERE Id = @Id";
+            string query = @"
+        SELECT 
+            p.Id, 
+            p.Name, 
+            p.Price, 
+            p.Description, 
+            p.fk_category_id, 
+            p.Quantity, 
+            p.Type, 
+            p.Image, 
+            c.Name AS CategoryName
+        FROM Product p
+        INNER JOIN Category c ON p.fk_category_id = c.Id
+        WHERE p.Id = @Id";
 
             try
             {
@@ -267,11 +280,11 @@ namespace DataAcceessLayer
                                 int quantity = reader.GetInt32(5);
                                 string type = reader.GetString(6);
                                 byte[] image = (byte[])reader["Image"];
+                                string categoryName = reader.GetString(8); 
 
-                             
-                                Category category = new CategoryDAO().GetCategoryById(categoryId);
+                                Category category = new Category(categoryId, categoryName, type);  
 
-                                
+                         
                                 if (type == "Makeup")
                                 {
                                     return GetMakeupById(id, name, price, description, category, quantity, image);
@@ -296,6 +309,7 @@ namespace DataAcceessLayer
 
             return null;
         }
+
 
 
         public Makeup GetMakeupById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] image)
