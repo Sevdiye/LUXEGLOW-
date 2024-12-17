@@ -2,15 +2,15 @@
 @model WebApp.Pages.ProfileModel
 @{
 }
-
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
 <div class="contact-container my-5">
     <h1 class="text-center">My profile</h1>
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["SuccessMessage"]
-        </div>
-    }
+   
     <div class="profile-details">
         <div class="profile-item">
             <label for="name">Name:</label>

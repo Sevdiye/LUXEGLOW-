@@ -3,30 +3,61 @@
 @{
     ViewData["Title"] = "Login";
 }
+<div class="login-page-wrapper">
+    <div class="login-form-container">
+        <h2 class="form-title">Login</h2>
 
-    <div class="login-page-wrapper">
-        <div class="login-form-container">
-            <h2 class="form-title">Login</h2>
-            <form method="post" class="styled-login-form">
-                <div class="form-group">
-                    <label for="emailAddress">Email Address</label>
-                    <input id="emailAddress" asp-for="Login.EmailAddress">
-                    <span asp-validation-for="Login.EmailAddress"></span>
+        <!-- Display Success Message if Exists -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success text-center">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <form method="post" class="styled-login-form">
+            <div class="form-group">
+                <label for="emailAddress">Email Address</label>
+                <input type="email" id="emailAddress" asp-for="Login.EmailAddress" class="form-control">
+                <span asp-validation-for="Login.EmailAddress" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="password" asp-for="Login.Password" class="form-control">
+                    <button type="button" id="togglePassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">
+                        <i class="fas fa-eye"></i> <!-- Font Awesome Eye Icon -->
+                    </button>
                 </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input id="password" asp-for="Login.Password">
-                    <span asp-validation-for="Login.Password"></span>
-                </div>
-                <div class="form-group">
-                    <button type="submit" class="btn-login-submit">Login</button>
-                </div>
-                <div class="form-group">
-                    <p>Don't have an account? <a href="/Signup">Sign up now</a></p>
-                </div>
-            </form>
-        </div>
+                <span asp-validation-for="Login.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn-login-submit">Login</button>
+            </div>
+
+            <div class="form-group">
+                <p>Don't have an account? <a href="/Signup">Sign up now</a></p>
+            </div>
+        </form>
     </div>
-    @section Scripts{
- <partial name="_ValidationScriptsPartial" /> 
-    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const togglePasswordButton = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePasswordButton.addEventListener('click', function () {
+            const isPasswordHidden = passwordInput.type === 'password';
+            passwordInput.type = isPasswordHidden ? 'text' : 'password';
+
+            // Change the icon
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        });
+    </script>
+}

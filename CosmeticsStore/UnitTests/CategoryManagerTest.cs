@@ -103,7 +103,7 @@ namespace UnitTests
             mockCategoryDAO.Setup(dao => dao.GetCategoryById(It.IsAny<int>())).Returns((Category)null);
 
             // Act
-            var result = categoryManager.GetCategoryById(99);
+            var result = categoryManager.GetCategoryById(40);
 
             // Assert
             Assert.IsNull(result);

@@ -25,7 +25,7 @@ namespace DataAcceessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error checking email existence in the database.", ex);
+                throw new Exception("Error checking email existence in the database", ex);
             }
         }
 
@@ -68,35 +68,36 @@ namespace DataAcceessLayer
 
         public void UpdateUser(UserEntity user)
         {
-
-            if (IsEmailInUse(user.Email))
-            {
-                throw new Exception("The email is already in use by another user");
-            }
-
             string query = "UPDATE [User] SET first_name = @FirstName, last_name = @LastName, " +
                            "phone_number = @PhoneNumber, email = @Email, password_hash = @PasswordHash, " +
                            "password_salt = @PasswordSalt, address = @Address, user_role = @UserRole " +
                            "WHERE id = @Id";
 
-            using (SqlConnection connection = GetConnection())
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@FirstName", user.FirstName);
-                    command.Parameters.AddWithValue("@LastName", user.LastName);
-                    command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
-                    command.Parameters.AddWithValue("@Email", user.Email);
-                    command.Parameters.AddWithValue("@PasswordHash", user.Password);
-                    string saltString = Convert.ToBase64String(user.PasswordSalt);
-                    command.Parameters.AddWithValue("@PasswordSalt", saltString);
-                    command.Parameters.AddWithValue("@Address", user.Address);
-                    command.Parameters.AddWithValue("@UserRole", user.UserRole.ToString());
-                    command.Parameters.AddWithValue("@Id", user.Id);
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@FirstName", user.FirstName);
+                        command.Parameters.AddWithValue("@LastName", user.LastName);
+                        command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
+                        command.Parameters.AddWithValue("@Email", user.Email);
+                        command.Parameters.AddWithValue("@PasswordHash", user.Password);
+                        string saltString = Convert.ToBase64String(user.PasswordSalt);
+                        command.Parameters.AddWithValue("@PasswordSalt", saltString);
+                        command.Parameters.AddWithValue("@Address", user.Address);
+                        command.Parameters.AddWithValue("@UserRole", user.UserRole.ToString());
+                        command.Parameters.AddWithValue("@Id", user.Id);
 
-                    command.ExecuteNonQuery();
+                        command.ExecuteNonQuery();
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error updating user in the database.", ex);
             }
         }
 

@@ -54,63 +54,43 @@ namespace WebApp.Pages
 
                 if (user != null)
                 {
-                    if (UserProfile.EmailAddress != user.Email)
+             
+                    if (UserProfile.EmailAddress != user.Email && userDAO.IsEmailInUse(UserProfile.EmailAddress))
                     {
-                        if (userDAO.IsEmailInUse(UserProfile.EmailAddress) && UserProfile.EmailAddress != user.Email)
-                        {
-                            ModelState.AddModelError("UserProfile.EmailAddress", "The email is already in use by another user");
-                            return Page();
-                        }
-
-                        try
-                        {
-                            UserEntity updatedUserInfo = new UserEntity(
-                                id: user.Id,
-                                firstName: user.FirstName,
-                                lastName: user.LastName,
-                                phoneNumber: user.PhoneNumber,
-                                email: UserProfile.EmailAddress,
-                                password: user.Password,
-                                passwordSalt: user.PasswordSalt,
-                                address: user.Address,
-                                userRole: user.UserRole
-                            );
-
-                            userManager.UpdateUser(updatedUserInfo);
-
-                            if (UserProfile.EmailAddress != user.Email)
-                            {
-                                await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-                                return RedirectToPage("/Login");
-                            }
-
-                            return RedirectToPage("/Profile");
-                        }
-                        catch (Exception ex)
-                        {
-                            return Page();
-                        }
+                        ModelState.AddModelError("UserProfile.EmailAddress", "The email is already in use by another user");
+                        return Page();
                     }
-
-                    UserEntity updatedUserInfoWithoutEmail = new UserEntity(
+                   
+                    UserEntity updatedUserInfo = new UserEntity(
                         id: user.Id,
                         firstName: user.FirstName,
                         lastName: user.LastName,
-                        phoneNumber: user.PhoneNumber,
-                        email: user.Email,
+                        phoneNumber: UserProfile.PhoneNumber, 
+                        email: UserProfile.EmailAddress,     
                         password: user.Password,
                         passwordSalt: user.PasswordSalt,
-                        address: user.Address,
+                        address: UserProfile.Address,        
                         userRole: user.UserRole
                     );
 
                     try
                     {
-                        userManager.UpdateUser(updatedUserInfoWithoutEmail);
+                        userManager.UpdateUser(updatedUserInfo);
+
+                        TempData["SuccessMessage"] = "Your profile has been updated successfully.";
+
+                        if (UserProfile.EmailAddress != user.Email)
+                        {
+                            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+                            TempData["SuccessMessage"] = "Your email address was changed. Please log in again with the new email.";
+                            return RedirectToPage("/Login");
+                        }
+
                         return RedirectToPage("/Profile");
                     }
                     catch (Exception ex)
                     {
+                        ModelState.AddModelError(string.Empty, "An error occurred while updating your profile.");
                         return Page();
                     }
                 }
@@ -118,6 +98,7 @@ namespace WebApp.Pages
 
             return Page();
         }
+
 
     }
 }
