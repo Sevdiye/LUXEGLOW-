@@ -18,7 +18,6 @@ namespace UnitTests
             fakeCategoryDAO = new FakeCategoryDAO();
             categoryManager = new CategoryManager(fakeCategoryDAO);
 
-            // Adding fake data to simulate real database state
             fakeCategoryDAO.AddCategory(new Category(1, "Lipstick", "Makeup"));
             fakeCategoryDAO.AddCategory(new Category(2, "Foundation", "Makeup"));
             fakeCategoryDAO.AddCategory(new Category(3, "Moisturizer", "Skincare"));
@@ -35,8 +34,8 @@ namespace UnitTests
 
             // Assert
             var categories = fakeCategoryDAO.GetAllCategories();
-            Assert.AreEqual(4, categories.Count); // Now there should be 4 categories
-            Assert.AreEqual("Mascara", categories[3].Name); // Verify the new category was added
+            Assert.AreEqual(4, categories.Count);
+            Assert.AreEqual("Mascara", categories[3].Name); 
         }
 
         [TestMethod]
@@ -50,15 +49,14 @@ namespace UnitTests
 
             // Assert
             var categories = fakeCategoryDAO.GetAllCategories();
-            Assert.AreEqual(3, categories.Count); // There should still be 3 categories
-            Assert.AreEqual("Liquid Foundation", categories[1].Name); // Verify the category was updated
+            Assert.AreEqual(3, categories.Count);
+            Assert.AreEqual("Liquid Foundation", categories[1].Name); 
         }
 
         [TestMethod]
         public void DeleteCategory_ShouldRemoveCategoryFromDAO()
         {
             // Arrange
-            // Initial category count is 3, we will delete the category with Id = 1
             int categoryId = 1;
 
             // Act
@@ -66,7 +64,7 @@ namespace UnitTests
 
             // Assert
             var categories = fakeCategoryDAO.GetAllCategories();
-            Assert.AreEqual(2, categories.Count); // There should be only 2 categories left
+            Assert.AreEqual(2, categories.Count); 
         }
 
         [TestMethod]
@@ -76,7 +74,7 @@ namespace UnitTests
             List<Category> categories = categoryManager.GetAllCategories();
 
             // Assert
-            Assert.AreEqual(3, categories.Count); // Ensure all 3 categories are returned
+            Assert.AreEqual(3, categories.Count); 
         }
 
         [TestMethod]
@@ -86,8 +84,8 @@ namespace UnitTests
             Category result = categoryManager.GetCategoryById(2);
 
             // Assert
-            Assert.IsNotNull(result); // Ensure the category is found
-            Assert.AreEqual("Foundation", result.Name); // Verify the category's name
+            Assert.IsNotNull(result); 
+            Assert.AreEqual("Foundation", result.Name); 
         }
     }
 }
