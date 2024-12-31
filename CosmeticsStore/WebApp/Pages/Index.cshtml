@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Home page";
 }
+
 @if (TempData["SuccessMessage"] != null)
 {
     <script>
@@ -17,57 +18,42 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="successModalLabel">Registration Successful</h5>
-     
             </div>
             <div class="modal-body">
                 @TempData["SuccessMessage"]
             </div>
-            
         </div>
     </div>
 </div>
 
 <div class="container">
-
     <section class="hero-banner text-center mb-5">
         <img src="~/images/banner.jpg" alt="Hero Banner" class="img-fluid" />
     </section>
 
     <section class="most-popular-products text-center mb-5">
-        <h2>Most popular products</h2>
+        <h2>Most Popular Products</h2>
         <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <img src="~/images/popular-product1.jpg" class="card-img-top" alt="Product 1">
-                    <div class="card-body">
-                        <h5 class="card-title"></h5>
-                        <a href="#" class="btn btn-primary">View Product</a>
+            @foreach (var product in Model.PopularProducts)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="card">
+                        <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)" class="card-img-top img-fluid rounded product-image" alt="@product.Name" />
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text">Price: @product.Price</p>
+                            <a href="@Url.Page("/ProductDetails", new { id = product.Id })" class="btn btn-primary">View Details</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <img src="~/images/popular-product2.jpg" class="card-img-top" alt="Product 2">
-                    <div class="card-body">                    
-                        <a href="#" class="btn btn-primary">View Product</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <img src="~/images/popular-product3.jpg" class="card-img-top" alt="Product 3">
-                    <div class="card-body">
-                        <a href="#" class="btn btn-primary">View Product</a>
-                    </div>
-                </div>
-            </div>
+            }
         </div>
     </section>
 
+
     <section class="our-history mb-5">
         <h2 class="text-center">Our History</h2>
-
-        <div class="row align-items-center">          
+        <div class="row align-items-center">
             <div class="col-md-6">
                 <p>
                     LuxeGlow Cosmetics was founded in 2023 as a small family-run store in the heart of Eindhoven. Our
@@ -82,13 +68,8 @@
             </div>
         </div>
     </section>
-
-
 </div>
 
-
 <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-
-
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>

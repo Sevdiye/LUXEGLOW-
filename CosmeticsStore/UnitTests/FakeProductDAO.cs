@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace UnitTests
 {
-    internal class FakeProductDAO
+    public class FakeProductDAO
     {
+
     }
 }

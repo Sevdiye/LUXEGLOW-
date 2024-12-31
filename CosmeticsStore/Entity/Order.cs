@@ -19,21 +19,22 @@ namespace Entity
         public int Id => id;
         public UserEntity User => user;
         public DateTime OrderDate => orderDate;
-        public OrderStatus Status => status;
-        public decimal TotalAmount => totalAmount;
+        public OrderStatus Status { get; private set; }
+        public decimal TotalAmount { get; private set; }
         public string Address => address;
         public List<OrderItem> OrderItems => orderItems;
 
-        public Order(int id, UserEntity user, DateTime orderDate, decimal totalAmount, OrderStatus status, string Address)
+        public Order(int id, UserEntity user, DateTime orderDate, decimal totalAmount, OrderStatus status, string address, List<OrderItem> orderItems)
         {
             this.id = id;
             this.user = user;
             this.orderDate = orderDate;
             this.totalAmount = totalAmount;
             this.status = status;
-            this.orderItems = new List<OrderItem>(); 
-            this.address = Address; 
+            this.address = address;
+            this.orderItems = orderItems ?? new List<OrderItem>();
         }
+
         public void RecalculateTotalAmount()
         {
             this.totalAmount = 0m;
@@ -47,6 +48,15 @@ namespace Entity
         {
             orderItems.Add(orderItem);
             RecalculateTotalAmount(); 
+        }
+        public void UpdateStatus(OrderStatus newStatus)
+        {
+            // Optionally, you can add logic to ensure that status changes only happen in valid scenarios
+            Status = newStatus;
+        }
+        public void SetTotalAmount(decimal totalAmount)
+        {
+            TotalAmount = totalAmount;
         }
     }
 }

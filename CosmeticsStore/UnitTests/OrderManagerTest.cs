@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 
 namespace UnitTests
 {
-    internal class OrderManagerTest
+    public class OrderManagerTest
     {
+
+
     }
 }

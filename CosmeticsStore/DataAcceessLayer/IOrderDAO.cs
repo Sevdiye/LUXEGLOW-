@@ -1,14 +1,22 @@
-﻿using Entity;
+﻿using System.Collections.Generic;
+using Entity;
 
 namespace DataAcceessLayer
 {
     public interface IOrderDAO
     {
-        int AddOrder(Order order);
-        decimal CalculateTotalAmount(List<OrderItem> orderItems);
-        List<Order> GetOrdersByUserId(int userId);
+        // Existing methods
+        Order CreateCart(int userId);
+        void AddOrderItem(Order order, Product product, int quantity);
         Order GetCartByUserId(int userId);
-        void AddOrderItem(OrderItem orderItem);
         List<OrderItem> GetOrderItemsByOrderId(int orderId);
+        void UpdateOrderTotalAmount(Order order);
+
+        // New methods for fetching orders
+        List<Order> GetOrdersByUserId(int userId); // Fetch all orders for a specific user
+        Dictionary<string, int> GetProductCategoryPurchaseCount(); // Fetch purchase count by product category
+        List<Order> GetAllOrders(); // Fetch all orders in the system
+
+       
     }
 }

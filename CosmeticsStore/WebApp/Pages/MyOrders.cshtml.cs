@@ -26,7 +26,7 @@ namespace WebApp.Pages
             string userIdClaim = User.FindFirstValue("Id");
             if (int.TryParse(userIdClaim, out int userId))
             {
-                UserOrders = _orderManager.GetOrdersByUserId(userId);
+              //  UserOrders = _orderManager.GetOrdersByUserId(userId);
             }
         }
     }

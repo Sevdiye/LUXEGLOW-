@@ -1,7 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using Entity;
 using DataAcceessLayer;
+using Entity;
 
 namespace Manager
 {
@@ -14,56 +13,80 @@ namespace Manager
             _orderDAO = orderDAO;
         }
 
-        public bool AddOrder(Order order)
+        // Create a new cart for a user
+        public Order CreateCart(int userId)
         {
-            if (order == null || order.User == null || order.OrderItems == null || order.OrderItems.Count == 0)
+            try
             {
-                return false;
+                return _orderDAO.CreateCart(userId);
             }
-
-            int result = _orderDAO.AddOrder(order);
-            return result > 0;
+            catch (Exception ex)
+            {
+                throw new Exception("Error while creating the cart.", ex);
+            }
         }
 
-        public List<Order> GetOrdersByUserId(int userId)
+        // Add an item to the user's cart
+        public void AddItemToCart(Order order, Product product, int quantity)
         {
-            if (userId <= 0)
+            try
             {
-                return new List<Order>();
+                _orderDAO.AddOrderItem(order, product, quantity);
             }
-
-            return _orderDAO.GetOrdersByUserId(userId);
+            catch (Exception ex)
+            {
+                throw new Exception("Error while adding an item to the cart.", ex);
+            }
         }
 
+        // Get the active cart for a user
         public Order GetCartByUserId(int userId)
         {
-            if (userId <= 0)
+            try
             {
-                return null;
+                return _orderDAO.GetCartByUserId(userId);
             }
-
-            return _orderDAO.GetCartByUserId(userId);
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving the cart.", ex);
+            }
         }
 
-        public bool AddOrderItem(OrderItem orderItem)
+        // Update the total amount for the order
+        public void UpdateTotalAmount(Order order)
         {
-            if (orderItem == null || orderItem.Order == null || orderItem.Product == null || orderItem.Quantity <= 0)
+            try
             {
-                return false;
+                _orderDAO.UpdateOrderTotalAmount(order);
             }
-
-            _orderDAO.AddOrderItem(orderItem);
-            return true;
+            catch (Exception ex)
+            {
+                throw new Exception("Error while updating the total amount of the order.", ex);
+            }
         }
 
-        public List<OrderItem> GetOrderItemsByOrderId(int orderId)
+        // Finalize the cart and change its status to 'Completed'
+        public void Checkout(Order order)
         {
-            if (orderId <= 0)
+            try
             {
-                return new List<OrderItem>();
-            }
+                if (order.Status != OrderStatus.Cart)
+                {
+                    throw new InvalidOperationException("Cannot checkout an order that is not in the cart state.");
+                }
 
-            return _orderDAO.GetOrderItemsByOrderId(orderId);
+                // Use the UpdateStatus method to change the status
+                order.UpdateStatus(OrderStatus.Delivered);
+
+                // Ensure the total amount is updated before completing the order
+                UpdateTotalAmount(order);
+
+                // Here, you can perform additional tasks like reducing stock, sending confirmation, etc.
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while checking out the order.", ex);
+            }
         }
     }
 }

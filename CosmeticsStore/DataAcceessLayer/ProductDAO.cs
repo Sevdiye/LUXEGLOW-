@@ -539,5 +539,104 @@ namespace DataAcceessLayer
             }
             return skincareProducts;
         }
+        // Get products by category (for personalized recommendations)
+        public List<Product> GetProductsByCategory(string categoryName)
+        {
+            List<Product> products = new List<Product>();
+            string query = "SELECT id, name, price, description, category, quantity, type, image FROM Product WHERE category = @Category";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Category", categoryName);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int productId = reader.GetInt32(0);
+                                string productName = reader.GetString(1);
+                                decimal productPrice = reader.GetDecimal(2);
+                                string productDescription = reader.GetString(3);
+                                string productCategory = reader.GetString(4); // category name
+                                int productQuantity = reader.GetInt32(5);
+                                string productType = reader.GetString(6);
+                                byte[] productImage = reader["image"] as byte[]; // Handle potential null values for image
+
+                                // Retrieve Category object by name (you can modify this logic to fit your needs)
+                                Category category = new Category(0, productCategory, ""); // Assuming 'type' can be empty or you need to handle it
+
+                                // Create the product using the full constructor
+                                products.Add(new Product(productId, productName, productPrice, productDescription, category, productQuantity, productType, productImage));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while retrieving products by category from the database.", ex);
+            }
+
+            return products;
+        }
+
+        public List<Product> GetMostSoldProducts()
+        {
+            List<Product> products = new List<Product>();
+
+            // SQL query to get the most sold products
+            string query = @"
+        SELECT TOP 8 p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image
+        FROM Product p
+        INNER JOIN OrderItem oi ON p.id = oi.fk_product_id  -- Corrected column name
+        GROUP BY p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image
+        ORDER BY SUM(oi.quantity) DESC"; // Summing order items quantity to get most sold products
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Execute the query
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                // Retrieve product fields from the reader
+                                int productId = reader.GetInt32(0);
+                                string productName = reader.GetString(1);
+                                decimal productPrice = reader.GetDecimal(2);
+                                string productDescription = reader.GetString(3);
+                                int productCategoryId = reader.GetInt32(4); // fk_category_id
+                                int productQuantity = reader.GetInt32(5);
+                                string productType = reader.GetString(6);
+                                byte[] productImage = reader["image"] as byte[]; // Handle potential null values for image
+
+                                // Retrieve Category object by id
+                                Category category = new Category(productCategoryId, "", ""); // You can modify to fetch full category info if needed
+
+                                // Create the product object using the constructor
+                                products.Add(new Product(productId, productName, productPrice, productDescription, category, productQuantity, productType, productImage));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while retrieving most sold products from the database.", ex);
+            }
+
+            return products;
+        }
+
+
     }
 }

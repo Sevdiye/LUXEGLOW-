@@ -1,102 +1,135 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
+using DataAcceessLayer;
 using Entity;
 
 namespace Manager
 {
     public class AlgorithmManager
     {
-        private readonly OrderManager _orderManager;
-        private readonly ProductManager _productManager;
+        private readonly IOrderDAO _orderDAO;
+        private readonly IProductDAO _productDAO;
 
-        public AlgorithmManager(OrderManager orderManager, ProductManager productManager)
+        public AlgorithmManager(IOrderDAO orderDAO, IProductDAO productDAO)
         {
-            _orderManager = orderManager;
-            _productManager = productManager;
+            _orderDAO = orderDAO;
+            _productDAO = productDAO;
         }
 
-        public List<Product> GetRecommendedProducts(int userId)
+        // Get the 8 most sold products overall using the new method
+        public List<Product> GetMostPurchasedProducts()
         {
-            // Step 1: Retrieve user's purchase history
-            List<Order> orders = _orderManager.GetOrdersByUserId(userId);
-
-            if (orders == null || orders.Count == 0)
+            try
             {
-                // Step 2: No purchase history, recommend top 5 popular products
-                return GetTopSellingProducts(5);
+                // Call the new GetMostSoldProducts method from the product DAO
+                return _productDAO.GetMostSoldProducts(); // Using the new method
             }
-
-            // Step 3: Analyze purchase history
-            Dictionary<string, int> productCounts = new Dictionary<string, int>(); // Category -> Count
-            List<decimal> priceRanges = new List<decimal>();
-
-            foreach (Order order in orders)
+            catch (Exception ex)
             {
-                foreach (OrderItem item in order.OrderItems)
+                throw new Exception("Error while retrieving most purchased products.", ex);
+            }
+        }
+
+        // Get personalized product recommendations for a user
+        public List<Product> GetUserRecommendations(int userId)
+        {
+            try
+            {
+                var orderHistory = _orderDAO.GetOrdersByUserId(userId);
+                var recommendationList = new List<Product>();
+
+                if (orderHistory.Count == 0)
                 {
-                    // Track category frequency
+                    // No orders: display 8 most purchased products
+                    recommendationList = GetMostPurchasedProducts(); // Using the updated method
+                }
+                else if (orderHistory.Count < 3)
+                {
+                    // Less than 3 orders: display 5 products from the user's most ordered category and 3 of the most popular products
+                    var mostOrderedCategory = GetUserMostOrderedCategory(userId);
+                    var categoryProducts = _productDAO.GetProductsByCategory(mostOrderedCategory).Take(5).ToList();
+                    var topProducts = GetMostPurchasedProducts().Take(3).ToList(); // Updated method usage
+
+                    recommendationList.AddRange(categoryProducts);
+                    recommendationList.AddRange(topProducts);
+                }
+                else
+                {
+                    // More than 3 orders: display 5 products from the user's most ordered category and 3 from the second most ordered category
+                    var topCategories = GetUserTopCategories(userId);
+
+                    // Get the top two categories (keys from the dictionary)
+                    var category1 = topCategories.Keys.ElementAtOrDefault(0);  // First most ordered category
+                    var category2 = topCategories.Keys.ElementAtOrDefault(1);  // Second most ordered category
+
+                    // If there are no second category, use the first category again
+                    var categoryProducts1 = _productDAO.GetProductsByCategory(category1).Take(5).ToList();
+                    var categoryProducts2 = category2 != null ? _productDAO.GetProductsByCategory(category2).Take(3).ToList() : new List<Product>();
+
+                    recommendationList.AddRange(categoryProducts1);
+                    recommendationList.AddRange(categoryProducts2);
+                }
+
+                return recommendationList;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving user recommendations.", ex);
+            }
+        }
+
+        // Get the user's most ordered category
+        private string GetUserMostOrderedCategory(int userId)
+        {
+            var orderHistory = _orderDAO.GetOrdersByUserId(userId);
+            var categoryCount = new Dictionary<string, int>();
+
+            foreach (var order in orderHistory)
+            {
+                foreach (var item in order.OrderItems)
+                {
                     string category = item.Product.Category.Name;
-                    if (productCounts.ContainsKey(category))
+                    if (categoryCount.ContainsKey(category))
                     {
-                        productCounts[category]++;
+                        categoryCount[category]++;
                     }
                     else
                     {
-                        productCounts[category] = 1;
+                        categoryCount[category] = 1;
                     }
-
-                    // Track price range
-                    priceRanges.Add(item.Product.Price);
                 }
             }
 
-            // Step 4: Identify most purchased and second-most purchased categories
-            List<string> sortedCategories = productCounts
-                .OrderByDescending(c => c.Value)
-                .Take(2)
-                .Select(c => c.Key)
-                .ToList();
+            return categoryCount.OrderByDescending(x => x.Value).FirstOrDefault().Key;
+        }
 
-            // Step 5: Calculate average price range
-            decimal avgPrice = priceRanges.Average();
+        // Get the user's most ordered and second most ordered categories
+        private Dictionary<string, int> GetUserTopCategories(int userId)
+        {
+            var orderHistory = _orderDAO.GetOrdersByUserId(userId);
+            var categoryCount = new Dictionary<string, int>();
 
-            // Step 6: Fetch products from the most purchased category
-            List<Product> recommendedProducts = new List<Product>();
-            if (sortedCategories.Count > 0)
+            foreach (var order in orderHistory)
             {
-                string mostPurchasedCategory = sortedCategories[0];
-                recommendedProducts.AddRange(GetProductsByCategoryAndPrice(mostPurchasedCategory, avgPrice, 5));
+                foreach (var item in order.OrderItems)
+                {
+                    string category = item.Product.Category.Name;
+                    if (categoryCount.ContainsKey(category))
+                    {
+                        categoryCount[category]++;
+                    }
+                    else
+                    {
+                        categoryCount[category] = 1;
+                    }
+                }
             }
 
-            // Step 7: Fetch products from the second-most purchased category
-            if (sortedCategories.Count > 1)
-            {
-                string secondPurchasedCategory = sortedCategories[1];
-                recommendedProducts.AddRange(GetProductsByCategoryAndPrice(secondPurchasedCategory, avgPrice, 3));
-            }
+            // Sort categories by count in descending order and take the top 2
+            var topCategories = categoryCount.OrderByDescending(x => x.Value).Take(2).ToDictionary(x => x.Key, x => x.Value);
 
-            return recommendedProducts;
+            return topCategories;
         }
 
-        private List<Product> GetTopSellingProducts(int count)
-        {
-            List<Product> allProducts = _productManager.GetAllProducts();
-
-            return allProducts
-                .OrderByDescending(p => p.Quantity) 
-                .Take(count)
-                .ToList();
-        }
-
-        private List<Product> GetProductsByCategoryAndPrice(string categoryName, decimal targetPrice, int count)
-        {
-            List<Product> allProducts = _productManager.GetAllProducts();
-
-            return allProducts
-                .Where(p => p.Category.Name == categoryName && Math.Abs(p.Price - targetPrice) <= 10) 
-                .Take(count)
-                .ToList();
-        }
     }
 }
