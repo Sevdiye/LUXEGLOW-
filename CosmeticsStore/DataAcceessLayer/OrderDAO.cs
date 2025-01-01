@@ -85,10 +85,17 @@ namespace DataAcceessLayer
                             if (reader.Read())
                             {
                                 int orderId = reader.GetInt32(0);
-                                DateTime orderDate = reader.GetDateTime(1);
-                                decimal totalAmount = reader.GetDecimal(2);
 
+                                // Safely handle potential NULL values for order_date
+                                DateTime orderDate = reader.IsDBNull(1) ? default(DateTime) : reader.GetDateTime(1);
+
+                                // Safely handle potential NULL values for total_price
+                                decimal totalAmount = reader.IsDBNull(2) ? 0.0m : reader.GetDecimal(2);
+
+                                // Get the items associated with this order
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);
+
+                                // Return the Order object with the retrieved data
                                 return new Order(orderId, null, orderDate, totalAmount, OrderStatus.Cart, null, items);
                             }
                         }
@@ -102,6 +109,7 @@ namespace DataAcceessLayer
 
             return null;
         }
+
 
 
         public List<OrderItem> GetOrderItemsByOrderId(int orderId)
@@ -185,8 +193,8 @@ namespace DataAcceessLayer
                             while (reader.Read())
                             {
                                 int orderId = reader.GetInt32(0);
-                                DateTime orderDate = reader.GetDateTime(1);
-                                decimal totalAmount = reader.GetDecimal(2);
+                                DateTime orderDate = reader.IsDBNull(1) ? DateTime.MinValue : reader.GetDateTime(1); // Provide default value
+                                decimal totalAmount = reader.IsDBNull(2) ? 0m : reader.GetDecimal(2); // Provide default value
                                 OrderStatus status = Enum.Parse<OrderStatus>(reader.GetString(3));
 
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);

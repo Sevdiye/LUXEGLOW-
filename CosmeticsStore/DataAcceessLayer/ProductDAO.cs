@@ -543,7 +543,24 @@ namespace DataAcceessLayer
         public List<Product> GetProductsByCategory(string categoryName)
         {
             List<Product> products = new List<Product>();
-            string query = "SELECT id, name, price, description, category, quantity, type, image FROM Product WHERE category = @Category";
+            string query = @"
+        SELECT 
+            p.id, 
+            p.name, 
+            p.price, 
+            p.description, 
+            c.name AS category_name, 
+            p.quantity, 
+            p.type, 
+            p.image
+        FROM 
+            Product p
+        JOIN 
+            Category c 
+        ON 
+            p.fk_category_id = c.id
+        WHERE 
+            c.name = @CategoryName";
 
             try
             {
@@ -552,7 +569,7 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@Category", categoryName);
+                        command.Parameters.AddWithValue("@CategoryName", categoryName);
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
@@ -561,16 +578,16 @@ namespace DataAcceessLayer
                                 int productId = reader.GetInt32(0);
                                 string productName = reader.GetString(1);
                                 decimal productPrice = reader.GetDecimal(2);
-                                string productDescription = reader.GetString(3);
+                                string productDescription = reader.IsDBNull(3) ? null : reader.GetString(3);
                                 string productCategory = reader.GetString(4); // category name
                                 int productQuantity = reader.GetInt32(5);
-                                string productType = reader.GetString(6);
+                                string productType = reader.IsDBNull(6) ? null : reader.GetString(6);
                                 byte[] productImage = reader["image"] as byte[]; // Handle potential null values for image
 
-                                // Retrieve Category object by name (you can modify this logic to fit your needs)
-                                Category category = new Category(0, productCategory, ""); // Assuming 'type' can be empty or you need to handle it
+                                // Create a Category object
+                                Category category = new Category(0, productCategory, ""); // Assuming 'type' can be empty or modify as needed
 
-                                // Create the product using the full constructor
+                                // Create the Product object
                                 products.Add(new Product(productId, productName, productPrice, productDescription, category, productQuantity, productType, productImage));
                             }
                         }
@@ -584,6 +601,7 @@ namespace DataAcceessLayer
 
             return products;
         }
+
 
         public List<Product> GetMostSoldProducts()
         {

@@ -29,6 +29,7 @@ namespace WebApp.Pages
                 
                 UserProfile = userManager.GetUserById(id);
             }
+           
         }
     }
 }

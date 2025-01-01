@@ -1,6 +1,59 @@
 ﻿@page
 @model WebApp.Pages.CartModel
 @{
-    ViewData["Title"] = "Cart";
+    ViewData["Title"] = "Your Shopping Cart";
 }
-<h4 class="mt-5">Cart not implemented yet</h4>
+
+<div class="container mt-5">
+    <h4>Your Shopping Cart</h4>
+
+    @if (Model.CartItems != null && Model.CartItems.Count > 0)
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.CartItems)
+                {
+                    <tr>
+                        <td>@item.Product.Name</td>
+                        <td>
+                            <form method="post" asp-page-handler="Update" asp-route-orderItemId="@item.Product.Id">
+                                <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control" style="width: 70px;">
+                                <button type="submit" class="btn btn-primary mt-2">Update</button>
+                            </form>
+                        </td>
+                        <td>@item.Product.Price.ToString("C")</td>
+                        <td>@(item.Quantity * item.Product.Price).ToString("C")</td>
+                        <td>
+                            <form method="post" asp-page-handler="Remove" asp-route-orderItemId="@item.Product.Id">
+                                <button type="submit" class="btn btn-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-end">
+            <h5>Total: @Model.Cart.TotalAmount.ToString("C")</h5>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+            <form method="post" asp-page-handler="Checkout">
+                <button type="submit" class="btn btn-success">Proceed to Checkout</button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <p>Your cart is empty</p>
+    }
+</div>
