@@ -26,7 +26,10 @@ namespace WebApp.Pages
             string userIdClaim = User.FindFirstValue("Id");
             if (int.TryParse(userIdClaim, out int userId))
             {
-              //  UserOrders = _orderManager.GetOrdersByUserId(userId);
+                // Retrieve orders and filter out those with the Cart status
+                UserOrders = _orderManager.GetOrdersByUserId(userId)
+                    .Where(order => order.Status != OrderStatus.Cart)
+                    .ToList();
             }
         }
     }

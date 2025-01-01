@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using DataAcceessLayer;
 using Entity;
 
@@ -81,11 +82,63 @@ namespace Manager
                 // Ensure the total amount is updated before completing the order
                 UpdateTotalAmount(order);
 
-                // Here, you can perform additional tasks like reducing stock, sending confirmation, etc.
+                // Additional tasks can be performed here (e.g., reducing stock, sending confirmation emails).
             }
             catch (Exception ex)
             {
                 throw new Exception("Error while checking out the order.", ex);
+            }
+        }
+
+        // Fetch all orders for a specific user
+        public List<Order> GetOrdersByUserId(int userId)
+        {
+            try
+            {
+                return _orderDAO.GetOrdersByUserId(userId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving orders for the user.", ex);
+            }
+        }
+
+        // Fetch purchase count by product category
+        public Dictionary<string, int> GetProductCategoryPurchaseCount()
+        {
+            try
+            {
+                return _orderDAO.GetProductCategoryPurchaseCount();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving product category purchase count.", ex);
+            }
+        }
+
+        // Fetch all orders in the system
+        public List<Order> GetAllOrders()
+        {
+            try
+            {
+                return _orderDAO.GetAllOrders();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving all orders.", ex);
+            }
+        }
+
+        // Retrieve order items for a specific order
+        public List<OrderItem> GetOrderItemsByOrderId(int orderId)
+        {
+            try
+            {
+                return _orderDAO.GetOrderItemsByOrderId(orderId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving order items.", ex);
             }
         }
     }

@@ -4,3 +4,34 @@
     ViewData["Title"] = "My Orders";
 }
 
+<div class="container mt-5">
+    <h4>Your Orders</h4>
+
+    @if (Model.UserOrders != null && Model.UserOrders.Count > 0)
+    {
+        <div class="row">
+            @foreach (var order in Model.UserOrders)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            Order ID: @order.Id
+                        </div>
+                        <div class="card-body">
+                            <p>Status: @order.Status</p>
+                            <p>Date: @order.OrderDate.ToShortDateString()</p>
+                            <p>Total Amount: €@order.TotalAmount.ToString("F2")</p>
+                            <form method="get" asp-page="/OrderDetails" asp-route-orderId="@order.Id">
+                                <button type="submit" class="btn btn-primary">View Order Details</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>You have no orders yet.</p>
+    }
+</div>

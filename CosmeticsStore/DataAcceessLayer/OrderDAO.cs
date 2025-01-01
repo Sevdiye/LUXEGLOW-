@@ -212,6 +212,7 @@ namespace DataAcceessLayer
             return orders;
         }
 
+
         // Get the purchase count for each product category across all orders
         public Dictionary<string, int> GetProductCategoryPurchaseCount()
         {
