@@ -55,7 +55,7 @@ namespace UnitTests
             {
                 totalAmount += item.Product.Price * item.Quantity;
             }
-            order.SetTotalAmount(totalAmount);
+          //  order.SetTotalAmount(totalAmount);
         }
 
         // Simulating GetOrdersByUserId method

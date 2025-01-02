@@ -300,9 +300,10 @@ namespace DataAcceessLayer
                                 decimal totalAmount = reader.GetDecimal(4);
                                 string address = reader.IsDBNull(5) ? null : reader.GetString(5); // Handle potential null addresses
 
-                                // Try to parse the status and provide a default if it fails
+                                // Use Enum.TryParse to safely parse the status
                                 OrderStatus status;
-                                if (!Enum.TryParse(reader.GetString(3), true, out status))
+                                string statusString = reader.GetString(3);
+                                if (!Enum.TryParse(statusString, true, out status))
                                 {
                                     status = OrderStatus.Pending; // Default to Pending if parsing fails
                                 }
@@ -343,9 +344,10 @@ namespace DataAcceessLayer
                                 decimal totalAmount = reader.GetDecimal(4);
                                 string address = reader.IsDBNull(5) ? null : reader.GetString(5); // Handle potential null addresses
 
-                                // Try to parse the status and provide a default if it fails
+                                // Use Enum.TryParse to safely parse the status
                                 OrderStatus status;
-                                if (!Enum.TryParse(reader.GetString(3), true, out status))
+                                string statusString = reader.GetString(3);
+                                if (!Enum.TryParse(statusString, true, out status))
                                 {
                                     status = OrderStatus.Pending; // Default to Pending if parsing fails
                                 }
@@ -364,6 +366,7 @@ namespace DataAcceessLayer
 
             return null; // Return null if the order was not found
         }
+
 
         public bool CancelOrder(int orderId)
         {

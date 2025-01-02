@@ -19,8 +19,8 @@ namespace Entity
         public int Id => id;
         public UserEntity User => user;
         public DateTime OrderDate => orderDate;
-        public OrderStatus Status { get; private set; }
-        public decimal TotalAmount { get; private set; }
+        public OrderStatus Status => status; 
+        public decimal TotalAmount => totalAmount; 
         public string Address => address;
         public List<OrderItem> OrderItems => orderItems;
 
@@ -49,14 +49,6 @@ namespace Entity
             orderItems.Add(orderItem);
             RecalculateTotalAmount(); 
         }
-        public void UpdateStatus(OrderStatus newStatus)
-        {
-            // Optionally, you can add logic to ensure that status changes only happen in valid scenarios
-            Status = newStatus;
-        }
-        public void SetTotalAmount(decimal totalAmount)
-        {
-            TotalAmount = totalAmount;
-        }
+      
     }
 }

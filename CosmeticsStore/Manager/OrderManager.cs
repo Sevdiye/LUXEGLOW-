@@ -77,7 +77,7 @@ namespace Manager
                 }
 
                 // Use the UpdateStatus method to change the status
-                order.UpdateStatus(OrderStatus.Delivered);
+               // order.UpdateStatus(OrderStatus.Delivered);
 
                 // Ensure the total amount is updated before completing the order
                 UpdateTotalAmount(order);

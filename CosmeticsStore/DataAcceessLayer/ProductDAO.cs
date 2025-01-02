@@ -543,24 +543,31 @@ namespace DataAcceessLayer
         public List<Product> GetProductsByCategory(string categoryName)
         {
             List<Product> products = new List<Product>();
+
+            // Ensure categoryName is not null or empty before passing it to the query
+            if (string.IsNullOrEmpty(categoryName))
+            {
+                throw new ArgumentException("Category name cannot be null or empty", nameof(categoryName));
+            }
+
             string query = @"
-        SELECT 
-            p.id, 
-            p.name, 
-            p.price, 
-            p.description, 
-            c.name AS category_name, 
-            p.quantity, 
-            p.type, 
-            p.image
-        FROM 
-            Product p
-        JOIN 
-            Category c 
-        ON 
-            p.fk_category_id = c.id
-        WHERE 
-            c.name = @CategoryName";
+    SELECT 
+        p.id, 
+        p.name, 
+        p.price, 
+        p.description, 
+        c.name AS category_name, 
+        p.quantity, 
+        p.type, 
+        p.image
+    FROM 
+        Product p
+    JOIN 
+        Category c 
+    ON 
+        p.fk_category_id = c.id
+    WHERE 
+        c.name = @CategoryName";
 
             try
             {
@@ -569,6 +576,7 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
+                        // Use the categoryName parameter
                         command.Parameters.AddWithValue("@CategoryName", categoryName);
 
                         using (SqlDataReader reader = command.ExecuteReader())
@@ -601,6 +609,7 @@ namespace DataAcceessLayer
 
             return products;
         }
+
 
 
         public List<Product> GetMostSoldProducts()
