@@ -10,8 +10,7 @@ namespace WebApp.Pages
         private readonly OrderManager _orderManager;
 
         public Order OrderDetails { get; set; }
-
-        public bool IsPending { get; set; } // To check if the order is pending
+        public bool IsPending { get; set; }
 
         public OrderModel(OrderManager orderManager)
         {
@@ -41,11 +40,11 @@ namespace WebApp.Pages
             bool isCancelled = _orderManager.CancelOrder(orderId);
             if (isCancelled)
             {
-                return RedirectToPage("/MyOrders"); // Redirect to the order list after cancellation
+                return RedirectToPage("/MyOrders");
             }
             else
             {
-                return RedirectToPage("/Index"); // Show an error page if cancellation failed
+                return RedirectToPage("/Index");
             }
         }
     }

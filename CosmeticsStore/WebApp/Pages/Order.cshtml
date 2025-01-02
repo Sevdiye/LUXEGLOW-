@@ -19,12 +19,24 @@
                 <p>Total Amount: €@Model.OrderDetails.TotalAmount.ToString("F2")</p>
 
                 <h5>Items:</h5>
-                <ul>
-                    @foreach (var item in Model.OrderDetails.OrderItems)
-                    {
-                        <li>@item.Product.Name - Quantity: @item.Quantity - €@item.Product.Price.ToString("F2")</li>
-                    }
-                </ul>
+                @if (Model.OrderDetails.OrderItems != null && Model.OrderDetails.OrderItems.Any())
+                {
+                    <ul>
+                        @foreach (var item in Model.OrderDetails.OrderItems)
+                        {
+                            var product = item.Product; // Product is from the OrderItem
+                            <li>
+                                @product.Name - Quantity: @item.Quantity -
+                                €@product.Price.ToString("F2") -
+                                Total: €@(item.Quantity * product.Price)
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p>No items in this order.</p>
+                }
 
                 @if (Model.IsPending)
                 {

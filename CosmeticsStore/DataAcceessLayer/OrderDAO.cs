@@ -118,7 +118,15 @@ namespace DataAcceessLayer
         public List<OrderItem> GetOrderItemsByOrderId(int orderId)
         {
             List<OrderItem> orderItems = new List<OrderItem>();
-            string query = "SELECT fk_product_id, quantity FROM OrderItem WHERE fk_order_id = @OrderId";
+            string query = @"
+        SELECT 
+            p.name, 
+            p.price, 
+            oi.quantity, 
+            oi.fk_product_id
+        FROM OrderItem oi
+        JOIN Product p ON oi.fk_product_id = p.id
+        WHERE oi.fk_order_id = @OrderId";
 
             try
             {
@@ -133,9 +141,26 @@ namespace DataAcceessLayer
                         {
                             while (reader.Read())
                             {
-                                Product product = new ProductDAO().GetProductById(reader.GetInt32(0));
-                                int quantity = reader.GetInt32(1);
-                                orderItems.Add(new OrderItem(null, product, quantity));
+                                // Extract product details from the query result
+                                string productName = reader.GetString(0);  // Product Name
+                                decimal productPrice = reader.GetDecimal(1);  // Product Price
+                                int quantity = reader.GetInt32(2);  // Quantity
+
+                                // Initialize Product object
+                                Product product = new Product(
+                                    reader.GetInt32(3),  // Product Id
+                                    productName,
+                                    productPrice,
+                                    null,  // Description
+                                    null,  // Category
+                                    0,     // Quantity
+                                    "",    // Type
+                                    null   // Image
+                                );
+
+                                // Initialize OrderItem with the product and quantity
+                                OrderItem orderItem = new OrderItem(null, product, quantity); // 'null' for Order since it's already fetched by orderId
+                                orderItems.Add(orderItem);
                             }
                         }
                     }
@@ -148,6 +173,9 @@ namespace DataAcceessLayer
 
             return orderItems;
         }
+
+
+
 
         public void UpdateOrderTotalAmount(Order order)
         {
