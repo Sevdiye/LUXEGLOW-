@@ -20,8 +20,8 @@
                         <div class="card-body">
                             <p>Status: @order.Status</p>
                             <p>Date: @order.OrderDate.ToShortDateString()</p>
-                            <p>Total Amount: €@order.TotalAmount.ToString("F2")</p>
-                            <form method="get" asp-page="/OrderDetails" asp-route-orderId="@order.Id">
+                            <p>Total Amount: €@order.TotalAmount</p>
+                            <form method="get" asp-page="/Order" asp-route-orderId="@order.Id">
                                 <button type="submit" class="btn btn-primary">View Order Details</button>
                             </form>
                         </div>

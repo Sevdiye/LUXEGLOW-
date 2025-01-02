@@ -56,9 +56,9 @@ namespace WebApp.Pages
                     var orderItem = Cart.OrderItems.Find(item => item.Product.Id == orderItemId);
                     if (orderItem != null)
                     {
-                        // Update quantity via the method
                         orderItem.UpdateQuantity(quantity);
                         orderManager.UpdateTotalAmount(Cart);
+                        // Optional: Update the cart in the database if needed
                     }
                 }
 
@@ -83,6 +83,7 @@ namespace WebApp.Pages
                     {
                         Cart.OrderItems.Remove(orderItem);
                         orderManager.UpdateTotalAmount(Cart);
+                        // Optional: Remove from the database if needed
                     }
                 }
 
@@ -91,6 +92,7 @@ namespace WebApp.Pages
 
             return RedirectToPage("/Error");
         }
+
 
         public IActionResult OnPostCheckout()
         {

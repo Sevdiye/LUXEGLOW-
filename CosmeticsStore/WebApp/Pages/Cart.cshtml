@@ -30,8 +30,8 @@
                                 <button type="submit" class="btn btn-primary mt-2">Update</button>
                             </form>
                         </td>
-                        <td>@item.Product.Price.ToString("C")</td>
-                        <td>@(item.Quantity * item.Product.Price).ToString("C")</td>
+                        <td>@item.Product.Price</td>
+                        <td>@(item.Quantity * item.Product.Price)</td>
                         <td>
                             <form method="post" asp-page-handler="Remove" asp-route-orderItemId="@item.Product.Id">
                                 <button type="submit" class="btn btn-danger">Remove</button>
@@ -43,7 +43,7 @@
         </table>
 
         <div class="d-flex justify-content-end">
-            <h5>Total: @Model.Cart.TotalAmount.ToString("C")</h5>
+            <h5>Total: @Model.Cart.TotalAmount</h5>
         </div>
 
         <div class="d-flex justify-content-end mt-3">

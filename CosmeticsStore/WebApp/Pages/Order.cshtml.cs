@@ -10,16 +10,22 @@ namespace WebApp.Pages
     {
         private readonly OrderManager _orderManager;
 
-        public Order Order { get; set; }
+        public Order OrderDetails { get; set; }
 
         public OrderModel(OrderManager orderManager)
         {
             _orderManager = orderManager;
         }
 
-        public void OnGet(int id)
+        public IActionResult OnGet(int orderId)
         {
-          
+            OrderDetails = _orderManager.GetOrderById(orderId);
+            if (OrderDetails == null)
+            {
+                return RedirectToPage("/Error");
+            }
+
+            return Page();
         }
     }
 }

@@ -141,5 +141,16 @@ namespace Manager
                 throw new Exception("Error while retrieving order items.", ex);
             }
         }
+        public Order GetOrderById(int orderId)
+        {
+            try
+            {
+                return _orderDAO.GetOrderById(orderId); // Ensure that IOrderDAO interface has the method defined
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving order by id.", ex);
+            }
+        }
     }
 }

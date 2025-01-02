@@ -571,6 +571,44 @@ section {
     }
 }
 
+/* Ensures all product cards have the same height */
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Makes all cards stretch to fill the height of their container */
+}
+
+/* Ensures the card content inside takes up all available space */
+.card-body {
+    flex-grow: 1; /* Ensures the body grows to fill the available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Keeps content spaced evenly */
+}
+
+/* Optional: to make cards a consistent size even if content varies */
+.card-img-top {
+    max-height: 200px; /* Limit image height */
+    object-fit: cover; /* Ensures the image covers the area without distortion */
+}
+
+.card-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Optional: For maintaining equal heights between sections */
+.most-popular-products .row,
+.recommended-products .row {
+    gap: 15px; /* Controls spacing between columns */
+}
+
+.most-popular-products .col-md-3,
+.recommended-products .col-md-3 {
+    display: flex;
+    justify-content: stretch; /* Ensure the columns stretch */
+}
 
 
 
