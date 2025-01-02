@@ -19,5 +19,6 @@ namespace DataAcceessLayer
         List<Order> GetAllOrders(); // Fetch all orders in the system
         Order GetOrderById(int orderId);
         List<OrderItem> GetOrderItemsByOrderId(int orderId);
+        bool CancelOrder(int orderId);
     }
 }

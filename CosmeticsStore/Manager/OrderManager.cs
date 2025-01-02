@@ -154,5 +154,28 @@ namespace Manager
                 throw new Exception("Error while retrieving order by ID.", ex);
             }
         }
+        public bool CancelOrder(int orderId)
+        {
+            try
+            {
+                // Check if the order exists and its current status is "Pending"
+                var order = _orderDAO.GetOrderById(orderId);
+                if (order == null || order.Status.ToString() != "Pending")
+                {
+                    // If order does not exist or is not pending, cancellation is not allowed
+                    return false;
+                }
+
+                // Call DAO to update the order status to "Cancelled"
+                bool isCancelled = _orderDAO.CancelOrder(orderId);
+
+                return isCancelled;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while canceling the order.", ex);
+            }
+        }
     }
 }
+

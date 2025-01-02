@@ -323,7 +323,22 @@ namespace DataAcceessLayer
 
             return null; // Return null if the order was not found
         }
+        public bool CancelOrder(int orderId)
+        {
+            string query = "UPDATE Orders SET Status = 'Cancelled' WHERE Id = @OrderId";
 
-       
+            using (SqlConnection connection = GetConnection())
+            {
+                connection.Open();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@OrderId", orderId);
+
+                    int rowsAffected = command.ExecuteNonQuery();
+                    return rowsAffected > 0;
+                }
+            }
+        }
+
     }
 }

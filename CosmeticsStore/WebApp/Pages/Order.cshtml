@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "/Order/{orderId:int}"
 @model WebApp.Pages.OrderModel
 @{
     ViewData["Title"] = "Order Details";
@@ -25,6 +25,13 @@
                         <li>@item.Product.Name - Quantity: @item.Quantity - €@item.Product.Price.ToString("F2")</li>
                     }
                 </ul>
+
+                @if (Model.IsPending)
+                {
+                    <form method="post" asp-page="./Order" asp-route-orderId="@Model.OrderDetails.Id">
+                        <button type="submit" class="btn btn-danger" name="action" value="Cancel">Cancel Order</button>
+                    </form>
+                }
             </div>
         </div>
     }
