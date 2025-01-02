@@ -19,11 +19,11 @@ namespace WebApp.Pages
 
         public IActionResult OnGet(int orderId)
         {
-            OrderDetails = _orderManager.GetOrderById(orderId);
-            if (OrderDetails == null)
-            {
-                return RedirectToPage("/Error");
-            }
+            //OrderDetails = _orderManager.GetOrderById(orderId);
+            //if (OrderDetails == null)
+            //{
+            //    return RedirectToPage("/Error");
+            //}
 
             return Page();
         }

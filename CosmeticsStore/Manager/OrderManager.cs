@@ -90,7 +90,7 @@ namespace Manager
             }
         }
 
-        // Fetch all orders for a specific user
+        // Fetch all orders for a specific user, excluding the cart status
         public List<Order> GetOrdersByUserId(int userId)
         {
             try
@@ -141,6 +141,8 @@ namespace Manager
                 throw new Exception("Error while retrieving order items.", ex);
             }
         }
+
+        // Fetch an order by its ID (optional, if needed)
         public Order GetOrderById(int orderId)
         {
             try
@@ -149,7 +151,7 @@ namespace Manager
             }
             catch (Exception ex)
             {
-                throw new Exception("Error while retrieving order by id.", ex);
+                throw new Exception("Error while retrieving order by ID.", ex);
             }
         }
     }

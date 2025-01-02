@@ -35,11 +35,13 @@ namespace DataAcceessLayer
 
         public void AddOrderItem(Order order, Product product, int quantity)
         {
-            if (order.Status != OrderStatus.Cart)
+            // Check if the provided order is null or has a Cart status
+            if (order == null || order.Status == OrderStatus.Cart)
             {
-                throw new InvalidOperationException("Cannot add items to an order that is not a cart.");
+                throw new ArgumentException("The provided order is either null or already a cart order.");
             }
 
+            // Now that we have a valid order, add the product
             string query = "INSERT INTO OrderItem (fk_order_id, fk_product_id, quantity) VALUES (@OrderId, @ProductId, @Quantity)";
 
             try
@@ -49,7 +51,7 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@OrderId", order.Id);
+                        command.Parameters.AddWithValue("@OrderId", order.Id);  // Use the order's ID for the order item
                         command.Parameters.AddWithValue("@ProductId", product.Id);
                         command.Parameters.AddWithValue("@Quantity", quantity);
                         command.ExecuteNonQuery();
@@ -61,10 +63,11 @@ namespace DataAcceessLayer
                 throw new Exception("Error while adding an order item to the database.", ex);
             }
 
-            // Update the total amount in the order
+            // Update the total amount for the order
             order.OrderItems.Add(new OrderItem(order, product, quantity));
-            UpdateOrderTotalAmount(order);
+            UpdateOrderTotalAmount(order);  // Recalculate and update the total amount
         }
+
 
         public Order GetCartByUserId(int userId)
         {
@@ -177,7 +180,7 @@ namespace DataAcceessLayer
         public List<Order> GetOrdersByUserId(int userId)
         {
             List<Order> orders = new List<Order>();
-            string query = "SELECT id, order_date, total_price, status FROM [Order] WHERE fk_user_id = @UserId";
+            string query = "SELECT id, order_date, total_price, status FROM [Order] WHERE fk_user_id = @UserId AND status != @Status";  // Exclude Cart status
 
             try
             {
@@ -187,6 +190,7 @@ namespace DataAcceessLayer
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@UserId", userId);
+                        command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());  // Exclude 'Cart' status
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
@@ -197,6 +201,7 @@ namespace DataAcceessLayer
                                 decimal totalAmount = reader.IsDBNull(2) ? 0m : reader.GetDecimal(2); // Provide default value
                                 OrderStatus status = Enum.Parse<OrderStatus>(reader.GetString(3));
 
+                                // Get items for the order
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);
                                 orders.Add(new Order(orderId, null, orderDate, totalAmount, status, null, items));
                             }
@@ -283,8 +288,42 @@ namespace DataAcceessLayer
             return orders;
         }
 
-      
+        public Order GetOrderById(int orderId)
+        {
+            string query = "SELECT id, order_date, total_price, status FROM [Order] WHERE id = @OrderId";
 
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@OrderId", orderId);
 
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                DateTime orderDate = reader.GetDateTime(1);
+                                decimal totalAmount = reader.GetDecimal(2);
+                                OrderStatus status = Enum.Parse<OrderStatus>(reader.GetString(3));
+
+                                List<OrderItem> items = GetOrderItemsByOrderId(orderId);
+                                return new Order(orderId, null, orderDate, totalAmount, status, null, items);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while retrieving order by ID.", ex);
+            }
+
+            return null; // Return null if the order was not found
+        }
+
+       
     }
 }

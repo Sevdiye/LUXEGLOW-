@@ -89,19 +89,24 @@ namespace Manager
                 foreach (var item in order.OrderItems)
                 {
                     string category = item.Product.Category.Name;
-                    if (categoryCount.ContainsKey(category))
+                    if (!string.IsNullOrEmpty(category)) // Ensure the category is not empty
                     {
-                        categoryCount[category]++;
-                    }
-                    else
-                    {
-                        categoryCount[category] = 1;
+                        if (categoryCount.ContainsKey(category))
+                        {
+                            categoryCount[category]++;
+                        }
+                        else
+                        {
+                            categoryCount[category] = 1;
+                        }
                     }
                 }
             }
 
-            return categoryCount.OrderByDescending(x => x.Value).FirstOrDefault().Key;
+            // Handle case where no category was found
+            return categoryCount.OrderByDescending(x => x.Value).FirstOrDefault().Key ?? "DefaultCategory";
         }
+
 
         // Get the user's most ordered and second most ordered categories
         private Dictionary<string, int> GetUserTopCategories(int userId)
