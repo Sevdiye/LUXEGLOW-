@@ -14,24 +14,32 @@
                 Order ID: @Model.OrderDetails.Id
             </div>
             <div class="card-body">
+                <p>Address: @Model.OrderDetails.Address</p>
                 <p>Status: @Model.OrderDetails.Status</p>
                 <p>Date: @Model.OrderDetails.OrderDate.ToShortDateString()</p>
-                <p>Total Amount: €@Model.OrderDetails.TotalAmount.ToString("F2")</p>
+                <p>Total Price: €@Model.OrderDetails.TotalAmount.ToString("F2")</p>
 
                 <h5>Items:</h5>
                 @if (Model.OrderDetails.OrderItems != null && Model.OrderDetails.OrderItems.Any())
                 {
-                    <ul>
-                        @foreach (var item in Model.OrderDetails.OrderItems)
-                        {
-                            var product = item.Product; // Product is from the OrderItem
-                            <li>
-                                @product.Name - Quantity: @item.Quantity -
-                                €@product.Price.ToString("F2") -
-                                Total: €@(item.Quantity * product.Price)
-                            </li>
-                        }
-                    </ul>
+                    @foreach (var item in Model.OrderDetails.OrderItems)
+                    {
+                        var product = item.Product; // Product is from the OrderItem
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">@product.Name</h5>
+                                <p class="card-text">
+                                    <strong>Quantity:</strong> @item.Quantity <br />
+                                    <strong>Price:</strong> €@product.Price.ToString("F2") <br />
+                                    <strong>Total:</strong> €@(item.Quantity * product.Price)
+                                </p>
+                                @if (product.Image != null)
+                                {
+                                    <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)" class="img-fluid rounded" alt="@product.Name" />
+                                }
+                            </div>
+                        </div>
+                    }
                 }
                 else
                 {

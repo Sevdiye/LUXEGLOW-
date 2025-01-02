@@ -279,11 +279,10 @@ namespace DataAcceessLayer
             return categoryCount;
         }
 
-        // Get all orders to calculate the most popular products overall
         public List<Order> GetAllOrders()
         {
             List<Order> orders = new List<Order>();
-            string query = "SELECT id, order_date, total_price, status FROM [Order]";
+            string query = "SELECT TOP (1000) [id], [fk_user_id], [order_date], [status], [total_price], [Address] FROM [dbi524069_luxeglow].[dbo].[Order]";
 
             try
             {
@@ -297,12 +296,19 @@ namespace DataAcceessLayer
                             while (reader.Read())
                             {
                                 int orderId = reader.GetInt32(0);
-                                DateTime orderDate = reader.GetDateTime(1);
-                                decimal totalAmount = reader.GetDecimal(2);
-                                OrderStatus status = Enum.Parse<OrderStatus>(reader.GetString(3));
+                                DateTime orderDate = reader.GetDateTime(2);
+                                decimal totalAmount = reader.GetDecimal(4);
+                                string address = reader.IsDBNull(5) ? null : reader.GetString(5); // Handle potential null addresses
+
+                                // Try to parse the status and provide a default if it fails
+                                OrderStatus status;
+                                if (!Enum.TryParse(reader.GetString(3), true, out status))
+                                {
+                                    status = OrderStatus.Pending; // Default to Pending if parsing fails
+                                }
 
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);
-                                orders.Add(new Order(orderId, null, orderDate, totalAmount, status, null, items));
+                                orders.Add(new Order(orderId, null, orderDate, totalAmount, status, address, items));
                             }
                         }
                     }
@@ -318,7 +324,7 @@ namespace DataAcceessLayer
 
         public Order GetOrderById(int orderId)
         {
-            string query = "SELECT id, order_date, total_price, status FROM [Order] WHERE id = @OrderId";
+            string query = "SELECT [id], [fk_user_id], [order_date], [status], [total_price], [Address] FROM [dbi524069_luxeglow].[dbo].[Order] WHERE id = @OrderId";
 
             try
             {
@@ -333,12 +339,19 @@ namespace DataAcceessLayer
                         {
                             if (reader.Read())
                             {
-                                DateTime orderDate = reader.GetDateTime(1);
-                                decimal totalAmount = reader.GetDecimal(2);
-                                OrderStatus status = Enum.Parse<OrderStatus>(reader.GetString(3));
+                                DateTime orderDate = reader.GetDateTime(2);
+                                decimal totalAmount = reader.GetDecimal(4);
+                                string address = reader.IsDBNull(5) ? null : reader.GetString(5); // Handle potential null addresses
+
+                                // Try to parse the status and provide a default if it fails
+                                OrderStatus status;
+                                if (!Enum.TryParse(reader.GetString(3), true, out status))
+                                {
+                                    status = OrderStatus.Pending; // Default to Pending if parsing fails
+                                }
 
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);
-                                return new Order(orderId, null, orderDate, totalAmount, status, null, items);
+                                return new Order(orderId, null, orderDate, totalAmount, status, address, items);
                             }
                         }
                     }
@@ -351,6 +364,7 @@ namespace DataAcceessLayer
 
             return null; // Return null if the order was not found
         }
+
         public bool CancelOrder(int orderId)
         {
             string query = "UPDATE Orders SET Status = 'Cancelled' WHERE Id = @OrderId";
