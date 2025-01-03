@@ -35,20 +35,8 @@ namespace Entity
             this.orderItems = orderItems ?? new List<OrderItem>();
         }
 
-        public void RecalculateTotalAmount()
-        {
-            this.totalAmount = 0m;
-            foreach (var item in orderItems)
-            {
-                totalAmount += item.Quantity * item.Product.Price;
-            }
-        }
 
-        public void AddOrderItem(OrderItem orderItem)
-        {
-            orderItems.Add(orderItem);
-            RecalculateTotalAmount(); 
-        }
+    
       
     }
 }

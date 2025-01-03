@@ -43,31 +43,6 @@ namespace WebApp.Pages
             return RedirectToPage("/Error");
         }
 
-        public IActionResult OnPostUpdate(int orderItemId, int quantity)
-        {
-            var userIdClaim = User.FindFirstValue("Id");
-
-            if (int.TryParse(userIdClaim, out int userId) && quantity > 0)
-            {
-                Cart = orderManager.GetCartByUserId(userId);
-
-                if (Cart != null)
-                {
-                    var orderItem = Cart.OrderItems.Find(item => item.Product.Id == orderItemId);
-                    if (orderItem != null)
-                    {
-                        orderItem.UpdateQuantity(quantity);
-                        orderManager.UpdateTotalAmount(Cart);
-                        // Optional: Update the cart in the database if needed
-                    }
-                }
-
-                return RedirectToPage();
-            }
-
-            return RedirectToPage("/Error");
-        }
-
         public IActionResult OnPostRemove(int orderItemId)
         {
             var userIdClaim = User.FindFirstValue("Id");
@@ -76,37 +51,45 @@ namespace WebApp.Pages
             {
                 Cart = orderManager.GetCartByUserId(userId);
 
-                if (Cart != null)
+                if (Cart == null)
                 {
-                    var orderItem = Cart.OrderItems.Find(item => item.Product.Id == orderItemId);
-                    if (orderItem != null)
-                    {
-                        Cart.OrderItems.Remove(orderItem);
-                        orderManager.UpdateTotalAmount(Cart);
-                        // Optional: Remove from the database if needed
-                    }
+                    logger.LogWarning("No active cart found for user {UserId}", userId);
+                    return RedirectToPage("/Error");
                 }
 
+                orderManager.RemoveOrderItem(Cart.Id, orderItemId);
+
+                Cart = orderManager.GetCartByUserId(userId); // Refresh the cart after removal
                 return RedirectToPage();
             }
 
             return RedirectToPage("/Error");
         }
 
-
-        public IActionResult OnPostCheckout()
+        public IActionResult OnPostUpdate(int orderItemId, int quantity)
         {
+            if (quantity < 1)
+            {
+                ModelState.AddModelError("", "Quantity must be at least 1.");
+                return Page();
+            }
+
             var userIdClaim = User.FindFirstValue("Id");
 
             if (int.TryParse(userIdClaim, out int userId))
             {
                 Cart = orderManager.GetCartByUserId(userId);
 
-                if (Cart != null)
+                if (Cart == null)
                 {
-                    orderManager.Checkout(Cart);
-                    return RedirectToPage("/Orders");
+                    logger.LogWarning("No active cart found for user {UserId}", userId);
+                    return RedirectToPage("/Error");
                 }
+
+                orderManager.UpdateOrderItemQuantity(Cart.Id, orderItemId, quantity);
+
+                Cart = orderManager.GetCartByUserId(userId); // Refresh the cart after update
+                return RedirectToPage();
             }
 
             return RedirectToPage("/Error");

@@ -14,21 +14,8 @@ namespace Manager
             _orderDAO = orderDAO;
         }
 
-        // Create a new cart for a user
-        public Order CreateCart(int userId)
-        {
-            try
-            {
-                return _orderDAO.CreateCart(userId);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error while creating the cart.", ex);
-            }
-        }
-
-        // Add an item to the user's cart
-        public void AddItemToCart(Order order, Product product, int quantity)
+        // Add an order item (adds to the cart or creates a new cart if none exists)
+        public void AddOrderItem(Order order, Product product, int quantity)
         {
             try
             {
@@ -36,11 +23,11 @@ namespace Manager
             }
             catch (Exception ex)
             {
-                throw new Exception("Error while adding an item to the cart.", ex);
+                throw new Exception("Error while adding the order item.", ex);
             }
         }
 
-        // Get the active cart for a user
+        // Get the cart for a specific user by userId
         public Order GetCartByUserId(int userId)
         {
             try
@@ -53,44 +40,7 @@ namespace Manager
             }
         }
 
-        // Update the total amount for the order
-        public void UpdateTotalAmount(Order order)
-        {
-            try
-            {
-                _orderDAO.UpdateOrderTotalAmount(order);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error while updating the total amount of the order.", ex);
-            }
-        }
-
-        // Finalize the cart and change its status to 'Completed'
-        public void Checkout(Order order)
-        {
-            try
-            {
-                if (order.Status != OrderStatus.Cart)
-                {
-                    throw new InvalidOperationException("Cannot checkout an order that is not in the cart state.");
-                }
-
-                // Use the UpdateStatus method to change the status
-               // order.UpdateStatus(OrderStatus.Delivered);
-
-                // Ensure the total amount is updated before completing the order
-                UpdateTotalAmount(order);
-
-                // Additional tasks can be performed here (e.g., reducing stock, sending confirmation emails).
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error while checking out the order.", ex);
-            }
-        }
-
-        // Fetch all orders for a specific user, excluding the cart status
+        // Get all orders by userId
         public List<Order> GetOrdersByUserId(int userId)
         {
             try
@@ -99,24 +49,11 @@ namespace Manager
             }
             catch (Exception ex)
             {
-                throw new Exception("Error while retrieving orders for the user.", ex);
+                throw new Exception("Error while retrieving orders by user.", ex);
             }
         }
 
-        // Fetch purchase count by product category
-        public Dictionary<string, int> GetProductCategoryPurchaseCount()
-        {
-            try
-            {
-                return _orderDAO.GetProductCategoryPurchaseCount();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error while retrieving product category purchase count.", ex);
-            }
-        }
-
-        // Fetch all orders in the system
+        // Get all orders in the system
         public List<Order> GetAllOrders()
         {
             try
@@ -129,7 +66,20 @@ namespace Manager
             }
         }
 
-        // Retrieve order items for a specific order
+        // Get the order details by orderId
+        public Order GetOrderById(int orderId)
+        {
+            try
+            {
+                return _orderDAO.GetOrderById(orderId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving the order by ID.", ex);
+            }
+        }
+
+        // Get the items of an order by orderId
         public List<OrderItem> GetOrderItemsByOrderId(int orderId)
         {
             try
@@ -138,44 +88,86 @@ namespace Manager
             }
             catch (Exception ex)
             {
-                throw new Exception("Error while retrieving order items.", ex);
+                throw new Exception("Error while retrieving order items by order ID.", ex);
             }
         }
 
-        // Fetch an order by its ID (optional, if needed)
-        public Order GetOrderById(int orderId)
+        // Update the total amount of the order
+        public void UpdateOrderTotalAmount(Order order)
         {
             try
             {
-                return _orderDAO.GetOrderById(orderId); // Ensure that IOrderDAO interface has the method defined
+                _orderDAO.UpdateOrderTotalAmount(order);
             }
             catch (Exception ex)
             {
-                throw new Exception("Error while retrieving order by ID.", ex);
+                throw new Exception("Error while updating the order total amount.", ex);
             }
         }
+
+        // Update the total amount of the order by orderId
+        public void UpdateOrderTotalAmount(int orderId)
+        {
+            try
+            {
+                _orderDAO.UpdateOrderTotalAmount(orderId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while updating the order total amount by order ID.", ex);
+            }
+        }
+
+        // Cancel an order by orderId
         public bool CancelOrder(int orderId)
         {
             try
             {
-                // Check if the order exists and its current status is "Pending"
-                var order = _orderDAO.GetOrderById(orderId);
-                if (order == null || order.Status.ToString() != "Pending")
-                {
-                    // If order does not exist or is not pending, cancellation is not allowed
-                    return false;
-                }
-
-                // Call DAO to update the order status to "Cancelled"
-                bool isCancelled = _orderDAO.CancelOrder(orderId);
-
-                return isCancelled;
+                return _orderDAO.CancelOrder(orderId);
             }
             catch (Exception ex)
             {
                 throw new Exception("Error while canceling the order.", ex);
             }
         }
+
+        // Get the product category purchase count
+        public Dictionary<string, int> GetProductCategoryPurchaseCount()
+        {
+            try
+            {
+                return _orderDAO.GetProductCategoryPurchaseCount();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while retrieving product category purchase count.", ex);
+            }
+        }
+
+        // Remove an order item
+        public void RemoveOrderItem(int orderId, int productId)
+        {
+            try
+            {
+                _orderDAO.RemoveOrderItem(orderId, productId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while removing the order item.", ex);
+            }
+        }
+
+        // Update the quantity of an order item
+        public void UpdateOrderItemQuantity(int orderId, int productId, int newQuantity)
+        {
+            try
+            {
+                _orderDAO.UpdateOrderItemQuantity(orderId, productId, newQuantity);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while updating the order item quantity.", ex);
+            }
+        }
     }
 }
-

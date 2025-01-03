@@ -22,6 +22,7 @@ namespace Entity
         public string Description => description;
         public int Stars => stars;
 
+        public Review() { }
         public Review(int id, UserEntity user, Order order, Product product, string description, int stars)
         {
             this.id = id;

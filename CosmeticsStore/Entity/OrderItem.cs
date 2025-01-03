@@ -23,13 +23,7 @@ namespace Entity
             this.product = product;
             this.quantity = quantity;
         }
-        public void UpdateQuantity(int newQuantity)
-        {
-            if (newQuantity > 0)
-            {
-                quantity = newQuantity;
-            }
-        }
+      
     }
 
 }

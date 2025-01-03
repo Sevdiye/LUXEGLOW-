@@ -15,10 +15,10 @@
                 Order ID: @Model.OrderDetails.Id
             </div>
             <div class="card-body">
-                <p><strong>Address: @Model.OrderDetails.Address</p>
-                <p><strong>Status: @Model.OrderDetails.Status</p>
-                <p><strong>Date: @Model.OrderDetails.OrderDate.ToShortDateString()</p>
-                <p><strong>Total Price: €@Model.OrderDetails.TotalAmount.ToString("F2")</p>
+                <p><strong>Address: @Model.OrderDetails.Address</strong></p>
+                <p><strong>Status: @Model.OrderDetails.Status</strong></p>
+                <p><strong>Date: @Model.OrderDetails.OrderDate.ToShortDateString()</strong></p>
+                <p><strong>Total Price: €@Model.OrderDetails.TotalAmount.ToString("F2")</strong></p>
 
                 <h5>Items:</h5>
                 @if (Model.OrderDetails.OrderItems != null && Model.OrderDetails.OrderItems.Any())
@@ -34,26 +34,26 @@
                                     <strong>Price:</strong> €@product.Price.ToString("F2") <br />
                                     <strong>Total:</strong> €@(item.Quantity * product.Price)
                                 </p>
-                                <!-- Review Form (only if status is "Delivered") -->
+
+                                <!-- Review Form (only if order is "Delivered") -->
                                 @if (Model.OrderDetails.Status == OrderStatus.Delivered)
                                 {
-                                    <h6 class="mt-4">Write a Review</h6>
+                                    <h6>Submit a Review:</h6>
                                     <form method="post" asp-page="./Order" asp-route-orderId="@Model.OrderDetails.Id">
                                         <input type="hidden" name="ProductId" value="@product.Id" />
                                         <div class="form-group">
-                                            <label for="reviewStars">Rating:</label>
-                                            <select name="Stars" id="reviewStars" class="form-control" required>
-                                                <option value="">Select Rating</option>
-                                                <option value="1">1 - Poor</option>
-                                                <option value="2">2 - Fair</option>
-                                                <option value="3">3 - Good</option>
-                                                <option value="4">4 - Very Good</option>
-                                                <option value="5">5 - Excellent</option>
-                                            </select>
+                                            <label for="description">Review Description</label>
+                                            <textarea name="description" class="form-control" rows="3" required></textarea>
                                         </div>
                                         <div class="form-group">
-                                            <label for="reviewDescription">Review:</label>
-                                            <textarea name="Description" id="reviewDescription" class="form-control" rows="3" required></textarea>
+                                            <label for="stars">Rating</label>
+                                            <select name="stars" class="form-control" required>
+                                                <option value="1">1 Star</option>
+                                                <option value="2">2 Stars</option>
+                                                <option value="3">3 Stars</option>
+                                                <option value="4">4 Stars</option>
+                                                <option value="5">5 Stars</option>
+                                            </select>
                                         </div>
                                         <button type="submit" class="btn btn-primary">Submit Review</button>
                                     </form>

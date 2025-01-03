@@ -11,10 +11,13 @@ namespace WebApp.Pages
         private readonly OrderManager _orderManager;
         private readonly ReviewManager _reviewManager;
         private readonly UserManager _userManager;
-        private readonly ProductManager _productManager; 
+        private readonly ProductManager _productManager;
 
         public Order OrderDetails { get; set; }
         public bool IsPending { get; set; }
+
+        [BindProperty]
+        public Review Review { get; set; } // Bind Review directly
 
         public OrderModel(OrderManager orderManager, ReviewManager reviewManager, UserManager userManager, ProductManager productManager)
         {
@@ -38,6 +41,35 @@ namespace WebApp.Pages
             return Page();
         }
 
+        public IActionResult OnPostSubmitReview(int orderId, string description, int stars)
+        {
+            // Get the logged-in user's ID
+            string userIdClaim = User.FindFirstValue("Id");
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                var user = _userManager.GetUserById(userId);  // Get the logged-in user
+                var product = _productManager.GetProductById(Review.Product.Id);  // Get the product being reviewed
+
+                // Construct the review object using the constructor with all required parameters
+                var review = new Review(
+                    0,                // Assuming new review, so id is 0 or leave it empty
+                    user,             // The user who is submitting the review
+                    OrderDetails,     // The order object
+                    product,          // The product being reviewed
+                    description,      // Review description
+                    stars             // Rating (stars)
+                );
+
+                // Now, add the review to the database
+                _reviewManager.AddReview(review);
+
+                // Redirect back to the order page
+                return RedirectToPage("/Order", new { orderId = orderId });
+            }
+
+            return BadRequest("Invalid user.");
+        }
+
         public IActionResult OnPostCancelOrder(int orderId)
         {
             bool isCancelled = _orderManager.CancelOrder(orderId);
@@ -50,60 +82,6 @@ namespace WebApp.Pages
                 return RedirectToPage("/Index");
             }
         }
-
-        public IActionResult OnPostSubmitReview(int productId, int stars, string description, int orderId)
-        {
-            if (stars < 1 || stars > 5)
-            {
-                ModelState.AddModelError("", "Invalid rating value.");
-                return Page();
-            }
-
-            if (string.IsNullOrWhiteSpace(description))
-            {
-                ModelState.AddModelError("", "Review description cannot be empty.");
-                return Page();
-            }
-
-            string userIdClaim = User.FindFirstValue("Id");
-            if (!int.TryParse(userIdClaim, out int userId))
-            {
-                ModelState.AddModelError("", "User is not logged in.");
-                return Page();
-            }
-
-            var user = _userManager.GetUserById(userId);
-            var product = _productManager.GetProductById(productId);
-            var order = _orderManager.GetOrderById(orderId);
-
-            if (user == null || product == null || order == null)
-            {
-                ModelState.AddModelError("", "Invalid data provided.");
-                return Page();
-            }
-
-            var review = new Review(
-                id: 0, 
-                user: user,
-                order: order,
-                product: product,
-                description: description,
-                stars: stars
-            );
-
-            try
-            {
-                _reviewManager.AddReview(review); 
-            }
-            catch (Exception)
-            {
-                ModelState.AddModelError("", "Failed to submit the review.");
-                return Page();
-            }
-
-            TempData["SuccessMessage"] = "Review submitted successfully!";
-            return RedirectToPage("/MyOrders");
-        }
-
     }
+
 }

@@ -10,7 +10,6 @@ namespace DataAcceessLayer
         public void AddReview(Review review)
         {
             string query = "INSERT INTO Review (fk_user_id, fk_order_id, fk_product_id, description, stars) VALUES (@UserId, @OrderId, @ProductId, @Description, @Stars)";
-
             try
             {
                 using (SqlConnection connection = GetConnection())
@@ -23,7 +22,6 @@ namespace DataAcceessLayer
                         command.Parameters.AddWithValue("@ProductId", review.Product.Id);
                         command.Parameters.AddWithValue("@Description", review.Description);
                         command.Parameters.AddWithValue("@Stars", review.Stars);
-
                         command.ExecuteNonQuery();
                     }
                 }
@@ -33,6 +31,7 @@ namespace DataAcceessLayer
                 throw new Exception("Error while adding a new review to the database.", ex);
             }
         }
+
         public List<Review> GetReviewsByProduct(int productId)
         {
             string query = @"
@@ -119,9 +118,9 @@ namespace DataAcceessLayer
         public List<Review> GetReviewsByUser(int userId)
         {
             string query = @"
-                SELECT r.id, r.description, r.stars, u.id, u.firstName, u.lastName, o.id, p.id, p.name 
+                SELECT r.id, r.description, r.stars, u.id, u.first_name, u.last_name, o.id, p.id, p.name 
                 FROM Review r
-                JOIN User u ON r.fk_user_id = u.id
+                JOIN [User] u ON r.fk_user_id = u.id
                 JOIN [Order] o ON r.fk_order_id = o.id
                 JOIN Product p ON r.fk_product_id = p.id
                 WHERE u.id = @UserId";

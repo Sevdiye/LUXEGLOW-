@@ -7,65 +7,136 @@ namespace DataAcceessLayer
 {
     public class OrderDAO : DatabaseConnection, IOrderDAO
     {
-        public Order CreateCart(int userId)
-        {
-            string query = "INSERT INTO [Order] (fk_user_id, order_date, status, total_price) OUTPUT INSERTED.id VALUES (@UserId, GETDATE(), @Status, 0)";
-
-            try
-            {
-                using (SqlConnection connection = GetConnection())
-                {
-                    connection.Open();
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@UserId", userId);
-                        command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());
-
-                        int orderId = (int)command.ExecuteScalar(); // Get the newly created Order ID
-                        return new Order(orderId, null, DateTime.Now, 0, OrderStatus.Cart, null, new List<OrderItem>()); // Pass an empty list for OrderItems
-                    }
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error while creating a new cart in the database.", ex);
-            }
-        }
-
-
         public void AddOrderItem(Order order, Product product, int quantity)
         {
-            // Check if the provided order is null or has a Cart status
-            if (order == null || order.Status == OrderStatus.Cart)
+            // Check if the order or user is null
+            if (order == null)
             {
-                throw new ArgumentException("The provided order is either null or already a cart order.");
+                throw new ArgumentNullException(nameof(order), "Order cannot be null.");
             }
 
-            // Now that we have a valid order, add the product
-            string query = "INSERT INTO OrderItem (fk_order_id, fk_product_id, quantity) VALUES (@OrderId, @ProductId, @Quantity)";
+            if (order.User == null)
+            {
+                throw new ArgumentNullException(nameof(order.User), "Order User cannot be null.");
+            }
+
+            string queryCartExists = "SELECT id FROM [Order] WHERE fk_user_id = @UserId AND status = @Status";
 
             try
             {
                 using (SqlConnection connection = GetConnection())
                 {
                     connection.Open();
-                    using (SqlCommand command = new SqlCommand(query, connection))
+
+                    // Check if the cart already exists
+                    int orderId = 0;
+                    using (SqlCommand command = new SqlCommand(queryCartExists, connection))
                     {
-                        command.Parameters.AddWithValue("@OrderId", order.Id);  // Use the order's ID for the order item
+                        command.Parameters.AddWithValue("@UserId", order.User.Id); // Check that order.User is not null
+                        command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());
+
+                        object result = command.ExecuteScalar();
+                        if (result != null)
+                        {
+                            // Cart exists, get the orderId
+                            orderId = Convert.ToInt32(result);
+                        }
+                    }
+
+                    // If no cart exists, create a new order
+                    if (orderId == 0)
+                    {
+                        // Insert a new order with "Cart" status
+                        string queryCreateOrder = "INSERT INTO [Order] (fk_user_id, order_date, status, total_price, Address) " +
+                                                   "VALUES (@UserId, @OrderDate, @Status, @TotalPrice, @Address); SELECT SCOPE_IDENTITY()";
+                        using (SqlCommand command = new SqlCommand(queryCreateOrder, connection))
+                        {
+                            command.Parameters.AddWithValue("@UserId", order.User.Id);  // Ensure order.User is not null
+                            command.Parameters.AddWithValue("@OrderDate", DateTime.Now);
+                            command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());
+                            command.Parameters.AddWithValue("@TotalPrice", 0.0m); // Set initial price to 0
+                            command.Parameters.AddWithValue("@Address", order.User.Address); // Ensure Address is valid in order.User
+
+                            orderId = Convert.ToInt32(command.ExecuteScalar());
+                        }
+                    }
+
+                    // Now check if the product is already in the order's items
+                    string queryProductExists = "SELECT id FROM OrderItem WHERE fk_order_id = @OrderId AND fk_product_id = @ProductId";
+                    bool productExists = false;
+                    using (SqlCommand command = new SqlCommand(queryProductExists, connection))
+                    {
+                        command.Parameters.AddWithValue("@OrderId", orderId);
                         command.Parameters.AddWithValue("@ProductId", product.Id);
-                        command.Parameters.AddWithValue("@Quantity", quantity);
+
+                        object result = command.ExecuteScalar();
+                        if (result != null)
+                        {
+                            // Product exists in the cart, update the quantity
+                            productExists = true;
+                        }
+                    }
+
+                    // If the product exists, update the quantity
+                    if (productExists)
+                    {
+                        string queryUpdateQuantity = "UPDATE OrderItem SET quantity = quantity + @Quantity " +
+                                                      "WHERE fk_order_id = @OrderId AND fk_product_id = @ProductId";
+                        using (SqlCommand command = new SqlCommand(queryUpdateQuantity, connection))
+                        {
+                            command.Parameters.AddWithValue("@Quantity", quantity);
+                            command.Parameters.AddWithValue("@OrderId", orderId);
+                            command.Parameters.AddWithValue("@ProductId", product.Id);
+
+                            command.ExecuteNonQuery();
+                        }
+                    }
+                    else
+                    {
+                        // If the product does not exist, insert a new OrderItem
+                        string queryInsertItem = "INSERT INTO OrderItem (fk_order_id, fk_product_id, quantity) " +
+                                                  "VALUES (@OrderId, @ProductId, @Quantity)";
+                        using (SqlCommand command = new SqlCommand(queryInsertItem, connection))
+                        {
+                            command.Parameters.AddWithValue("@OrderId", orderId);
+                            command.Parameters.AddWithValue("@ProductId", product.Id);
+                            command.Parameters.AddWithValue("@Quantity", quantity);
+
+                            command.ExecuteNonQuery();
+                        }
+                    }
+
+                    // Update the total price for the order
+                    decimal totalAmount = CalculateTotalAmount(orderId, connection);
+                    string queryUpdateTotalPrice = "UPDATE [Order] SET total_price = @TotalPrice WHERE id = @OrderId";
+                    using (SqlCommand command = new SqlCommand(queryUpdateTotalPrice, connection))
+                    {
+                        command.Parameters.AddWithValue("@TotalPrice", totalAmount);
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+
                         command.ExecuteNonQuery();
                     }
                 }
             }
             catch (SqlException ex)
             {
-                throw new Exception("Error while adding an order item to the database.", ex);
+                throw new Exception("Error while adding the order item.", ex);
             }
+        }
 
-            // Update the total amount for the order
-            order.OrderItems.Add(new OrderItem(order, product, quantity));
-            UpdateOrderTotalAmount(order);  // Recalculate and update the total amount
+
+        private decimal CalculateTotalAmount(int orderId, SqlConnection connection)
+        {
+            string queryTotalAmount = "SELECT SUM(oi.quantity * p.price) FROM OrderItem oi " +
+                                      "INNER JOIN Product p ON oi.fk_product_id = p.id " +
+                                      "WHERE oi.fk_order_id = @OrderId";
+            using (SqlCommand command = new SqlCommand(queryTotalAmount, connection))
+            {
+                command.Parameters.AddWithValue("@OrderId", orderId);
+
+                object result = command.ExecuteScalar();
+                return result != DBNull.Value ? Convert.ToDecimal(result) : 0.0m;
+            }
         }
 
 
@@ -384,6 +455,95 @@ namespace DataAcceessLayer
                 }
             }
         }
+        public void RemoveOrderItem(int orderId, int productId)
+        {
+            string queryDeleteItem = "DELETE FROM OrderItem WHERE fk_order_id = @OrderId AND fk_product_id = @ProductId";
 
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(queryDeleteItem, connection))
+                    {
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+                        command.Parameters.AddWithValue("@ProductId", productId);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+
+                // Recalculate total price after removal
+                UpdateOrderTotalAmount(orderId);
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while removing the item from the cart.", ex);
+            }
+        }
+
+        public void UpdateOrderItemQuantity(int orderId, int productId, int newQuantity)
+        {
+            if (newQuantity <= 0)
+            {
+                // If quantity is 0 or less, remove the item
+                RemoveOrderItem(orderId, productId);
+            }
+            else
+            {
+                // Update quantity in the cart
+                string queryUpdateQuantity = "UPDATE OrderItem SET quantity = @Quantity WHERE fk_order_id = @OrderId AND fk_product_id = @ProductId";
+
+                try
+                {
+                    using (SqlConnection connection = GetConnection())
+                    {
+                        connection.Open();
+                        using (SqlCommand command = new SqlCommand(queryUpdateQuantity, connection))
+                        {
+                            command.Parameters.AddWithValue("@Quantity", newQuantity);
+                            command.Parameters.AddWithValue("@OrderId", orderId);
+                            command.Parameters.AddWithValue("@ProductId", productId);
+
+                            command.ExecuteNonQuery();
+                        }
+                    }
+
+                    // Recalculate total price after quantity update
+                    UpdateOrderTotalAmount(orderId);
+                }
+                catch (SqlException ex)
+                {
+                    throw new Exception("Error while updating the order item quantity.", ex);
+                }
+            }
+        }
+
+
+        public void UpdateOrderTotalAmount(int orderId)
+        {
+            string queryUpdateTotalPrice = "UPDATE [Order] SET total_price = @TotalPrice WHERE id = @OrderId";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    decimal totalAmount = CalculateTotalAmount(orderId, connection);
+
+                    using (SqlCommand command = new SqlCommand(queryUpdateTotalPrice, connection))
+                    {
+                        command.Parameters.AddWithValue("@TotalPrice", totalAmount);
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while updating the total amount of the order.", ex);
+            }
+        }
     }
 }

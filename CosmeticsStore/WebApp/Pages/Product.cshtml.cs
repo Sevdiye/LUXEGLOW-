@@ -5,6 +5,7 @@ using Entity;
 using Manager;
 using System.Security.Claims;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Identity;
 
 namespace WebApp.Pages
 {
@@ -13,74 +14,104 @@ namespace WebApp.Pages
         private readonly ILogger<ProductModel> logger;
         private readonly ProductManager productManager;
         private readonly OrderManager orderManager;
+        private readonly ReviewManager reviewManager;
         private readonly UserManager userManager;
-        private readonly ReviewManager reviewManager; // Add ReviewManager to fetch reviews
 
         public Product Product { get; private set; }
-        public Order OrderDetails { get; private set; }
-        public List<Review> Reviews { get; private set; } // List to hold the reviews
+        public List<Review> Reviews { get; private set; }
+        public int Quantity { get; set; }  // Property to capture the quantity input by the user
+        public UserEntity UserProfile { get; private set; }  // Property to hold user profile data
 
         public ProductModel(
             ILogger<ProductModel> logger,
             ProductManager productManager,
             OrderManager orderManager,
-            UserManager userManager,
-            ReviewManager reviewManager) // Inject ReviewManager
+            ReviewManager reviewManager,
+            UserManager userManager)
         {
             this.logger = logger;
             this.productManager = productManager;
             this.orderManager = orderManager;
+            this.reviewManager = reviewManager;
             this.userManager = userManager;
-            this.reviewManager = reviewManager; // Initialize ReviewManager
         }
 
         public IActionResult OnGet(int id)
         {
-            Product = productManager.GetProductById(id);
+            // Get the logged-in user's ID from the claims
+            string userIdClaim = User.FindFirstValue("Id");
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                // Get the user's profile
+                UserProfile = userManager.GetUserById(userId);
+            }
+            else
+            {
+                // Handle the case where the user ID is not found in the claims
+                return RedirectToPage("/Error");  // Or show an error message
+            }
 
+            // Get the product by ID
+            Product = productManager.GetProductById(id);
             if (Product == null)
             {
                 logger.LogWarning($"Product with ID {id} not found.");
-                return RedirectToPage("/Error");
+                return RedirectToPage("/Error");  // Redirect to an error page if the product is not found
             }
 
             // Get reviews for the product
             Reviews = reviewManager.GetReviewsByProduct(id);
 
-            return Page();
+            return Page();  // Return the page with the product and reviews
         }
 
-        public IActionResult OnPostCart(int id, int quantity)
+        public IActionResult OnPostAddToCart(int id, int quantity)
         {
-            try
+            string userIdClaim = User.FindFirstValue("Id");
+            if (int.TryParse(userIdClaim, out int userId))
             {
-                // Retrieve the logged-in user's ID
-                var userIdClaim = User.FindFirstValue("Id");
-                if (!int.TryParse(userIdClaim, out int userId))
+                // Retrieve the logged-in user
+                var user = userManager.GetUserById(userId);
+                if (user == null)
                 {
-                    logger.LogError("Unable to retrieve user ID from claims.");
-                    return RedirectToPage("/Login");
+                    return BadRequest("User not found.");
                 }
 
-                // Fetch the product by ID
-                Product = productManager.GetProductById(id);
-                if (Product == null)
+                // Retrieve the product
+                var product = productManager.GetProductById(id);
+                if (product == null)
                 {
-                    logger.LogWarning($"Product with ID {id} not found.");
-                    return RedirectToPage("/Error");
+                    return BadRequest("Product not found.");
                 }
 
-                OrderDetails = orderManager.GetCartByUserId(userId) ?? orderManager.CreateCart(userId);
+                // Get the user's cart (order)
+                var order = orderManager.GetCartByUserId(user.Id);
+                if (order == null)
+                {
+                    // If no cart exists, create a new order with the user
+                    order = new Order(
+                        0,  // Set ID to 0 for a new order
+                        user,  // Set the user
+                        DateTime.Now,  // Set the order date to now
+                        0.0m,  // Initial total price
+                        OrderStatus.Cart,  // Set the order status to 'Cart'
+                        user.Address,  // User's address
+                        new List<OrderItem>()  // Initialize with an empty list of items
+                    );
+                }
 
-                orderManager.AddItemToCart(OrderDetails, Product, quantity);
+                // Add the product to the user's cart
+                orderManager.AddOrderItem(order, product, quantity);
 
-                return RedirectToPage("/Cart");
+                return RedirectToPage("/Cart");  // Redirect to the cart page after adding the product
             }
-            catch (Exception ex)
-            {
-                logger.LogError(ex, "Error occurred while adding product to cart.");
-                return RedirectToPage("/Error");
-            }
+
+            // Handle the case where user ID is invalid
+            return BadRequest("Invalid user ID.");
         }
+
+
     }
+
 }
+
