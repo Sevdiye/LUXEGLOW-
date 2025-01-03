@@ -6,33 +6,36 @@ using Microsoft.AspNetCore.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register services in the Dependency Injection (DI) container
+//Manager classes
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<ProductManager>();
 builder.Services.AddScoped<OrderManager>();
 builder.Services.AddScoped<CategoryManager>();
-builder.Services.AddScoped<AlgorithmManager>(); 
+builder.Services.AddScoped<AlgorithmManager>();
+builder.Services.AddScoped<ReviewManager>();
+
 
 // DAO interfaces and implementations
 builder.Services.AddScoped<IUserDAO, UserDAO>();
 builder.Services.AddScoped<IProductDAO, ProductDAO>();
 builder.Services.AddScoped<IOrderDAO, OrderDAO>();
 builder.Services.AddScoped<ICategoryDAO, CategoryDAO>();
+builder.Services.AddScoped<IReviewDAO, ReviewDAO>();
 
 // Email strategy for sending registration email
 builder.Services.AddScoped<IEmailStrategy, RegistrationEmailStrategy>();
 
-// Add services to the container for Razor Pages
+
 builder.Services.AddRazorPages();
 
 // Configure authentication using cookie-based authentication
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        options.LoginPath = new PathString("/Login"); // Redirect to Login page
-        options.LogoutPath = new PathString("/Logout"); // Redirect to Logout page
-        options.AccessDeniedPath = new PathString("/AccessDeniedPage"); // Redirect if access denied
-        options.ExpireTimeSpan = TimeSpan.FromMinutes(30); // Cookie expiration time
+        options.LoginPath = new PathString("/Login"); 
+        options.LogoutPath = new PathString("/Logout"); 
+        options.AccessDeniedPath = new PathString("/AccessDeniedPage");
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(30); 
     });
 
 // Create the application

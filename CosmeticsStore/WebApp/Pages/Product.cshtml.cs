@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Entity;
 using Manager;
 using System.Security.Claims;
+using System.Collections.Generic;
 
 namespace WebApp.Pages
 {
@@ -13,16 +14,24 @@ namespace WebApp.Pages
         private readonly ProductManager productManager;
         private readonly OrderManager orderManager;
         private readonly UserManager userManager;
+        private readonly ReviewManager reviewManager; // Add ReviewManager to fetch reviews
 
         public Product Product { get; private set; }
         public Order OrderDetails { get; private set; }
+        public List<Review> Reviews { get; private set; } // List to hold the reviews
 
-        public ProductModel(ILogger<ProductModel> logger, ProductManager productManager, OrderManager orderManager, UserManager userManager)
+        public ProductModel(
+            ILogger<ProductModel> logger,
+            ProductManager productManager,
+            OrderManager orderManager,
+            UserManager userManager,
+            ReviewManager reviewManager) // Inject ReviewManager
         {
             this.logger = logger;
             this.productManager = productManager;
             this.orderManager = orderManager;
             this.userManager = userManager;
+            this.reviewManager = reviewManager; // Initialize ReviewManager
         }
 
         public IActionResult OnGet(int id)
@@ -34,6 +43,9 @@ namespace WebApp.Pages
                 logger.LogWarning($"Product with ID {id} not found.");
                 return RedirectToPage("/Error");
             }
+
+            // Get reviews for the product
+            Reviews = reviewManager.GetReviewsByProduct(id);
 
             return Page();
         }
@@ -58,13 +70,10 @@ namespace WebApp.Pages
                     return RedirectToPage("/Error");
                 }
 
-                // Retrieve the user's existing cart or create a new one
                 OrderDetails = orderManager.GetCartByUserId(userId) ?? orderManager.CreateCart(userId);
 
-                // Add the product to the cart with the selected quantity
                 orderManager.AddItemToCart(OrderDetails, Product, quantity);
 
-                // Redirect to the cart page
                 return RedirectToPage("/Cart");
             }
             catch (Exception ex)

@@ -1,4 +1,5 @@
 ﻿@page "/Order/{orderId:int}"
+@using Entity
 @model WebApp.Pages.OrderModel
 @{
     ViewData["Title"] = "Order Details";
@@ -14,10 +15,10 @@
                 Order ID: @Model.OrderDetails.Id
             </div>
             <div class="card-body">
-                <p>Address: @Model.OrderDetails.Address</p>
-                <p>Status: @Model.OrderDetails.Status</p>
-                <p>Date: @Model.OrderDetails.OrderDate.ToShortDateString()</p>
-                <p>Total Price: €@Model.OrderDetails.TotalAmount.ToString("F2")</p>
+                <p><strong>Address: @Model.OrderDetails.Address</p>
+                <p><strong>Status: @Model.OrderDetails.Status</p>
+                <p><strong>Date: @Model.OrderDetails.OrderDate.ToShortDateString()</p>
+                <p><strong>Total Price: €@Model.OrderDetails.TotalAmount.ToString("F2")</p>
 
                 <h5>Items:</h5>
                 @if (Model.OrderDetails.OrderItems != null && Model.OrderDetails.OrderItems.Any())
@@ -33,9 +34,29 @@
                                     <strong>Price:</strong> €@product.Price.ToString("F2") <br />
                                     <strong>Total:</strong> €@(item.Quantity * product.Price)
                                 </p>
-                                @if (product.Image != null)
+                                <!-- Review Form (only if status is "Delivered") -->
+                                @if (Model.OrderDetails.Status == OrderStatus.Delivered)
                                 {
-                                    <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)" class="img-fluid rounded" alt="@product.Name" />
+                                    <h6 class="mt-4">Write a Review</h6>
+                                    <form method="post" asp-page="./Order" asp-route-orderId="@Model.OrderDetails.Id">
+                                        <input type="hidden" name="ProductId" value="@product.Id" />
+                                        <div class="form-group">
+                                            <label for="reviewStars">Rating:</label>
+                                            <select name="Stars" id="reviewStars" class="form-control" required>
+                                                <option value="">Select Rating</option>
+                                                <option value="1">1 - Poor</option>
+                                                <option value="2">2 - Fair</option>
+                                                <option value="3">3 - Good</option>
+                                                <option value="4">4 - Very Good</option>
+                                                <option value="5">5 - Excellent</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="reviewDescription">Review:</label>
+                                            <textarea name="Description" id="reviewDescription" class="form-control" rows="3" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                                    </form>
                                 }
                             </div>
                         </div>

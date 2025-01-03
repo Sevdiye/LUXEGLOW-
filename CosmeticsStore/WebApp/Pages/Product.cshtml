@@ -54,7 +54,29 @@
                     <!-- Add to Cart Button -->
                     <button type="submit" class="btn btn-change-info mr-3">Add to Cart</button>
                 </form>
+
             </div>
+        </div>
+        <!-- Display Reviews Section -->
+        <div class="mt-5">
+            <h4>Product Reviews</h4>
+            @if (Model.Reviews != null && Model.Reviews.Any())
+            {
+                @foreach (var review in Model.Reviews)
+                {
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Rating: @review.Stars</h5>
+                            <p><strong>Review by:</strong> @review.User.FirstName @review.User.LastName</p>
+                            <p><strong>Description:</strong> @review.Description</p>          
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No reviews yet for this product.</p>
+            }
         </div>
     </div>
 </div>
