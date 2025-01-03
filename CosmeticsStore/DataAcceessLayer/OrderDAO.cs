@@ -545,5 +545,58 @@ namespace DataAcceessLayer
                 throw new Exception("Error while updating the total amount of the order.", ex);
             }
         }
+
+        public void UpdateOrderAddress(int orderId, string address)
+        {
+            string query = "UPDATE [Order] SET Address = @Address WHERE id = @OrderId";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Address", address);
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected == 0)
+                        {
+                            throw new Exception($"Order with ID {orderId} not found or address update failed.");
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while updating the order address.", ex);
+            }
+        }
+        public void UpdateOrderStatus(int orderId, OrderStatus status)
+        {
+            string query = "UPDATE [Order] SET status = @Status WHERE id = @OrderId";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Status", status.ToString());
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error updating the order status in the database.", ex);
+            }
+        }
+
     }
 }

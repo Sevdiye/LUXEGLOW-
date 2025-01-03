@@ -169,5 +169,29 @@ namespace Manager
                 throw new Exception("Error while updating the order item quantity.", ex);
             }
         }
+        public void UpdateOrderAddress(int orderId, string address)
+        {
+            try
+            {
+                _orderDAO.UpdateOrderAddress(orderId, address);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while updating the order address.", ex);
+            }
+        }
+        public void UpdateOrderStatus(int orderId, OrderStatus status)
+        {
+            try
+            {
+                // Update the order status using the Data Access Layer
+                _orderDAO.UpdateOrderStatus(orderId, status);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error updating the order status.", ex);
+            }
+        }
+
     }
 }

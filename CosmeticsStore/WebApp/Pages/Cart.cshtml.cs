@@ -88,11 +88,34 @@ namespace WebApp.Pages
 
                 orderManager.UpdateOrderItemQuantity(Cart.Id, orderItemId, quantity);
 
-                Cart = orderManager.GetCartByUserId(userId); // Refresh the cart after update
+                Cart = orderManager.GetCartByUserId(userId); 
                 return RedirectToPage();
             }
 
             return RedirectToPage("/Error");
         }
+        public IActionResult OnPostCheckout()
+        {
+            var userIdClaim = User.FindFirstValue("Id");
+
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                // Check if the user has an active cart
+                Cart = orderManager.GetCartByUserId(userId);
+
+                if (Cart == null || Cart.OrderItems.Count == 0)
+                {
+                    // If the cart is empty, display an error or redirect to an appropriate page
+                    TempData["ErrorMessage"] = "Your cart is empty, cannot proceed to checkout.";
+                    return RedirectToPage();
+                }
+
+                // Redirect to the checkout page (assuming Checkout page is accessible and ready to handle the user data)
+                return RedirectToPage("/Checkout");
+            }
+
+            return RedirectToPage("/Error");
+        }
+
     }
 }

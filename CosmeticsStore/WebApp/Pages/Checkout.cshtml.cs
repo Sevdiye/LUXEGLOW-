@@ -1,0 +1,78 @@
+using Manager;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
+using Entity;
+using System.Security.Claims;
+
+namespace WebApp.Pages
+{
+    [Authorize(Roles = nameof(UserRole.Customer))]
+    public class CheckoutModel : PageModel
+    {
+        private readonly ILogger<CheckoutModel> logger;
+        private readonly OrderManager orderManager;
+        private readonly UserManager userManager;
+
+        public string UserAddress { get; private set; }
+        public Order Cart { get; private set; }
+
+        public CheckoutModel(ILogger<CheckoutModel> logger, OrderManager orderManager, UserManager userManager)
+        {
+            this.logger = logger;
+            this.orderManager = orderManager;
+            this.userManager = userManager;
+        }
+
+        public IActionResult OnGet()
+        {
+            var userIdClaim = User.FindFirstValue("Id");
+
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                Cart = orderManager.GetCartByUserId(userId);
+
+                if (Cart == null)
+                {
+                    logger.LogWarning("No active cart found for user {UserId}", userId);
+                    return RedirectToPage("/Cart");
+                }
+
+                UserEntity user = userManager.GetUserById(userId);
+                UserAddress = user?.Address;
+
+                return Page();
+            }
+
+            return RedirectToPage("/Error");
+        }
+
+        public IActionResult OnPost(string address)
+        {
+            var userIdClaim = User.FindFirstValue("Id");
+
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                Cart = orderManager.GetCartByUserId(userId);
+
+                if (Cart == null)
+                {
+                    logger.LogWarning("No active cart found for user {UserId}", userId);
+                    return RedirectToPage("/Cart");
+                }
+
+                // Update the order with the new address
+                orderManager.UpdateOrderAddress(Cart.Id, address);
+
+                // Change the order status to "Pending"
+                orderManager.UpdateOrderStatus(Cart.Id, OrderStatus.Pending);
+
+                // Redirect to the Index page with a success message
+                TempData["SuccessMessage"] = "Your order has been placed successfully!";
+                return RedirectToPage("/Index");
+            }
+
+            return RedirectToPage("/Error");
+        }
+    }
+}
