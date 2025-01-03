@@ -597,6 +597,31 @@ namespace DataAcceessLayer
                 throw new Exception("Error updating the order status in the database.", ex);
             }
         }
+        public void SetOrderDate(int orderId, DateTime orderDate)
+        {
+            string query = "UPDATE [Order] SET order_date = @OrderDate WHERE id = @OrderId";
 
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+
+                    // Prepare the SQL command to update the order date
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+                        command.Parameters.AddWithValue("@OrderDate", orderDate);
+
+                        // Execute the update command
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while setting the order date.", ex);
+            }
+        }
     }
 }
