@@ -56,5 +56,17 @@ namespace Manager
         {
             return this.productDAO.GetTotalMakeupProductsCount();
         }
+        public int GetTotaSkincareProductsCount()
+        {
+            return this.productDAO.GetTotalSkincareProductsCount();
+        }
+        public List<Product> GetAllProductsPaginated(int pageNumber, int pageSize)
+        {
+            return this.productDAO.GetAllProductsPaginated(pageNumber, pageSize);
+        }
+        public int GetTotalProductsCount()
+        {
+            return this.productDAO.GetTotalProductsCount();
+        }
     }
 }

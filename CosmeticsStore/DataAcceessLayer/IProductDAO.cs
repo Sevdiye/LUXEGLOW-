@@ -17,6 +17,8 @@ namespace DataAcceessLayer
         List<Product> GetMostSoldProducts();
         int GetTotalMakeupProductsCount();
         int GetTotalSkincareProductsCount();
+        List<Product> GetAllProductsPaginated(int pageNumber, int pageSize);
+        int GetTotalProductsCount();
 
 
     }

@@ -18,7 +18,8 @@ namespace DesktopApp
     {
         private ProductManager productManager;
         private CategoryManager categoryManager;
-
+        private int currentPage = 1;
+        private int pageSize = 15;
         public ProductPage()
         {
             InitializeComponent();
@@ -43,14 +44,18 @@ namespace DesktopApp
         {
             try
             {
-
-                var products = productManager.GetAllProducts();
+                // Use the paginated method to get a subset of products for the current page
+                var products = productManager.GetAllProductsPaginated(currentPage, pageSize);
                 dataGridViewProducts.AutoGenerateColumns = true;
                 BindCategoriesToGrid(products);
+
+                // Optionally, update the total product count to handle pagination correctly
+                int totalProductCount = productManager.GetTotalProductsCount();
+                UpdatePaginationControls(totalProductCount);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("An error occurred while loading products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void BindCategoriesToGrid(List<Product> products)
@@ -58,7 +63,7 @@ namespace DesktopApp
             if (products != null && products.Count > 0)
             {
                 dataGridViewProducts.DataSource = products;
-                dataGridViewProducts.Columns["Category"].Visible = false;
+               // dataGridViewProducts.Columns["Category"].Visible = false;
                 dataGridViewProducts.Columns["Image"].Visible = false;
             }
             else
@@ -118,11 +123,11 @@ namespace DesktopApp
         {
             if (dataGridViewProducts.SelectedRows.Count > 0)
             {
-               
+
                 var selectedRow = dataGridViewProducts.SelectedRows[0];
                 var selectedProduct = (Product)selectedRow.DataBoundItem;
 
-        
+
                 var confirmResult = MessageBox.Show($"Are you sure you want to delete the product '{selectedProduct.Name}'?",
                                                      "Confirm Deletion",
                                                      MessageBoxButtons.YesNo,
@@ -153,42 +158,44 @@ namespace DesktopApp
         }
         private void LoadIntoGridMakeup()
         {
-            //try
-            //{
+            try
+            {
+                var makeupProducts = productManager.GetAllMakeupProducts(currentPage, pageSize, "NameAsc");
+                dataGridViewMakeup.AutoGenerateColumns = true;
+                dataGridViewMakeup.DataSource = makeupProducts;
+                dataGridViewMakeup.Columns["Category"].Visible = false;
+                dataGridViewMakeup.Columns["Image"].Visible = false;
+                dataGridViewMakeup.Columns["Type"].Visible = false;
 
-            //    var products = productManager.GetAllMakeupProducts();
-            //    dataGridViewMakeup.AutoGenerateColumns = true;
-                
-            //    dataGridViewMakeup.DataSource = products;
-            //    dataGridViewMakeup.Columns["Category"].Visible = false;
-            //    dataGridViewMakeup.Columns["Image"].Visible = false;
-            //    dataGridViewMakeup.Columns["Type"].Visible = false;
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //}
-
+                // Optionally, update the total product count to handle pagination correctly
+                int totalMakeupCount = productManager.GetTotalMakeupProductsCount();
+                UpdatePaginationControls(totalMakeupCount);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while loading makeup products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
+
         private void LoadIntoGridSkincare()
         {
-            //try
-            //{
+            try
+            {
+                var skincareProducts = productManager.GetAllSkincareProducts(currentPage, pageSize, "NameAsc");
+                dataGridViewSkincare.AutoGenerateColumns = true;
+                dataGridViewSkincare.DataSource = skincareProducts;
+                dataGridViewSkincare.Columns["Category"].Visible = false;
+                dataGridViewSkincare.Columns["Image"].Visible = false;
+                dataGridViewSkincare.Columns["Type"].Visible = false;
 
-            //    var products = productManager.GetAllSkincareProducts();
-            //    dataGridViewSkincare.AutoGenerateColumns = true;
-                
-            //    dataGridViewSkincare.DataSource = products;
-            //    dataGridViewSkincare.Columns["Category"].Visible = false;
-            //    dataGridViewSkincare.Columns["Image"].Visible = false;
-            //    dataGridViewSkincare.Columns["Type"].Visible = false;
-
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //}
-
+                // Optionally, update the total product count to handle pagination correctly
+                int totalSkincareCount = productManager.GetTotaSkincareProductsCount();
+                UpdatePaginationControls(totalSkincareCount);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while loading skincare products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -212,6 +219,34 @@ namespace DesktopApp
             {
                 MessageBox.Show("Please select a product to edit.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+        private void UpdatePaginationControls(int totalProductCount)
+        {
+            int totalPages = (int)Math.Ceiling((double)totalProductCount / pageSize);
+
+            
+            btnPrevious.Enabled = currentPage > 1;
+            btnNext.Enabled = currentPage < totalPages;
+
+          
+            lblPageNumber.Text = $"Page {currentPage} of {totalPages}";
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            if (currentPage > 1)
+            {
+                currentPage++;
+               
+                LoadIntoGrid();
+            }
+        }
+
+        private void btnPrevious_Click(object sender, EventArgs e)
+        {
+            currentPage--;
+            
+            LoadIntoGrid();
         }
     }
 }

@@ -557,6 +557,76 @@ namespace DataAcceessLayer
 
             return makeupProducts;
         }
+        public List<Product> GetAllProductsPaginated(int pageNumber, int pageSize)
+        {
+            List<Product> products = new List<Product>();
+            string query = @"
+        SELECT Id, Name, Price, Description, fk_category_id, Quantity, Type, Image 
+        FROM Product
+        ORDER BY Name  -- You can change the sorting criteria here (e.g., by Price, etc.)
+        OFFSET @Offset ROWS 
+        FETCH NEXT @PageSize ROWS ONLY";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Add pagination parameters
+                        command.Parameters.AddWithValue("@Offset", (pageNumber - 1) * pageSize);
+                        command.Parameters.AddWithValue("@PageSize", pageSize);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int id = reader.GetInt32(0);
+                                string name = reader.GetString(1);
+                                decimal price = reader.GetDecimal(2);
+                                string description = reader.GetString(3);
+                                int categoryId = reader.GetInt32(4);
+                                int quantity = reader.GetInt32(5);
+                                string type = reader.GetString(6);
+                                byte[] image = (byte[])reader["Image"];
+
+                                // Retrieve the category object
+                                Category category = new CategoryDAO().GetCategoryById(categoryId);
+
+                                // Determine if the product is Makeup or Skincare and get the corresponding details
+                                if (type == "Makeup")
+                                {
+                                    Makeup makeup = GetMakeupById(id, name, price, description, category, quantity, image);
+                                    if (makeup != null)
+                                    {
+                                        products.Add(makeup);
+                                    }
+                                }
+                                else if (type == "Skincare")
+                                {
+                                    Skincare skincare = GetSkincareById(id, name, price, description, category, quantity, image);
+                                    if (skincare != null)
+                                    {
+                                        products.Add(skincare);
+                                    }
+                                }
+                                else
+                                {
+                                    products.Add(new Product(id, name, price, description, category, quantity, type, image));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error fetching paginated products. Details: {ex.Message}", ex);
+            }
+
+            return products;
+        }
 
 
         //public List<Skincare> GetAllSkincareProducts()
@@ -833,6 +903,26 @@ namespace DataAcceessLayer
             catch (Exception ex)
             {
                 throw new Exception($"Error counting skincare products. Details: {ex.Message}", ex);
+            }
+        }
+        public int GetTotalProductsCount()
+        {
+            string query = "SELECT COUNT(*) FROM Product";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        return (int)command.ExecuteScalar();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error counting products. Details: {ex.Message}", ex);
             }
         }
 
