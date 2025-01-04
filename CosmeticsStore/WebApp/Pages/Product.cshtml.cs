@@ -18,7 +18,7 @@ namespace WebApp.Pages
         private readonly UserManager userManager;
         public Product Product { get; private set; }
         public List<Review> Reviews { get; private set; }
-        public int Quantity { get; set; }  // Property to capture the quantity input by the user
+        public int Quantity { get; set; }  
 
         public ProductModel(
             ILogger<ProductModel> logger,
@@ -48,42 +48,29 @@ namespace WebApp.Pages
 
             return Page();
         }
-        public IActionResult OnPostAddToCart(int id, int quantity)
+        public IActionResult OnPostCart(int id, int quantity)
         {
-            var userId = User.FindFirstValue("Id"); // Get the current user's ID from the claim
-            var user = userManager.GetUserById(int.Parse(userId)); // Retrieve the logged-in user
+            var userIdClaim = User.FindFirstValue("Id");
 
-            if (user == null)
+            if (int.TryParse(userIdClaim, out int userId))
             {
-                return BadRequest("User not found");
+                try
+                {
+                    // Use OrderManager to add the item to the user's cart
+                    orderManager.AddItemToCart(userId, id, quantity);
+
+                    TempData["SuccessMessage"] = "Item successfully added to your cart.";
+                    return RedirectToPage("/Cart");
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "Error while adding product to cart.");
+                    TempData["ErrorMessage"] = "An error occurred while adding the item to your cart.";
+                    return RedirectToPage();
+                }
             }
 
-            var product = productManager.GetProductById(id); // Get the product by ID
-            if (product == null)
-            {
-                return BadRequest("Product not found");
-            }
-
-            // Get the user's cart (order)
-            var order = orderManager.GetCartByUserId(user.Id);  // Use GetCartByUserId to fetch the cart
-
-            if (order == null)
-            {
-                // If no cart exists, create a new order object with all required parameters
-                order = new Order(
-                    0, // Assuming 0 for the ID since it's a new order
-                    user, // Pass the user
-                    DateTime.Now, // Set the current date
-                    0.0m, // Set the initial total price
-                    OrderStatus.Cart, // Set the status as "Cart"
-                    user.Address, // Pass the user's address
-                    new List<OrderItem>() // Initialize with an empty list of items
-                );
-            }
-
-            orderManager.AddOrderItem(order, product, quantity); // Add the item to the cart
-
-            return RedirectToPage("/Cart"); // Redirect to the cart page
+            return RedirectToPage("/Error");
         }
 
 

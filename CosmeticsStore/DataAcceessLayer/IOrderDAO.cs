@@ -1,10 +1,11 @@
 ﻿using Entity;
+using System.Data.SqlClient;
 
 namespace DataAcceessLayer
 {
     public interface IOrderDAO
     {
-        void AddOrderItem(Order order, Product product, int quantity);
+        void AddItemToCart(int userId, int productId, int quantity);
         void CancelOrder(int orderId);
         List<Order> GetAllOrders();
         Order GetCartByUserId(int userId);
@@ -19,7 +20,7 @@ namespace DataAcceessLayer
         void UpdateOrderAddress(int orderId, string address);
         void UpdateOrderStatus(int orderId, OrderStatus status);
         void SetOrderDate(int orderId, DateTime orderDate);
-
+       
 
     }
 }

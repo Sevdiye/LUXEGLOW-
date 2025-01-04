@@ -153,41 +153,41 @@ namespace DesktopApp
         }
         private void LoadIntoGridMakeup()
         {
-            try
-            {
+            //try
+            //{
 
-                var products = productManager.GetAllMakeupProducts();
-                dataGridViewMakeup.AutoGenerateColumns = true;
+            //    var products = productManager.GetAllMakeupProducts();
+            //    dataGridViewMakeup.AutoGenerateColumns = true;
                 
-                dataGridViewMakeup.DataSource = products;
-                dataGridViewMakeup.Columns["Category"].Visible = false;
-                dataGridViewMakeup.Columns["Image"].Visible = false;
-                dataGridViewMakeup.Columns["Type"].Visible = false;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            //    dataGridViewMakeup.DataSource = products;
+            //    dataGridViewMakeup.Columns["Category"].Visible = false;
+            //    dataGridViewMakeup.Columns["Image"].Visible = false;
+            //    dataGridViewMakeup.Columns["Type"].Visible = false;
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //}
 
         }
         private void LoadIntoGridSkincare()
         {
-            try
-            {
+            //try
+            //{
 
-                var products = productManager.GetAllSkincareProducts();
-                dataGridViewSkincare.AutoGenerateColumns = true;
+            //    var products = productManager.GetAllSkincareProducts();
+            //    dataGridViewSkincare.AutoGenerateColumns = true;
                 
-                dataGridViewSkincare.DataSource = products;
-                dataGridViewSkincare.Columns["Category"].Visible = false;
-                dataGridViewSkincare.Columns["Image"].Visible = false;
-                dataGridViewSkincare.Columns["Type"].Visible = false;
+            //    dataGridViewSkincare.DataSource = products;
+            //    dataGridViewSkincare.Columns["Category"].Visible = false;
+            //    dataGridViewSkincare.Columns["Image"].Visible = false;
+            //    dataGridViewSkincare.Columns["Type"].Visible = false;
 
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //}
 
         }
 

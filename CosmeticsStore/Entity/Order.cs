@@ -24,6 +24,7 @@ namespace Entity
         public string Address => address;
         public List<OrderItem> OrderItems => orderItems;
 
+
         public Order(int id, UserEntity user, DateTime orderDate, decimal totalAmount, OrderStatus status, string address, List<OrderItem> orderItems)
         {
             this.id = id;

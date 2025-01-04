@@ -15,18 +15,19 @@ namespace Manager
         }
 
         // Add an order item (adds to the cart or creates a new cart if none exists)
-        public void AddOrderItem(Order order, Product product, int quantity)
+
+        public void AddItemToCart(int userId, int productId, int quantity)
         {
             try
             {
-                _orderDAO.AddOrderItem(order, product, quantity);
+                // Call the DAO method to handle adding items to the cart
+                _orderDAO.AddItemToCart(userId, productId, quantity);
             }
             catch (Exception ex)
             {
-                throw new Exception("Error while adding the order item.", ex);
+                throw new Exception("Error while adding an item to the cart.", ex);
             }
         }
-
         // Get the cart for a specific user by userId
         public Order GetCartByUserId(int userId)
         {

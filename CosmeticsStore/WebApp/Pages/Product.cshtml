@@ -1,7 +1,7 @@
 ﻿@page "{id:int}"
 @model WebApp.Pages.ProductModel
 @{
-   // ViewData["Title"] = "Product Details";
+    ViewData["Title"] = "Product Details";
 }
 
 <div class="contact-container my-5">
@@ -48,11 +48,19 @@
                         <p>@skincare.HowToUse</p>
                     }
 
-                    <h5><strong>Quantity:</strong></h5>
-                    <input type="number" name="quantity" min="1" max="@Model.Product.Quantity" value="1" class="form-control mb-3" />
+           @*          <h5><strong>Quantity:</strong></h5>
+                    <input type="number" name="quantity" min="1" max="@Model.Product.Quantity" value="1" class="form-control mb-3" /> *@
 
-                    <!-- Add to Cart Button -->
-                    <button type="submit" class="btn btn-change-info mr-3">Add to Cart</button>
+                    <form method="post" asp-page-handler="Cart">
+                        <input type="hidden" name="id" value="@Model.Product.Id" />
+
+                        <h5><strong>Quantity:</strong></h5>
+                        <input type="number" name="quantity" min="1" max="@Model.Product.Quantity" value="1" class="form-control mb-3" />
+
+                        <!-- Add to Cart Button -->
+                        <button type="submit" class="btn btn-change-info mr-3">Add to Cart</button>
+                    </form>
+
                 </form>
             </div>
         </div>
