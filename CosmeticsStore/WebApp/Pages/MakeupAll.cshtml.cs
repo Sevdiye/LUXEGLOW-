@@ -16,7 +16,7 @@ namespace WebApp.Pages
         public List<Makeup> MakeupProducts { get; private set; }
         public int CurrentPage { get; private set; }
         public int TotalPages { get; private set; }
-        private const int PageSize = 10;
+        private const int PageSize = 15;
 
         public string SortBy { get; set; }
 
@@ -31,33 +31,11 @@ namespace WebApp.Pages
             CurrentPage = pageNumber;
             SortBy = sortBy;
 
-            List<Makeup> allMakeupProducts = productManager.GetAllMakeupProducts();
+            List<Makeup> allMakeupProducts = productManager.GetAllMakeupProducts(pageNumber, PageSize, SortBy);
 
-            // Sorting logic
-            switch (SortBy)
-            {
-                case "NameAsc":
-                    allMakeupProducts = allMakeupProducts.OrderBy(p => p.Name).ToList();
-                    break;
-                case "NameDesc":
-                    allMakeupProducts = allMakeupProducts.OrderByDescending(p => p.Name).ToList();
-                    break;
-                case "PriceAsc":
-                    allMakeupProducts = allMakeupProducts.OrderBy(p => p.Price).ToList();
-                    break;
-                case "PriceDesc":
-                    allMakeupProducts = allMakeupProducts.OrderByDescending(p => p.Price).ToList();
-                    break;
-                default:
-                    allMakeupProducts = allMakeupProducts.OrderBy(p => p.Name).ToList(); 
-                    break;
-            }
-
-            TotalPages = (int)Math.Ceiling(allMakeupProducts.Count / (double)PageSize);
-            MakeupProducts = allMakeupProducts
-                .Skip((CurrentPage - 1) * PageSize)
-                .Take(PageSize)
-                .ToList();
+            TotalPages = (int)Math.Ceiling(productManager.GetTotalMakeupProductsCount() / (double)PageSize); 
+            MakeupProducts = allMakeupProducts;
         }
+
     }
 }

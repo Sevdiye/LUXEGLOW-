@@ -39,14 +39,22 @@ namespace Manager
             return this.productDAO.GetAllProducts();
         }
 
-        public List<Makeup> GetAllMakeupProducts()
+        //public List<Makeup> GetAllMakeupProducts()
+        //{
+        //    return this.productDAO.GetAllMakeupProducts();
+        //}
+        public List<Makeup> GetAllMakeupProducts(int pageNumber, int pageSize, string sortBy)
         {
-            return this.productDAO.GetAllMakeupProducts();
+            return this.productDAO.GetAllMakeupProducts(pageNumber, pageSize, sortBy);
         }
 
-        public List<Skincare> GetAllSkincareProducts()
+        public List<Skincare> GetAllSkincareProducts(int pageNumber, int pageSize, string sortBy)
         {
-            return this.productDAO.GetAllSkincareProducts();
+            return this.productDAO.GetAllSkincareProducts(pageNumber, pageSize, sortBy);
+        }
+        public int GetTotalMakeupProductsCount()
+        {
+            return this.productDAO.GetTotalMakeupProductsCount();
         }
     }
 }

@@ -15,10 +15,10 @@
                 Order ID: @Model.OrderDetails.Id
             </div>
             <div class="card-body">
-                <p><strong>Address: @Model.OrderDetails.Address</strong></p>
-                <p><strong>Status: @Model.OrderDetails.Status</strong></p>
-                <p><strong>Date: @Model.OrderDetails.OrderDate.ToShortDateString()</strong></p>
-                <p><strong>Total Price: €@Model.OrderDetails.TotalAmount.ToString("F2")</strong></p>
+                <p><strong>Address:</strong> @Model.OrderDetails.Address</p>
+                <p><strong>Status:</strong> @Model.OrderDetails.Status</p>
+                <p><strong>Date:</strong> @Model.OrderDetails.OrderDate.ToShortDateString()</p>
+                <p><strong>Total Price:</strong> €@Model.OrderDetails.TotalAmount.ToString("F2")</p>
 
                 <h5>Items:</h5>
                 @if (Model.OrderDetails.OrderItems != null && Model.OrderDetails.OrderItems.Any())
@@ -39,7 +39,7 @@
                                 @if (Model.OrderDetails.Status == OrderStatus.Delivered)
                                 {
                                     <h6>Submit a Review:</h6>
-                                    <form method="post" asp-page="./Order" asp-route-orderId="@Model.OrderDetails.Id">
+                                    <form method="post" asp-page="/Order" asp-route-orderId="@Model.OrderDetails.Id">
                                         <input type="hidden" name="ProductId" value="@product.Id" />
                                         <div class="form-group">
                                             <label for="description">Review Description</label>
@@ -67,11 +67,15 @@
                     <p>No items in this order.</p>
                 }
 
-                @if (Model.IsPending)
+               
+                @if (Model.OrderDetails.Status == OrderStatus.Pending)
                 {
-                    <form method="post" asp-page="./Order" asp-route-orderId="@Model.OrderDetails.Id">
-                        <button type="submit" class="btn btn-danger" name="action" value="Cancel">Cancel Order</button>
+                    <form method="post" asp-page="/Order?" asp-route-orderId="@Model.OrderDetails.Id" id="cancelOrderForm">
+                        <button type="submit" class="btn btn-danger">Cancel Order</button>
                     </form>
+
+
+                    
                 }
             </div>
         </div>
@@ -81,3 +85,10 @@
         <p>Order not found.</p>
     }
 </div>
+@* <script>
+    function confirmCancel() {
+        if (confirm("Are you sure you want to cancel the order?")) {
+            document.getElementById("cancelOrderForm").submit();
+        }
+    }
+</script> *@

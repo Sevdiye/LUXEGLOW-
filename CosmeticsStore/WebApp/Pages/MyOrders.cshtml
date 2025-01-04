@@ -23,13 +23,13 @@
                             Order ID: @order.Id
                         </div>
                         <div class="card-body">
-                        
-                            <p>Status: @order.Status.ToString()</p> 
+                            <p>Status: @order.Status.ToString()</p>
                             <p>Date: @order.OrderDate.ToShortDateString()</p>
-                            <p>Total Amount: €@order.TotalAmount</p>
+                            <p>Total Amount: €@order.TotalAmount.ToString("F2")</p>
                             <form method="get" asp-page="/Order" asp-route-orderId="@order.Id">
                                 <button type="submit" class="btn btn-change-info mr-3">View Order Details</button>
                             </form>
+
 
 
                         </div>

@@ -97,7 +97,7 @@ namespace Manager
         {
             try
             {
-                _orderDAO.UpdateOrderTotalAmount(order);
+                _orderDAO.UpdateOrderTotalAmount(order.Id);
             }
             catch (Exception ex)
             {
@@ -119,17 +119,18 @@ namespace Manager
         }
 
         // Cancel an order by orderId
-        public bool CancelOrder(int orderId)
+        public void CancelOrder(int orderId)
         {
             try
             {
-                return _orderDAO.CancelOrder(orderId);
+                _orderDAO.CancelOrder(orderId); 
             }
             catch (Exception ex)
             {
                 throw new Exception("Error while canceling the order.", ex);
             }
         }
+
 
         // Get the product category purchase count
         public Dictionary<string, int> GetProductCategoryPurchaseCount()
@@ -190,6 +191,17 @@ namespace Manager
             catch (Exception ex)
             {
                 throw new Exception("Error updating the order status.", ex);
+            }
+        }
+        public void SetOrderDate(int orderId, DateTime orderDate)
+        {
+            try
+            {
+                _orderDAO.SetOrderDate(orderId, orderDate);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while setting the order date.", ex);
             }
         }
 

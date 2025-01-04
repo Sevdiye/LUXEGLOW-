@@ -6,13 +6,18 @@ namespace DataAcceessLayer
     {
         void AddProduct(Product product);
         void DeleteProduct(int productId);
-        List<Makeup> GetAllMakeupProducts();
+        // List<Makeup> GetAllMakeupProducts();
+        List<Makeup> GetAllMakeupProducts(int pageNumber, int pageSize, string sortBy);
         List<Product> GetAllProducts();
-        List<Skincare> GetAllSkincareProducts();
+        List<Skincare> GetAllSkincareProducts(int pageNumber, int pageSize, string sortBy);
+
         Product GetProductById(int productId);
         void UpdateProduct(Product product);
-        // New method for fetching products by category
-        List<Product> GetProductsByCategory(string categoryName); // Fetch products by category name
+        List<Product> GetProductsByCategory(string categoryName); 
         List<Product> GetMostSoldProducts();
+        int GetTotalMakeupProductsCount();
+        int GetTotalSkincareProductsCount();
+
+
     }
 }

@@ -19,7 +19,7 @@ namespace WebApp.Pages
         public List<Skincare> SkincareProducts { get; private set; }
         public int CurrentPage { get; private set; }
         public int TotalPages { get; private set; }
-        private const int PageSize = 10;
+        private const int PageSize = 15;
 
         public string FilterCategory { get; set; }
         public string SortBy { get; set; }
@@ -31,36 +31,15 @@ namespace WebApp.Pages
             this.productManager = productManager;
         }
 
-        public void OnGet(string filterCategory = "", string sortBy = "NameAsc", int pageNumber = 1)
+        public void OnGet(int pageNumber = 1, string sortBy = "NameAsc")
         {
             CurrentPage = pageNumber;
-            FilterCategory = filterCategory;
             SortBy = sortBy;
-           
-            List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts();
 
-            // Apply sorting
-            switch (SortBy)
-            {
-                case "NameAsc":
-                    allSkincareProducts = allSkincareProducts.OrderBy(p => p.Name).ToList();
-                    break;
-                case "NameDesc":
-                    allSkincareProducts = allSkincareProducts.OrderByDescending(p => p.Name).ToList();
-                    break;
-                case "PriceAsc":
-                    allSkincareProducts = allSkincareProducts.OrderBy(p => p.Price).ToList();
-                    break;
-                case "PriceDesc":
-                    allSkincareProducts = allSkincareProducts.OrderByDescending(p => p.Price).ToList();
-                    break;
-            }
+            List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts(pageNumber, PageSize, SortBy);
 
-            TotalPages = (int)Math.Ceiling(allSkincareProducts.Count / (double)PageSize);
-            SkincareProducts = allSkincareProducts
-                .Skip((CurrentPage - 1) * PageSize)
-                .Take(PageSize)
-                .ToList();
+            TotalPages = (int)Math.Ceiling(productManager.GetTotalMakeupProductsCount() / (double)PageSize);
+            SkincareProducts = allSkincareProducts;
         }
     }
 }

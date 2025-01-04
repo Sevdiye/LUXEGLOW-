@@ -446,14 +446,75 @@ namespace DataAcceessLayer
 
 
 
-        public List<Makeup> GetAllMakeupProducts()
+        //public List<Makeup> GetAllMakeupProducts()
+        //{
+        //    List<Makeup> makeupProducts = new List<Makeup>();
+
+        //    string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Image, M.Color, M.FinishType, M.Coverage " +
+        //                   "FROM Product P " +
+        //                   "INNER JOIN Makeup M ON P.Id = M.fk_id " +
+        //                   "WHERE P.Type = 'Makeup'";
+        //    try
+        //    {
+        //        using (SqlConnection connection = GetConnection())
+        //        {
+        //            connection.Open();
+        //            using (SqlCommand command = new SqlCommand(query, connection))
+        //            {
+        //                using (SqlDataReader reader = command.ExecuteReader())
+        //                {
+        //                    while (reader.Read())
+        //                    {
+        //                        int id = reader.GetInt32(0);
+        //                        string name = reader.GetString(1);
+        //                        decimal price = reader.GetDecimal(2);
+        //                        string description = reader.GetString(3);
+        //                        int categoryId = reader.GetInt32(4);
+        //                        int quantity = reader.GetInt32(5);
+        //                        byte[] image = (byte[])reader["Image"];
+
+        //                        string color = reader.GetString(7);
+        //                        FinishType finishType = Enum.Parse<FinishType>(reader.GetString(8));
+        //                        Coverage coverage = Enum.Parse<Coverage>(reader.GetString(9));
+
+        //                        Category category = new CategoryDAO().GetCategoryById(categoryId);
+
+        //                        Makeup makeup = new Makeup(id, name, price, description, category, quantity, "Makeup", color, finishType, coverage, image);
+        //                        makeupProducts.Add(makeup);
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new Exception($"Error fetching makeup products. Details: {ex.Message}", ex);
+        //    }
+
+        //    return makeupProducts;
+        //}
+        public List<Makeup> GetAllMakeupProducts(int pageNumber, int pageSize, string sortBy)
         {
             List<Makeup> makeupProducts = new List<Makeup>();
 
-            string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Image, M.Color, M.FinishType, M.Coverage " +
-                           "FROM Product P " +
-                           "INNER JOIN Makeup M ON P.Id = M.fk_id " +
-                           "WHERE P.Type = 'Makeup'";
+            // Modify the query to handle pagination (using OFFSET and FETCH)
+            string orderByClause = sortBy switch
+            {
+                "NameAsc" => "ORDER BY P.Name ASC",
+                "NameDesc" => "ORDER BY P.Name DESC",
+                "PriceAsc" => "ORDER BY P.Price ASC",
+                "PriceDesc" => "ORDER BY P.Price DESC",
+                _ => "ORDER BY P.Name ASC"
+            };
+
+            string query = $@"
+        SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Image, M.Color, M.FinishType, M.Coverage
+        FROM Product P
+        INNER JOIN Makeup M ON P.Id = M.fk_id
+        WHERE P.Type = 'Makeup'
+        {orderByClause}
+        OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY";
+
             try
             {
                 using (SqlConnection connection = GetConnection())
@@ -461,6 +522,10 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
+                        // Add pagination parameters
+                        command.Parameters.AddWithValue("@Offset", (pageNumber - 1) * pageSize);
+                        command.Parameters.AddWithValue("@PageSize", pageSize);
+
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -472,7 +537,6 @@ namespace DataAcceessLayer
                                 int categoryId = reader.GetInt32(4);
                                 int quantity = reader.GetInt32(5);
                                 byte[] image = (byte[])reader["Image"];
-
                                 string color = reader.GetString(7);
                                 FinishType finishType = Enum.Parse<FinishType>(reader.GetString(8));
                                 Coverage coverage = Enum.Parse<Coverage>(reader.GetString(9));
@@ -495,14 +559,73 @@ namespace DataAcceessLayer
         }
 
 
-        public List<Skincare> GetAllSkincareProducts()
+        //public List<Skincare> GetAllSkincareProducts()
+        //{
+        //    List<Skincare> skincareProducts = new List<Skincare>();
+
+        //    string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Image, S.SkinType, S.HowToUse " +
+        //                   "FROM Product P " +
+        //                   "INNER JOIN Skincare S ON P.Id = S.fk_id " +
+        //                   "WHERE P.Type = 'Skincare'";
+        //    try
+        //    {
+        //        using (SqlConnection connection = GetConnection())
+        //        {
+        //            connection.Open();
+        //            using (SqlCommand command = new SqlCommand(query, connection))
+        //            {
+        //                using (SqlDataReader reader = command.ExecuteReader())
+        //                {
+        //                    while (reader.Read())
+        //                    {
+        //                        int id = reader.GetInt32(0);
+        //                        string name = reader.GetString(1);
+        //                        decimal price = reader.GetDecimal(2);
+        //                        string description = reader.GetString(3);
+        //                        int categoryId = reader.GetInt32(4);
+        //                        int quantity = reader.GetInt32(5);
+        //                        byte[] image = (byte[])reader["Image"];
+        //                        SkinType skinType = Enum.Parse<SkinType>(reader.GetString(7));
+        //                        string howToUse = reader.GetString(8);
+
+        //                        Category category = new CategoryDAO().GetCategoryById(categoryId);
+
+        //                        Skincare skincare = new Skincare(id, name, price, description, category, quantity, "Skincare", skinType, howToUse, image);
+        //                        skincareProducts.Add(skincare);
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new Exception($"Error fetching skincare products. Details: {ex.Message}", ex);
+        //    }
+        //    return skincareProducts;
+        //}
+
+
+        public List<Skincare> GetAllSkincareProducts(int pageNumber, int pageSize, string sortBy)
         {
             List<Skincare> skincareProducts = new List<Skincare>();
 
-            string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Image, S.SkinType, S.HowToUse " +
-                           "FROM Product P " +
-                           "INNER JOIN Skincare S ON P.Id = S.fk_id " +
-                           "WHERE P.Type = 'Skincare'";
+            string orderByClause = sortBy switch
+            {
+                "NameAsc" => "ORDER BY P.Name ASC",
+                "NameDesc" => "ORDER BY P.Name DESC",
+                "PriceAsc" => "ORDER BY P.Price ASC",
+                "PriceDesc" => "ORDER BY P.Price DESC",
+                _ => "ORDER BY P.Name ASC"
+            };
+
+            string query = $@"
+    SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Image, S.SkinType, S.HowToUse
+    FROM Product P
+    INNER JOIN Skincare S ON P.Id = S.fk_id
+    WHERE P.Type = 'Skincare'
+    {orderByClause}
+    OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY";
+
             try
             {
                 using (SqlConnection connection = GetConnection())
@@ -510,6 +633,10 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
+                        // Add pagination parameters
+                        command.Parameters.AddWithValue("@Offset", (pageNumber - 1) * pageSize);
+                        command.Parameters.AddWithValue("@PageSize", pageSize);
+
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -537,8 +664,12 @@ namespace DataAcceessLayer
             {
                 throw new Exception($"Error fetching skincare products. Details: {ex.Message}", ex);
             }
+
             return skincareProducts;
         }
+
+
+
         // Get products by category (for personalized recommendations)
         public List<Product> GetProductsByCategory(string categoryName)
         {
@@ -663,7 +794,47 @@ namespace DataAcceessLayer
 
             return products;
         }
+        public int GetTotalMakeupProductsCount()
+        {
+            string query = "SELECT COUNT(*) FROM Product P INNER JOIN Makeup M ON P.Id = M.fk_id WHERE P.Type = 'Makeup'";
 
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        return (int)command.ExecuteScalar(); 
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error counting makeup products. Details: {ex.Message}", ex);
+            }
+        }
+
+        public int GetTotalSkincareProductsCount()
+        {
+            string query = "SELECT COUNT(*) FROM Product P INNER JOIN Skincare S ON P.Id = S.fk_id WHERE P.Type = 'Skincare'";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        return (int)command.ExecuteScalar();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error counting skincare products. Details: {ex.Message}", ex);
+            }
+        }
 
     }
 }

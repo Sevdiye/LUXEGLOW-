@@ -248,34 +248,7 @@ namespace DataAcceessLayer
 
 
 
-        public void UpdateOrderTotalAmount(Order order)
-        {
-            decimal totalAmount = 0;
-            foreach (var item in order.OrderItems)
-            {
-                totalAmount += item.Product.Price * item.Quantity;
-            }
-
-            string query = "UPDATE [Order] SET total_price = @TotalAmount WHERE id = @OrderId";
-
-            try
-            {
-                using (SqlConnection connection = GetConnection())
-                {
-                    connection.Open();
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@TotalAmount", totalAmount);
-                        command.Parameters.AddWithValue("@OrderId", order.Id);
-                        command.ExecuteNonQuery();
-                    }
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error while updating the total amount of the order.", ex);
-            }
-        }
+       
         public List<Order> GetOrdersByUserId(int userId)
         {
             List<Order> orders = new List<Order>();
@@ -439,22 +412,30 @@ namespace DataAcceessLayer
         }
 
 
-        public bool CancelOrder(int orderId)
+        public void CancelOrder(int orderId)
         {
-            string query = "UPDATE Orders SET Status = 'Cancelled' WHERE Id = @OrderId";
-
-            using (SqlConnection connection = GetConnection())
+            string query = "UPDATE [Order] SET Status = 'Cancelled' WHERE Id = @OrderId";
+            try
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = GetConnection())
                 {
-                    command.Parameters.AddWithValue("@OrderId", orderId);
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@OrderId", orderId);
 
-                    int rowsAffected = command.ExecuteNonQuery();
-                    return rowsAffected > 0;
+                        // Ensure the update runs, no need to check rows if you don't care for feedback
+                        command.ExecuteNonQuery();
+                    }
                 }
             }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while canceling the order.", ex);
+            }
         }
+
+
         public void RemoveOrderItem(int orderId, int productId)
         {
             string queryDeleteItem = "DELETE FROM OrderItem WHERE fk_order_id = @OrderId AND fk_product_id = @ProductId";
