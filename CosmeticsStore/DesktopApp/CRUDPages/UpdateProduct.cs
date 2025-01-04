@@ -23,13 +23,11 @@ namespace DesktopApp.CRUDPages
         private byte[] productImageBytes;
         public UpdateProduct(Product product, ProductManager productManager)
         {
-
             InitializeComponent();
-            //PopulateComboBoxes();
             this.productManager = productManager;
-            this.categoryManager = categoryManager;
-            //PopulateProductsIntoComboBox();
-            //    cbbUpdate.SelectedIndexChanged += cbbUpdate_SelectedIndexChanged;
+            this.selectedProduct = product; // Store the selected product
+
+            // Initialize ComboBoxes
             comboBoxSkinType.DataSource = Enum.GetValues(typeof(SkinType));
             comboBoxFinishType.DataSource = Enum.GetValues(typeof(FinishType));
             comboBoxCoverage.DataSource = Enum.GetValues(typeof(Coverage));
@@ -76,7 +74,7 @@ namespace DesktopApp.CRUDPages
             txtDescription.Text = selectedProduct.Description;
             numericUpDownQuantity.Value = selectedProduct.Quantity;
 
-            //polymorphism for Makeup or Skincare
+            // Polymorphism for Makeup or Skincare
             if (selectedProduct is Makeup makeupProduct)
             {
                 ShowMakeupControls();
@@ -331,14 +329,12 @@ namespace DesktopApp.CRUDPages
         {
             try
             {
-                // Ensure the user has provided valid data
                 if (string.IsNullOrEmpty(txtProductName.Text) || string.IsNullOrEmpty(txtPrice.Text) || string.IsNullOrEmpty(txtDescription.Text))
                 {
                     MessageBox.Show("Please fill in all the required fields.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                // Parse the price and quantity
                 decimal price;
                 if (!decimal.TryParse(txtPrice.Text, out price))
                 {
@@ -348,40 +344,40 @@ namespace DesktopApp.CRUDPages
 
                 int quantity = (int)numericUpDownQuantity.Value;
 
-                // Create or update the product based on its type
                 Product updatedProduct;
 
+                // Depending on the type of product (Makeup or Skincare)
                 if (selectedProduct is Makeup makeupProduct)
                 {
-                    // Create the updated makeup product
                     updatedProduct = new Makeup(
-                        makeupProduct.Id, 
+                        makeupProduct.Id,
                         txtProductName.Text,
                         price,
                         txtDescription.Text,
-                        makeupProduct.Category, 
+                        makeupProduct.Category,  // Keep the existing Category (no changes)
                         quantity,
-                        "Makeup",                 
+                        "Makeup",
                         txtColor.Text,
                         (FinishType)comboBoxFinishType.SelectedItem,
                         (Coverage)comboBoxCoverage.SelectedItem,
-                         productImageBytes
-                    );
+                        productImageBytes
+                     );
+
                 }
                 else if (selectedProduct is Skincare skincareProduct)
-                {            
-                        updatedProduct = new Skincare(
-                        skincareProduct.Id, 
-                        txtProductName.Text,
-                        price,
-                        txtDescription.Text,
-                        skincareProduct.Category, 
-                        quantity,
-                        "Skincare",  
-                        (SkinType)comboBoxSkinType.SelectedItem,
-                        txtHowToUse.Text,
-                        productImageBytes
-                    );
+                {
+                    updatedProduct = new Skincare(
+             skincareProduct.Id,
+             txtProductName.Text,
+             price,
+             txtDescription.Text,
+             skincareProduct.Category,  // Keep the existing Category (no changes)
+             quantity,
+             "Skincare",
+             (SkinType)comboBoxSkinType.SelectedItem,
+             txtHowToUse.Text,
+             productImageBytes
+         );
                 }
                 else
                 {
@@ -389,15 +385,25 @@ namespace DesktopApp.CRUDPages
                     return;
                 }
 
+                // Add Debugging: Ensure this line is being called
+                MessageBox.Show("Saving product...");
+
+                // Update the product
                 productManager.UpdateProduct(updatedProduct);
 
+                // Add Debugging: Check if this line is reached
                 MessageBox.Show("Product updated successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
             }
             catch (Exception ex)
             {
+                // Add Debugging: Check where the exception is occurring
                 MessageBox.Show($"An error occurred while saving the product: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void UpdateProduct_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -34,15 +34,15 @@ namespace WebApp.Pages
            // Fetch the top - selling products for all users (most popular)
 
            PopularProducts = _algorithmManager.GetMostPurchasedProducts();
-            if (User.Identity.IsAuthenticated && User.IsInRole(nameof(UserRole.Customer)))
-                {
-                    var userIdClaim = User.FindFirstValue("Id");
-                    if (int.TryParse(userIdClaim, out int userId))
-                    {
-                        // Fetch personalized recommendations for the logged-in customer
-                        RecommendedProducts = _algorithmManager.GetUserRecommendations(userId);
-                    }
-                }
+            //if (User.Identity.IsAuthenticated && User.IsInRole(nameof(UserRole.Customer)))
+            //    {
+            //        var userIdClaim = User.FindFirstValue("Id");
+            //        if (int.TryParse(userIdClaim, out int userId))
+            //        {
+            //            // Fetch personalized recommendations for the logged-in customer
+            //            RecommendedProducts = _algorithmManager.GetUserRecommendations(userId);
+            //        }
+            //    }
         }
     }
 }

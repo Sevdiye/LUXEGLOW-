@@ -28,9 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label3 = new Label();
             btnSave = new Button();
-            cbbUpdate = new ComboBox();
             btnClosePage = new Button();
             label1 = new Label();
             numericUpDownQuantity = new NumericUpDown();
@@ -58,23 +56,12 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
-            // label3
-            // 
-            label3.AccessibleRole = AccessibleRole.ScrollBar;
-            label3.AutoSize = true;
-            label3.ForeColor = SystemColors.GrayText;
-            label3.Location = new Point(33, 125);
-            label3.Name = "label3";
-            label3.Size = new Size(108, 20);
-            label3.TabIndex = 26;
-            label3.Text = "Select product:";
-            // 
             // btnSave
             // 
             btnSave.BackColor = Color.PaleVioletRed;
             btnSave.Font = new Font("Segoe UI", 10F);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(395, 820);
+            btnSave.Location = new Point(403, 715);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(209, 49);
             btnSave.TabIndex = 25;
@@ -82,21 +69,12 @@
             btnSave.UseVisualStyleBackColor = false;
             btnSave.Click += btnSave_Click;
             // 
-            // cbbUpdate
-            // 
-            cbbUpdate.FormattingEnabled = true;
-            cbbUpdate.Location = new Point(34, 164);
-            cbbUpdate.Name = "cbbUpdate";
-            cbbUpdate.Size = new Size(374, 28);
-            cbbUpdate.TabIndex = 24;
-            cbbUpdate.SelectedIndexChanged += cbbUpdate_SelectedIndexChanged;
-            // 
             // btnClosePage
             // 
             btnClosePage.BackColor = Color.DarkGray;
             btnClosePage.Font = new Font("Segoe UI", 10F);
             btnClosePage.ForeColor = Color.White;
-            btnClosePage.Location = new Point(929, 33);
+            btnClosePage.Location = new Point(897, 33);
             btnClosePage.Name = "btnClosePage";
             btnClosePage.Size = new Size(42, 37);
             btnClosePage.TabIndex = 21;
@@ -117,7 +95,7 @@
             // 
             // numericUpDownQuantity
             // 
-            numericUpDownQuantity.Location = new Point(342, 351);
+            numericUpDownQuantity.Location = new Point(357, 251);
             numericUpDownQuantity.Name = "numericUpDownQuantity";
             numericUpDownQuantity.Size = new Size(64, 27);
             numericUpDownQuantity.TabIndex = 55;
@@ -128,7 +106,7 @@
             label8.AccessibleRole = AccessibleRole.ScrollBar;
             label8.AutoSize = true;
             label8.ForeColor = Color.DimGray;
-            label8.Location = new Point(338, 309);
+            label8.Location = new Point(353, 209);
             label8.Name = "label8";
             label8.Size = new Size(68, 20);
             label8.TabIndex = 54;
@@ -136,7 +114,7 @@
             // 
             // txtHowToUse
             // 
-            txtHowToUse.Location = new Point(167, 690);
+            txtHowToUse.Location = new Point(182, 590);
             txtHowToUse.Multiline = true;
             txtHowToUse.Name = "txtHowToUse";
             txtHowToUse.Size = new Size(239, 77);
@@ -148,7 +126,7 @@
             lblHowToUse.AccessibleRole = AccessibleRole.ScrollBar;
             lblHowToUse.AutoSize = true;
             lblHowToUse.ForeColor = Color.DimGray;
-            lblHowToUse.Location = new Point(31, 698);
+            lblHowToUse.Location = new Point(46, 598);
             lblHowToUse.Name = "lblHowToUse";
             lblHowToUse.Size = new Size(87, 20);
             lblHowToUse.TabIndex = 52;
@@ -158,7 +136,7 @@
             // comboBoxSkinType
             // 
             comboBoxSkinType.FormattingEnabled = true;
-            comboBoxSkinType.Location = new Point(167, 632);
+            comboBoxSkinType.Location = new Point(182, 532);
             comboBoxSkinType.Name = "comboBoxSkinType";
             comboBoxSkinType.Size = new Size(239, 28);
             comboBoxSkinType.TabIndex = 51;
@@ -169,7 +147,7 @@
             lblSkinType.AccessibleRole = AccessibleRole.ScrollBar;
             lblSkinType.AutoSize = true;
             lblSkinType.ForeColor = Color.DimGray;
-            lblSkinType.Location = new Point(31, 640);
+            lblSkinType.Location = new Point(46, 540);
             lblSkinType.Name = "lblSkinType";
             lblSkinType.Size = new Size(72, 20);
             lblSkinType.TabIndex = 50;
@@ -179,7 +157,7 @@
             // comboBoxCoverage
             // 
             comboBoxCoverage.FormattingEnabled = true;
-            comboBoxCoverage.Location = new Point(167, 739);
+            comboBoxCoverage.Location = new Point(182, 639);
             comboBoxCoverage.Name = "comboBoxCoverage";
             comboBoxCoverage.Size = new Size(239, 28);
             comboBoxCoverage.TabIndex = 49;
@@ -188,7 +166,7 @@
             // comboBoxFinishType
             // 
             comboBoxFinishType.FormattingEnabled = true;
-            comboBoxFinishType.Location = new Point(167, 690);
+            comboBoxFinishType.Location = new Point(182, 590);
             comboBoxFinishType.Name = "comboBoxFinishType";
             comboBoxFinishType.Size = new Size(239, 28);
             comboBoxFinishType.TabIndex = 48;
@@ -196,7 +174,7 @@
             // 
             // txtColor
             // 
-            txtColor.Location = new Point(167, 633);
+            txtColor.Location = new Point(182, 533);
             txtColor.Name = "txtColor";
             txtColor.Size = new Size(239, 27);
             txtColor.TabIndex = 47;
@@ -207,7 +185,7 @@
             lblCoverage.AccessibleRole = AccessibleRole.ScrollBar;
             lblCoverage.AutoSize = true;
             lblCoverage.ForeColor = Color.DimGray;
-            lblCoverage.Location = new Point(31, 747);
+            lblCoverage.Location = new Point(46, 647);
             lblCoverage.Name = "lblCoverage";
             lblCoverage.Size = new Size(75, 20);
             lblCoverage.TabIndex = 46;
@@ -219,7 +197,7 @@
             lblFinishType.AccessibleRole = AccessibleRole.ScrollBar;
             lblFinishType.AutoSize = true;
             lblFinishType.ForeColor = Color.DimGray;
-            lblFinishType.Location = new Point(31, 693);
+            lblFinishType.Location = new Point(46, 593);
             lblFinishType.Name = "lblFinishType";
             lblFinishType.Size = new Size(82, 20);
             lblFinishType.TabIndex = 45;
@@ -231,7 +209,7 @@
             lblColor.AccessibleRole = AccessibleRole.ScrollBar;
             lblColor.AutoSize = true;
             lblColor.ForeColor = Color.DimGray;
-            lblColor.Location = new Point(31, 640);
+            lblColor.Location = new Point(46, 540);
             lblColor.Name = "lblColor";
             lblColor.Size = new Size(48, 20);
             lblColor.TabIndex = 44;
@@ -240,7 +218,7 @@
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(32, 459);
+            txtDescription.Location = new Point(47, 359);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
             txtDescription.Size = new Size(374, 144);
@@ -251,7 +229,7 @@
             label7.AccessibleRole = AccessibleRole.ScrollBar;
             label7.AutoSize = true;
             label7.ForeColor = Color.DimGray;
-            label7.Location = new Point(32, 409);
+            label7.Location = new Point(47, 309);
             label7.Name = "label7";
             label7.Size = new Size(88, 20);
             label7.TabIndex = 41;
@@ -262,7 +240,7 @@
             label6.AccessibleRole = AccessibleRole.ScrollBar;
             label6.AutoSize = true;
             label6.ForeColor = Color.DimGray;
-            label6.Location = new Point(32, 309);
+            label6.Location = new Point(47, 209);
             label6.Name = "label6";
             label6.Size = new Size(44, 20);
             label6.TabIndex = 40;
@@ -273,7 +251,7 @@
             label5.AccessibleRole = AccessibleRole.ScrollBar;
             label5.AutoSize = true;
             label5.ForeColor = Color.DimGray;
-            label5.Location = new Point(32, 358);
+            label5.Location = new Point(47, 258);
             label5.Name = "label5";
             label5.Size = new Size(17, 20);
             label5.TabIndex = 39;
@@ -303,14 +281,14 @@
             // 
             // txtPrice
             // 
-            txtPrice.Location = new Point(55, 351);
+            txtPrice.Location = new Point(70, 251);
             txtPrice.Name = "txtPrice";
             txtPrice.Size = new Size(125, 27);
             txtPrice.TabIndex = 43;
             // 
             // txtProductName
             // 
-            txtProductName.Location = new Point(32, 241);
+            txtProductName.Location = new Point(47, 141);
             txtProductName.Name = "txtProductName";
             txtProductName.Size = new Size(375, 27);
             txtProductName.TabIndex = 58;
@@ -320,7 +298,7 @@
             label2.AccessibleRole = AccessibleRole.ScrollBar;
             label2.AutoSize = true;
             label2.ForeColor = Color.DimGray;
-            label2.Location = new Point(32, 209);
+            label2.Location = new Point(47, 109);
             label2.Name = "label2";
             label2.Size = new Size(52, 20);
             label2.TabIndex = 59;
@@ -331,7 +309,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gainsboro;
-            ClientSize = new Size(1022, 944);
+            ClientSize = new Size(971, 787);
             Controls.Add(label2);
             Controls.Add(txtProductName);
             Controls.Add(btnUploadPic);
@@ -353,14 +331,13 @@
             Controls.Add(label7);
             Controls.Add(label6);
             Controls.Add(label5);
-            Controls.Add(label3);
             Controls.Add(btnSave);
-            Controls.Add(cbbUpdate);
             Controls.Add(btnClosePage);
             Controls.Add(label1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "UpdateProduct";
-            Text = "UpdateProduct";
+            Text = "0";
+            Load += UpdateProduct_Load;
             ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);

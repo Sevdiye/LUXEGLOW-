@@ -18,8 +18,15 @@ namespace DesktopApp
     {
         private ProductManager productManager;
         private CategoryManager categoryManager;
-        private int currentPage = 1;
-        private int pageSize = 15;
+
+        private int currentPageProducts = 1;
+        private int currentPageMakeup = 1;
+        private int currentPageSkincare = 1;
+
+        private int pageSizeProducts = 20;
+        private int pageSizeMakeup = 15;
+        private int pageSizeSkincare = 15;
+
         public ProductPage()
         {
             InitializeComponent();
@@ -44,26 +51,25 @@ namespace DesktopApp
         {
             try
             {
-                // Use the paginated method to get a subset of products for the current page
-                var products = productManager.GetAllProductsPaginated(currentPage, pageSize);
+                var products = productManager.GetAllProductsPaginated(currentPageProducts, pageSizeProducts);
                 dataGridViewProducts.AutoGenerateColumns = true;
                 BindCategoriesToGrid(products);
 
-                // Optionally, update the total product count to handle pagination correctly
                 int totalProductCount = productManager.GetTotalProductsCount();
-                UpdatePaginationControls(totalProductCount);
+                UpdatePaginationControls(currentPageProducts, totalProductCount, pageSizeProducts, btnPrevious, btnNext, lblPageNumber);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("An error occurred while loading products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void BindCategoriesToGrid(List<Product> products)
         {
             if (products != null && products.Count > 0)
             {
                 dataGridViewProducts.DataSource = products;
-               // dataGridViewProducts.Columns["Category"].Visible = false;
+                // dataGridViewProducts.Columns["Category"].Visible = false;
                 dataGridViewProducts.Columns["Image"].Visible = false;
             }
             else
@@ -160,16 +166,16 @@ namespace DesktopApp
         {
             try
             {
-                var makeupProducts = productManager.GetAllMakeupProducts(currentPage, pageSize, "NameAsc");
+                var makeupProducts = productManager.GetAllMakeupProducts(currentPageMakeup, pageSizeMakeup, "NameAsc");
                 dataGridViewMakeup.AutoGenerateColumns = true;
                 dataGridViewMakeup.DataSource = makeupProducts;
+
                 dataGridViewMakeup.Columns["Category"].Visible = false;
                 dataGridViewMakeup.Columns["Image"].Visible = false;
                 dataGridViewMakeup.Columns["Type"].Visible = false;
 
-                // Optionally, update the total product count to handle pagination correctly
                 int totalMakeupCount = productManager.GetTotalMakeupProductsCount();
-                UpdatePaginationControls(totalMakeupCount);
+                UpdatePaginationControls(currentPageMakeup, totalMakeupCount, pageSizeMakeup, btnPreviousMakeup, btnNextMakeup, lblPageNumberMakeup);
             }
             catch (Exception ex)
             {
@@ -181,22 +187,23 @@ namespace DesktopApp
         {
             try
             {
-                var skincareProducts = productManager.GetAllSkincareProducts(currentPage, pageSize, "NameAsc");
+                var skincareProducts = productManager.GetAllSkincareProducts(currentPageSkincare, pageSizeSkincare, "NameAsc");
                 dataGridViewSkincare.AutoGenerateColumns = true;
                 dataGridViewSkincare.DataSource = skincareProducts;
+
                 dataGridViewSkincare.Columns["Category"].Visible = false;
                 dataGridViewSkincare.Columns["Image"].Visible = false;
                 dataGridViewSkincare.Columns["Type"].Visible = false;
 
-                // Optionally, update the total product count to handle pagination correctly
                 int totalSkincareCount = productManager.GetTotaSkincareProductsCount();
-                UpdatePaginationControls(totalSkincareCount);
+                UpdatePaginationControls(currentPageSkincare, totalSkincareCount, pageSizeSkincare, btnPreviousSkincare, btnNextSkincare, lblPageNumberSkincare);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("An error occurred while loading skincare products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
 
         private void button1_Click(object sender, EventArgs e)
         {
@@ -206,47 +213,78 @@ namespace DesktopApp
                 var selectedRow = dataGridViewProducts.SelectedRows[0];
                 var selectedProduct = (Product)selectedRow.DataBoundItem;
 
-                // Redirect to UpdateProduct page with the selected product
-                CRUDPages.UpdateProduct updateProductForm = new CRUDPages.UpdateProduct(selectedProduct, productManager);
-                updateProductForm.ShowDialog();
-
-                // Reload grid to reflect changes
-                LoadIntoGrid();
-                LoadIntoGridSkincare();
-                LoadIntoGridMakeup();
+                // Open a new instance of the UpdateProduct form
+                using (CRUDPages.UpdateProduct updateProductForm = new CRUDPages.UpdateProduct(selectedProduct, productManager))
+                {
+                    // Show the form modally to edit the product
+                    if (updateProductForm.ShowDialog() == DialogResult.OK)
+                    {
+                        // Reload grids to reflect any changes made
+                        LoadIntoGrid();
+                        LoadIntoGridSkincare();
+                        LoadIntoGridMakeup();
+                    }
+                }
             }
             else
             {
                 MessageBox.Show("Please select a product to edit.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-        private void UpdatePaginationControls(int totalProductCount)
+        private void UpdatePaginationControls(int currentPage, int totalItemCount, int pageSize, Button btnPrevious, Button btnNext, Label lblPageNumber)
         {
-            int totalPages = (int)Math.Ceiling((double)totalProductCount / pageSize);
+            int totalPages = (int)Math.Ceiling((double)totalItemCount / pageSize);
 
-            
             btnPrevious.Enabled = currentPage > 1;
             btnNext.Enabled = currentPage < totalPages;
 
-          
             lblPageNumber.Text = $"Page {currentPage} of {totalPages}";
         }
 
+
         private void btnNext_Click(object sender, EventArgs e)
         {
-            if (currentPage > 1)
-            {
-                currentPage++;
-               
-                LoadIntoGrid();
-            }
+            currentPageProducts++;
+            LoadIntoGrid();
         }
 
         private void btnPrevious_Click(object sender, EventArgs e)
         {
-            currentPage--;
-            
-            LoadIntoGrid();
+            if (currentPageProducts > 1)
+            {
+                currentPageProducts--;
+                LoadIntoGrid();
+            }
+        }
+
+        private void btnPreviousSkincare_Click(object sender, EventArgs e)
+        {
+            if (currentPageSkincare > 1)
+            {
+                currentPageSkincare--;
+                LoadIntoGridSkincare();
+            }
+        }
+
+        private void btnNextSkincare_Click(object sender, EventArgs e)
+        {
+            currentPageSkincare++;
+            LoadIntoGridSkincare();
+        }
+
+        private void btnNextMakeup_Click(object sender, EventArgs e)
+        {
+            currentPageMakeup++;
+            LoadIntoGridMakeup();
+        }
+
+        private void btnPreviousMakeup_Click(object sender, EventArgs e)
+        {
+            if (currentPageMakeup > 1)
+            {
+                currentPageMakeup--;
+                LoadIntoGridMakeup();
+            }
         }
     }
 }

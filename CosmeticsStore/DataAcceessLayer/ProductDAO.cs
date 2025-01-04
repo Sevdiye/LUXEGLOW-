@@ -100,33 +100,35 @@ namespace DataAcceessLayer
         {
             try
             {
-                string query = "UPDATE Product SET Name = @Name, Price = @Price, Description = @Description, fk_category_id = @CategoryId, Quantity = @Quantity, Type = @Type, Image = @Image WHERE Id = @Id";
+                // Remove the category from the query since you're not updating it
+                string query = "UPDATE Product SET Name = @Name, Price = @Price, Description = @Description, Quantity = @Quantity, Type = @Type, Image = @Image WHERE Id = @Id";
 
                 using (SqlConnection connection = GetConnection())
                 {
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
+                        // Add parameters, excluding CategoryId
                         command.Parameters.AddWithValue("@Id", product.Id);
                         command.Parameters.AddWithValue("@Name", product.Name);
                         command.Parameters.AddWithValue("@Price", product.Price);
                         command.Parameters.AddWithValue("@Description", product.Description);
-                        command.Parameters.AddWithValue("@CategoryId", product.Category.Id);
                         command.Parameters.AddWithValue("@Quantity", product.Quantity);
-                        command.Parameters.AddWithValue("@Type", product.Type);         
+                        command.Parameters.AddWithValue("@Type", product.Type);
                         command.Parameters.AddWithValue("@Image", product.Image);
 
                         command.ExecuteNonQuery();
-
-                        if (product is Makeup makeup)
-                        {
-                            UpdateMakeupProduct(makeup);
-                        }
-                        else if (product is Skincare skincare)
-                        {
-                            UpdateSkincareProduct(skincare);
-                        }
                     }
+                }
+
+                // Update specific product details based on its type (Makeup or Skincare)
+                if (product is Makeup makeup)
+                {
+                    UpdateMakeupProduct(makeup);
+                }
+                else if (product is Skincare skincare)
+                {
+                    UpdateSkincareProduct(skincare);
                 }
             }
             catch (Exception ex)
@@ -134,6 +136,7 @@ namespace DataAcceessLayer
                 throw new Exception("Error while updating the product.", ex);
             }
         }
+
 
 
         private void UpdateMakeupProduct(Makeup makeup)

@@ -42,13 +42,19 @@
             label4 = new Label();
             tabControl1 = new TabControl();
             tabPageAllPr = new TabPage();
-            tabPageSkincarePr = new TabPage();
-            dataGridViewSkincare = new DataGridView();
-            tabPageMakeupPr = new TabPage();
-            dataGridViewMakeup = new DataGridView();
             lblPageNumber = new Label();
             btnNext = new Button();
             btnPrevious = new Button();
+            tabPageSkincarePr = new TabPage();
+            lblPageNumberSkincare = new Label();
+            btnPreviousSkincare = new Button();
+            btnNextSkincare = new Button();
+            dataGridViewSkincare = new DataGridView();
+            tabPageMakeupPr = new TabPage();
+            lblPageNumberMakeup = new Label();
+            btnNextMakeup = new Button();
+            btnPreviousMakeup = new Button();
+            dataGridViewMakeup = new DataGridView();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewProducts).BeginInit();
@@ -197,34 +203,97 @@
             tabControl1.Location = new Point(64, 276);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1548, 743);
+            tabControl1.Size = new Size(1548, 776);
             tabControl1.TabIndex = 19;
             // 
             // tabPageAllPr
             // 
+            tabPageAllPr.Controls.Add(lblPageNumber);
             tabPageAllPr.Controls.Add(dataGridViewProducts);
             tabPageAllPr.Controls.Add(button1);
             tabPageAllPr.Controls.Add(btnNext);
             tabPageAllPr.Controls.Add(btnAddNewProduct);
             tabPageAllPr.Controls.Add(button2);
+            tabPageAllPr.Controls.Add(btnPrevious);
             tabPageAllPr.Controls.Add(label3);
             tabPageAllPr.Location = new Point(4, 29);
             tabPageAllPr.Name = "tabPageAllPr";
-            tabPageAllPr.Size = new Size(1540, 710);
+            tabPageAllPr.Size = new Size(1540, 743);
             tabPageAllPr.TabIndex = 2;
             tabPageAllPr.Text = "All products";
             tabPageAllPr.UseVisualStyleBackColor = true;
             // 
+            // lblPageNumber
+            // 
+            lblPageNumber.AutoSize = true;
+            lblPageNumber.Font = new Font("Segoe UI", 11F);
+            lblPageNumber.Location = new Point(415, 695);
+            lblPageNumber.Name = "lblPageNumber";
+            lblPageNumber.Size = new Size(0, 25);
+            lblPageNumber.TabIndex = 17;
+            // 
+            // btnNext
+            // 
+            btnNext.Location = new Point(798, 691);
+            btnNext.Name = "btnNext";
+            btnNext.Size = new Size(94, 29);
+            btnNext.TabIndex = 15;
+            btnNext.Text = "Next";
+            btnNext.UseVisualStyleBackColor = true;
+            btnNext.Click += btnNext_Click;
+            // 
+            // btnPrevious
+            // 
+            btnPrevious.Location = new Point(111, 691);
+            btnPrevious.Name = "btnPrevious";
+            btnPrevious.Size = new Size(94, 29);
+            btnPrevious.TabIndex = 14;
+            btnPrevious.Text = "Previous";
+            btnPrevious.UseVisualStyleBackColor = true;
+            btnPrevious.Click += btnPrevious_Click;
+            // 
             // tabPageSkincarePr
             // 
+            tabPageSkincarePr.Controls.Add(lblPageNumberSkincare);
+            tabPageSkincarePr.Controls.Add(btnPreviousSkincare);
+            tabPageSkincarePr.Controls.Add(btnNextSkincare);
             tabPageSkincarePr.Controls.Add(dataGridViewSkincare);
             tabPageSkincarePr.Location = new Point(4, 29);
             tabPageSkincarePr.Name = "tabPageSkincarePr";
             tabPageSkincarePr.Padding = new Padding(3);
-            tabPageSkincarePr.Size = new Size(1540, 564);
+            tabPageSkincarePr.Size = new Size(1540, 743);
             tabPageSkincarePr.TabIndex = 0;
             tabPageSkincarePr.Text = "Skincare products";
             tabPageSkincarePr.UseVisualStyleBackColor = true;
+            // 
+            // lblPageNumberSkincare
+            // 
+            lblPageNumberSkincare.AutoSize = true;
+            lblPageNumberSkincare.Font = new Font("Segoe UI", 11F);
+            lblPageNumberSkincare.Location = new Point(626, 672);
+            lblPageNumberSkincare.Name = "lblPageNumberSkincare";
+            lblPageNumberSkincare.Size = new Size(0, 25);
+            lblPageNumberSkincare.TabIndex = 21;
+            // 
+            // btnPreviousSkincare
+            // 
+            btnPreviousSkincare.Location = new Point(140, 672);
+            btnPreviousSkincare.Name = "btnPreviousSkincare";
+            btnPreviousSkincare.Size = new Size(94, 29);
+            btnPreviousSkincare.TabIndex = 20;
+            btnPreviousSkincare.Text = "Previous";
+            btnPreviousSkincare.UseVisualStyleBackColor = true;
+            btnPreviousSkincare.Click += btnPreviousSkincare_Click;
+            // 
+            // btnNextSkincare
+            // 
+            btnNextSkincare.Location = new Point(1226, 672);
+            btnNextSkincare.Name = "btnNextSkincare";
+            btnNextSkincare.Size = new Size(94, 29);
+            btnNextSkincare.TabIndex = 16;
+            btnNextSkincare.Text = "Next";
+            btnNextSkincare.UseVisualStyleBackColor = true;
+            btnNextSkincare.Click += btnNextSkincare_Click;
             // 
             // dataGridViewSkincare
             // 
@@ -237,14 +306,46 @@
             // 
             // tabPageMakeupPr
             // 
+            tabPageMakeupPr.Controls.Add(lblPageNumberMakeup);
+            tabPageMakeupPr.Controls.Add(btnNextMakeup);
+            tabPageMakeupPr.Controls.Add(btnPreviousMakeup);
             tabPageMakeupPr.Controls.Add(dataGridViewMakeup);
             tabPageMakeupPr.Location = new Point(4, 29);
             tabPageMakeupPr.Name = "tabPageMakeupPr";
             tabPageMakeupPr.Padding = new Padding(3);
-            tabPageMakeupPr.Size = new Size(1540, 564);
+            tabPageMakeupPr.Size = new Size(1540, 743);
             tabPageMakeupPr.TabIndex = 1;
             tabPageMakeupPr.Text = "Makeup products";
             tabPageMakeupPr.UseVisualStyleBackColor = true;
+            // 
+            // lblPageNumberMakeup
+            // 
+            lblPageNumberMakeup.AutoSize = true;
+            lblPageNumberMakeup.Font = new Font("Segoe UI", 11F);
+            lblPageNumberMakeup.Location = new Point(650, 701);
+            lblPageNumberMakeup.Name = "lblPageNumberMakeup";
+            lblPageNumberMakeup.Size = new Size(0, 25);
+            lblPageNumberMakeup.TabIndex = 23;
+            // 
+            // btnNextMakeup
+            // 
+            btnNextMakeup.Location = new Point(1288, 697);
+            btnNextMakeup.Name = "btnNextMakeup";
+            btnNextMakeup.Size = new Size(94, 29);
+            btnNextMakeup.TabIndex = 22;
+            btnNextMakeup.Text = "Next";
+            btnNextMakeup.UseVisualStyleBackColor = true;
+            btnNextMakeup.Click += btnNextMakeup_Click;
+            // 
+            // btnPreviousMakeup
+            // 
+            btnPreviousMakeup.Location = new Point(188, 697);
+            btnPreviousMakeup.Name = "btnPreviousMakeup";
+            btnPreviousMakeup.Size = new Size(94, 29);
+            btnPreviousMakeup.TabIndex = 21;
+            btnPreviousMakeup.Text = "Previous";
+            btnPreviousMakeup.UseVisualStyleBackColor = true;
+            btnPreviousMakeup.Click += btnPreviousMakeup_Click;
             // 
             // dataGridViewMakeup
             // 
@@ -252,37 +353,8 @@
             dataGridViewMakeup.Location = new Point(42, 26);
             dataGridViewMakeup.Name = "dataGridViewMakeup";
             dataGridViewMakeup.RowHeadersWidth = 51;
-            dataGridViewMakeup.Size = new Size(1461, 669);
+            dataGridViewMakeup.Size = new Size(1461, 647);
             dataGridViewMakeup.TabIndex = 0;
-            // 
-            // lblPageNumber
-            // 
-            lblPageNumber.AutoSize = true;
-            lblPageNumber.Font = new Font("Segoe UI", 11F);
-            lblPageNumber.Location = new Point(538, 1025);
-            lblPageNumber.Name = "lblPageNumber";
-            lblPageNumber.Size = new Size(0, 25);
-            lblPageNumber.TabIndex = 17;
-            // 
-            // btnNext
-            // 
-            btnNext.Location = new Point(1048, 662);
-            btnNext.Name = "btnNext";
-            btnNext.Size = new Size(94, 29);
-            btnNext.TabIndex = 15;
-            btnNext.Text = "Next";
-            btnNext.UseVisualStyleBackColor = true;
-            btnNext.Click += btnNext_Click;
-            // 
-            // btnPrevious
-            // 
-            btnPrevious.Location = new Point(290, 1025);
-            btnPrevious.Name = "btnPrevious";
-            btnPrevious.Size = new Size(94, 29);
-            btnPrevious.TabIndex = 14;
-            btnPrevious.Text = "Previous";
-            btnPrevious.UseVisualStyleBackColor = true;
-            btnPrevious.Click += btnPrevious_Click;
             // 
             // ProductPage
             // 
@@ -290,10 +362,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
             ClientSize = new Size(1718, 1077);
-            Controls.Add(lblPageNumber);
             Controls.Add(tabControl1);
             Controls.Add(btnSearch);
-            Controls.Add(btnPrevious);
             Controls.Add(txtSearch);
             Controls.Add(label4);
             Controls.Add(label2);
@@ -310,8 +380,10 @@
             tabPageAllPr.ResumeLayout(false);
             tabPageAllPr.PerformLayout();
             tabPageSkincarePr.ResumeLayout(false);
+            tabPageSkincarePr.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewSkincare).EndInit();
             tabPageMakeupPr.ResumeLayout(false);
+            tabPageMakeupPr.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewMakeup).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -340,5 +412,11 @@
         private Button btnNext;
         private Button btnPrevious;
         private Label lblPageNumber;
+        private Button btnNextSkincare;
+        private Button btnPreviousSkincare;
+        private Button btnNextMakeup;
+        private Button btnPreviousMakeup;
+        private Label lblPageNumberSkincare;
+        private Label lblPageNumberMakeup;
     }
 }
