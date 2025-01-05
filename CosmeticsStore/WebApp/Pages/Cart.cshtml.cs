@@ -59,7 +59,7 @@ namespace WebApp.Pages
 
                 orderManager.RemoveOrderItem(Cart.Id, orderItemId);
 
-                Cart = orderManager.GetCartByUserId(userId); // Refresh the cart after removal
+                Cart = orderManager.GetCartByUserId(userId); 
                 return RedirectToPage();
             }
 

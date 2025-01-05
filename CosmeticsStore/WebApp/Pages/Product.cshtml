@@ -9,9 +9,10 @@
 
     <div class="container mt-4">
         <div class="row">
-            <div class="col-md-6">
-                <img src="data:image/png;base64,@Convert.ToBase64String(Model.Product.Image)" class="img-fluid rounded product-image" alt="@Model.Product.Name" />
+            <div class="image-box">
+                <img src="data:image/png;base64,@Convert.ToBase64String(Model.Product.Image)" class="rounded product-image" alt="@Model.Product.Name" />
             </div>
+
             <div class="col-md-6">
                 <h5><strong>Description:</strong></h5>
                 <p>@Model.Product.Description</p>

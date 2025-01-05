@@ -425,19 +425,20 @@ section {
 /* Consistent image box styling */
 .image-box {
     width: 100%;
-    height: 250px;
+    height: 450px; /* Increased height to make the image boxes longer */
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-  
 }
 
     .image-box img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+        width: 100%; /* Keep the width 100% */
+        height: 100%; /* Make the height fill the container */
+        object-fit: cover; /* Ensures the image covers the area without distortion */
     }
+
+    
 
 .product-image {
     max-width: 500px; 
@@ -588,8 +589,9 @@ section {
 
 /* Optional: to make cards a consistent size even if content varies */
 .card-img-top {
-    max-height: 200px; /* Limit image height */
-    object-fit: cover; /* Ensures the image covers the area without distortion */
+    width: 100%;
+    height: 100%; 
+    object-fit: cover;
 }
 
 .card-text {
