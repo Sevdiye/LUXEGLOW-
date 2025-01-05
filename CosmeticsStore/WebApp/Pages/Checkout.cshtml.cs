@@ -60,14 +60,18 @@ namespace WebApp.Pages
                     logger.LogWarning("No active cart found for user {UserId}", userId);
                     return RedirectToPage("/Cart");
                 }
+
+                foreach (var item in Cart.OrderItems)
+                {
+                    orderManager.UpdateProductQuantity(item.Product.Id, item.Quantity);
+                }
                 var currentDate = DateTime.Now;
-                // Update the order with the new address
+            
                 orderManager.UpdateOrderAddress(Cart.Id, address);
                 orderManager.SetOrderDate(Cart.Id, currentDate);
-                // Change the order status to "Pending"
+               
                 orderManager.UpdateOrderStatus(Cart.Id, OrderStatus.Pending);
 
-                // Redirect to the Index page with a success message
                 TempData["SuccessMessage"] = "Your order has been placed successfully!";
                 return RedirectToPage("/Index");
             }

@@ -26,7 +26,6 @@ namespace WebApp.Pages
             string userIdClaim = User.FindFirstValue("Id");
             if (int.TryParse(userIdClaim, out int userId))
             {
-                // Retrieve orders excluding those with Cart status (this is already handled by DAO)
                 UserOrders = _orderManager.GetOrdersByUserId(userId);
             }
         }

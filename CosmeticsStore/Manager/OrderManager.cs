@@ -205,6 +205,19 @@ namespace Manager
                 throw new Exception("Error while setting the order date.", ex);
             }
         }
+        public void UpdateProductQuantity(int productId, int quantity)
+        {
+            try
+            {
+                _orderDAO.UpdateProductQuantity(productId, quantity);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while updating product quantity", ex);
+            }
+          
+        }
+
 
     }
 }

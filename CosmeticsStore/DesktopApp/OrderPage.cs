@@ -66,20 +66,18 @@ namespace DesktopApp
 
                 if (dialogResult == DialogResult.Yes)
                 {
-                    // Update status based on current status
                     OrderStatus newStatus = selectedOrder.Status switch
                     {
                         OrderStatus.Pending => OrderStatus.Processing,
                         OrderStatus.Processing => OrderStatus.Shipped,
-                        OrderStatus.Shipped => OrderStatus.Delivered,
-                        _ => selectedOrder.Status
+                        OrderStatus.Shipped => OrderStatus.Delivered, _ => selectedOrder.Status
                     };
 
                     // Call the manager to update the status
                     orderManager.UpdateOrderStatus(orderId, newStatus);
 
                     MessageBox.Show($"Order #{orderId} status updated to {newStatus}.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    LoadOrdersIntoGrid();  // Reload the grid to show the updated status
+                    LoadOrdersIntoGrid();  
                 }
             }
             else
