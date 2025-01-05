@@ -9,6 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="FastReport.DataVisualization" Version="2025.1.10" />
+    <PackageReference Include="FastReport.DataVisualization.WPF.Demo" Version="2025.1.10" />
+    <PackageReference Include="HIC.System.Windows.Forms.DataVisualization" Version="1.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
   
     <ProjectReference Include="..\Entity\Entity.csproj" />
     <ProjectReference Include="..\Manager\Manager.csproj" />

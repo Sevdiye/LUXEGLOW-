@@ -186,7 +186,6 @@ namespace Manager
         {
             try
             {
-                // Update the order status using the Data Access Layer
                 _orderDAO.UpdateOrderStatus(orderId, status);
             }
             catch (Exception ex)

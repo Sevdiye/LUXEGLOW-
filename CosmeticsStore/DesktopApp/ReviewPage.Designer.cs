@@ -31,8 +31,12 @@
             panel1 = new Panel();
             pictureBox2 = new PictureBox();
             label1 = new Label();
+            dataGridViewReviews = new DataGridView();
+            label2 = new Label();
+            btnDelete = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewReviews).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -64,12 +68,47 @@
             label1.TabIndex = 0;
             label1.Text = "Review";
             // 
+            // dataGridViewReviews
+            // 
+            dataGridViewReviews.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewReviews.Location = new Point(67, 226);
+            dataGridViewReviews.Name = "dataGridViewReviews";
+            dataGridViewReviews.RowHeadersWidth = 51;
+            dataGridViewReviews.Size = new Size(962, 649);
+            dataGridViewReviews.TabIndex = 7;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 14F);
+            label2.Location = new Point(67, 171);
+            label2.Name = "label2";
+            label2.Size = new Size(127, 32);
+            label2.TabIndex = 8;
+            label2.Text = "All reviews";
+            // 
+            // btnDelete
+            // 
+            btnDelete.BackColor = Color.PaleVioletRed;
+            btnDelete.Font = new Font("Segoe UI", 14F);
+            btnDelete.ForeColor = Color.White;
+            btnDelete.Location = new Point(1147, 276);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(225, 68);
+            btnDelete.TabIndex = 9;
+            btnDelete.Text = "Delete";
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
+            // 
             // ReviewPage
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
             ClientSize = new Size(1697, 1002);
+            Controls.Add(btnDelete);
+            Controls.Add(label2);
+            Controls.Add(dataGridViewReviews);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "ReviewPage";
@@ -77,7 +116,9 @@
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewReviews).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -85,5 +126,8 @@
         private Panel panel1;
         private PictureBox pictureBox2;
         private Label label1;
+        private DataGridView dataGridViewReviews;
+        private Label label2;
+        private Button btnDelete;
     }
 }

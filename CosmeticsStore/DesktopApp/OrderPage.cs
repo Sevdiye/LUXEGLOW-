@@ -70,23 +70,27 @@ namespace DesktopApp
                     {
                         OrderStatus.Pending => OrderStatus.Processing,
                         OrderStatus.Processing => OrderStatus.Shipped,
-                        OrderStatus.Shipped => OrderStatus.Delivered, _ => selectedOrder.Status
+                        OrderStatus.Shipped => OrderStatus.Delivered,
+                        _ => selectedOrder.Status
                     };
 
                     // Call the manager to update the status
                     orderManager.UpdateOrderStatus(orderId, newStatus);
 
                     MessageBox.Show($"Order #{orderId} status updated to {newStatus}.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    LoadOrdersIntoGrid();  
+                    LoadOrdersIntoGrid();
                 }
             }
             else
             {
-                MessageBox.Show("Order is already in Delivered or Cancelled status, no further updates are allowed.",
+                MessageBox.Show("No further updates are allowed!",
                     "Invalid Status", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-        
 
+        private void btnCancelOrder_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

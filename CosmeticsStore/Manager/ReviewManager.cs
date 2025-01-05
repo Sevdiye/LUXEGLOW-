@@ -73,5 +73,9 @@ namespace Manager
 
             _reviewDAO.DeleteReview(reviewId);
         }
+        public List<Review> GetAllReviews()
+        {
+            return _reviewDAO.GetAllReviews();
+        }
     }
 }

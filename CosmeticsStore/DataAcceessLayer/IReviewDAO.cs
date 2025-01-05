@@ -9,5 +9,6 @@ namespace DataAcceessLayer
         List<Review> GetReviewsByUser(int userId);
         void UpdateReview(Review review);
         void DeleteReview(int reviewId);
+        List<Review> GetAllReviews();
     }
 }

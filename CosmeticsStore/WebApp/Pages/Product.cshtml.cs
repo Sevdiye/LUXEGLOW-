@@ -70,7 +70,7 @@ namespace WebApp.Pages
                 }
             }
 
-            return RedirectToPage("/Error");
+            return RedirectToPage("/Login");
         }
 
 

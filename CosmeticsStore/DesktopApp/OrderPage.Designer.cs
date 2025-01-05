@@ -92,9 +92,9 @@
             btnUpdateStatus.BackColor = Color.PaleVioletRed;
             btnUpdateStatus.Font = new Font("Segoe UI", 14F);
             btnUpdateStatus.ForeColor = Color.White;
-            btnUpdateStatus.Location = new Point(1123, 262);
+            btnUpdateStatus.Location = new Point(1100, 344);
             btnUpdateStatus.Name = "btnUpdateStatus";
-            btnUpdateStatus.Size = new Size(236, 68);
+            btnUpdateStatus.Size = new Size(259, 68);
             btnUpdateStatus.TabIndex = 8;
             btnUpdateStatus.Text = "Update order status";
             btnUpdateStatus.UseVisualStyleBackColor = false;
