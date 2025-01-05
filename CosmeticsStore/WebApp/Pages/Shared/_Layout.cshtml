@@ -7,30 +7,26 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebApp.styles.css" asp-append-version="true" />
-   
-
 </head>
 <body>
     <header>
-       
-        <div class="top-bar">     
-
+        <div class="top-bar">
             <a class="navbar-brand" asp-page="/Index">
-                <img src="~/images/logo.png"  alt="Logo" style="height: 200px;" />
+                <img src="~/images/logo.png" alt="Logo" style="height: 200px;" />
             </a>
 
-            @if (ViewData["Title"]?.ToString() == "MakeupAll" || ViewData["Title"]?.ToString() == "SkincareAll")
+            @if (ViewData["Title"]?.ToString() == "Makeup Products" || ViewData["Title"]?.ToString() == "Skincare Products")
             {
-                <div class="search-bar">
-                    <input type="text" placeholder="Search..." class="search-input">
-                    <button type="submit" class="search-btn">Search</button>
-                </div>
+                <form method="get" action="@Url.Page(ViewData["SearchTarget"].ToString())">
+                    <div class="search-bar">
+                        <input type="text" name="searchQuery" placeholder="Search..." class="search-input" value="@ViewData["SearchQuery"]" />
+                        <button type="submit" class="search-btn">Search</button>
+                    </div>
+                </form>
             }
             else
             {
-                <div class="search-bar">
-                   
-                </div>
+                <div class="search-bar"></div>
             }
 
             <div class="navbar-icons d-flex align-items-center">
@@ -42,7 +38,6 @@
                     <a asp-page="/Cart" class="ms-3">
                         <img src="~/images/cart-icon.png" alt="Cart" style="height: 30px;" />
                     </a>
-
                 }
                 else
                 {
@@ -56,10 +51,6 @@
                         </ul>
                     </div>
                 }
-
-                <a asp-page="/Cart" class="ms-3">
-                    @* <img src="~/images/cart-icon.png" alt="Cart" style="height: 30px;" /> *@
-                </a>
 
                 <a asp-page="/Profile" class="ms-3">
                     <img src="~/images/user.png" alt="MyProfile" style="height: 30px;" />
@@ -76,23 +67,21 @@
                     <li class="nav-item">
                         <a class="nav-link" asp-page="/AboutUs" style="text-decoration: none;">About Us</a>
                     </li>
-                    <li class="nav-item dropdown">                   
+                    <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="makeupDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="text-decoration: none;">
                             Makeup
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="makeupDropdown">
                             <li><a class="dropdown-item" asp-page="/MakeupAll" style="text-decoration: none; color: #333;">All</a></li>
-                            
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="skincareDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="text-decoration: none;">
                             Skincare
                         </a>
-                       <ul class="dropdown-menu" aria-labelledby="skincareDropdown">
+                        <ul class="dropdown-menu" aria-labelledby="skincareDropdown">
                             <li><a class="dropdown-item" asp-page="/SkincareAll" style="text-decoration: none; color: #333;">All</a></li>
-                          
-                       </ul>
+                        </ul>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" asp-page="/Contact" style="text-decoration: none;">Contact</a>
@@ -120,7 +109,6 @@
                 <div class="col-sm">
                     <a class="text-white" asp-area="" asp-page="/Contact">Contact</a>
                 </div>
-                
             </div>
             <div class="text-center mt-3">
                 &copy; LuxeGlow
@@ -132,8 +120,6 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
-
-   
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

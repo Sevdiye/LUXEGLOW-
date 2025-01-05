@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Security.Claims;
 
 namespace WebApp.Pages
 {
@@ -14,7 +15,7 @@ namespace WebApp.Pages
     {
         private readonly ILogger<SkincareAllModel> logger;
         private readonly ProductManager productManager;
-       
+        private readonly OrderManager orderManager;
 
         public List<Skincare> SkincareProducts { get; private set; }
         public int CurrentPage { get; private set; }
@@ -23,23 +24,59 @@ namespace WebApp.Pages
 
         public string FilterCategory { get; set; }
         public string SortBy { get; set; }
+        public string SearchQuery { get; set; }
         public List<SelectListItem> CategoryOptions { get; set; }
 
-        public SkincareAllModel(ILogger<SkincareAllModel> logger, ProductManager productManager)
+        public SkincareAllModel(ILogger<SkincareAllModel> logger, ProductManager productManager, OrderManager orderManager)
         {
             this.logger = logger;
             this.productManager = productManager;
+            this.orderManager = orderManager;
         }
 
-        public void OnGet(int pageNumber = 1, string sortBy = "NameAsc")
+        public void OnGet(int pageNumber = 1, string sortBy = "NameAsc", string searchQuery = "")
         {
             CurrentPage = pageNumber;
             SortBy = sortBy;
+            SearchQuery = searchQuery;
+
+            ViewData["SearchTarget"] = "/SkincareAll";
+            ViewData["SearchQuery"] = searchQuery;
 
             List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts(pageNumber, PageSize, SortBy);
+
+            if (!string.IsNullOrEmpty(searchQuery))
+            {
+                allSkincareProducts = allSkincareProducts.Where(p => p.Name.Contains(searchQuery, System.StringComparison.OrdinalIgnoreCase)).ToList();
+            }
 
             TotalPages = (int)Math.Ceiling(productManager.GetTotalMakeupProductsCount() / (double)PageSize);
             SkincareProducts = allSkincareProducts;
         }
+        public IActionResult OnPostCart(int id, int quantity)
+        {
+            var userIdClaim = User.FindFirstValue("Id");
+
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                try
+                {
+                    // Add item to cart
+                    orderManager.AddItemToCart(userId, id, quantity);
+
+                    TempData["SuccessMessage"] = "Item successfully added to your cart.";
+                    return RedirectToPage();
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "Error while adding product to cart.");
+                    TempData["ErrorMessage"] = "An error occurred while adding the item to your cart.";
+                    return RedirectToPage();
+                }
+            }
+
+            return RedirectToPage("/Login");
+        }
+
     }
 }

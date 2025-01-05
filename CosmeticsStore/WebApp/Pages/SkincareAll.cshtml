@@ -28,7 +28,7 @@
             <div class="col-md-4 mb-4">
                 <div class="card h-100 product-card">
                     <div class="image-box">
-                        <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)"  class="card-img-top" alt="@product.Name" />
+                        <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)" class="card-img-top" alt="@product.Name" />
                     </div>
 
                     <div class="card-body">
@@ -37,9 +37,20 @@
                         <div class="d-flex justify-content-center">
                             <a asp-page="/Product" asp-route-id="@product.Id" class="btn btn-change-info mr-3">View Details</a>
 
-                            <a asp-page="/Cart" asp-route-id="@product.Id" class="ml-3">
-                                <img src="~/images/cart-icon.png" alt="Add to Cart" style="width: 28px; height: 28px; margin-left: 30px" />
-                            </a>
+                            @if (product.Quantity > 0)
+                            {
+                                <form method="post" asp-page-handler="Cart" class="ml-3">
+                                    <input type="hidden" name="id" value="@product.Id" />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <button type="submit" class="btn btn-link p-0">
+                                        <img src="~/images/cart-icon.png" alt="Add to Cart" style="width: 28px; height: 28px;" />
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-danger ml-3">Out of stock</span>
+                            }
                         </div>
                     </div>
                 </div>
