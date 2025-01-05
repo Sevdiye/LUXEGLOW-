@@ -433,8 +433,6 @@ namespace DataAcceessLayer
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@OrderId", orderId);
-
-                        // Ensure the update runs, no need to check rows if you don't care for feedback
                         command.ExecuteNonQuery();
                     }
                 }

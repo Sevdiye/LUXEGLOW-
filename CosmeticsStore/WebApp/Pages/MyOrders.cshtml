@@ -12,6 +12,7 @@
             @TempData["SuccessMessage"]
         </div>
     }
+
     @if (Model.UserOrders != null && Model.UserOrders.Count > 0)
     {
         <div class="row">
@@ -26,9 +27,7 @@
                             <p>Status: @order.Status.ToString()</p>
                             <p>Date: @order.OrderDate.ToShortDateString()</p>
                             <p>Total Amount: €@order.TotalAmount.ToString("F2")</p>
-                            <form method="get" asp-page="/Order" asp-route-orderId="@order.Id">
-                                <button type="submit" class="btn btn-change-info mr-3">View Order Details</button>
-                            </form>
+                            <a asp-page="/Order" asp-route-orderId="@order.Id" class="btn btn-change-info mr-3">View Order Details</a>
 
 
 

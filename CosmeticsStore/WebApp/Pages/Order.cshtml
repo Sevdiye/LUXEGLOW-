@@ -1,4 +1,4 @@
-﻿@page "/Order/{orderId:int}"
+﻿@page "{orderId:int}"
 @using Entity
 @model WebApp.Pages.OrderModel
 @{
@@ -35,29 +35,7 @@
                                     <strong>Total:</strong> €@(item.Quantity * product.Price)
                                 </p>
 
-                                <!-- Review Form (only if order is "Delivered") -->
-                                @if (Model.OrderDetails.Status == OrderStatus.Delivered)
-                                {
-                                    <h6>Submit a Review:</h6>
-                                    <form method="post" asp-page="/Order" asp-route-orderId="@Model.OrderDetails.Id">
-                                        <input type="hidden" name="ProductId" value="@product.Id" />
-                                        <div class="form-group">
-                                            <label for="description">Review Description</label>
-                                            <textarea name="description" class="form-control" rows="3" required></textarea>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="stars">Rating</label>
-                                            <select name="stars" class="form-control" required>
-                                                <option value="1">1 Star</option>
-                                                <option value="2">2 Stars</option>
-                                                <option value="3">3 Stars</option>
-                                                <option value="4">4 Stars</option>
-                                                <option value="5">5 Stars</option>
-                                            </select>
-                                        </div>
-                                        <button type="submit" class="btn btn-primary">Submit Review</button>
-                                    </form>
-                                }
+                               
                             </div>
                         </div>
                     }
@@ -66,17 +44,14 @@
                 {
                     <p>No items in this order.</p>
                 }
-
-               
                 @if (Model.OrderDetails.Status == OrderStatus.Pending)
                 {
-                    <form method="post" asp-page="/Order?" asp-route-orderId="@Model.OrderDetails.Id" id="cancelOrderForm">
+                    <form method="post" asp-page="/Order" asp-route-orderId="@Model.OrderDetails.Id" asp-page-handler="CancelOrder">
                         <button type="submit" class="btn btn-danger">Cancel Order</button>
                     </form>
-
-
-                    
                 }
+
+              
             </div>
         </div>
     }
@@ -85,10 +60,28 @@
         <p>Order not found.</p>
     }
 </div>
-@* <script>
-    function confirmCancel() {
-        if (confirm("Are you sure you want to cancel the order?")) {
-            document.getElementById("cancelOrderForm").submit();
-        }
-    }
-</script> *@
+
+
+<!-- Review Form (only if order is "Delivered") -->
+@* @if (Model.OrderDetails.Status == OrderStatus.Delivered)
+{
+    <h6>Submit a Review:</h6>
+    <form method="post" asp-page="/Order" asp-route-orderId="@Model.OrderDetails.Id">
+        <input type="hidden" name="ProductId" value="@product.Id" />
+        <div class="form-group">
+            <label for="description">Review Description</label>
+            <textarea name="description" class="form-control" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="stars">Rating</label>
+            <select name="stars" class="form-control" required>
+                <option value="1">1 Star</option>
+                <option value="2">2 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="5">5 Stars</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+    </form>
+} *@

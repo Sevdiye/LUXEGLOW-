@@ -566,7 +566,7 @@ namespace DataAcceessLayer
             string query = @"
         SELECT Id, Name, Price, Description, fk_category_id, Quantity, Type, Image 
         FROM Product
-        ORDER BY Name  -- You can change the sorting criteria here (e.g., by Price, etc.)
+        ORDER BY Name 
         OFFSET @Offset ROWS 
         FETCH NEXT @PageSize ROWS ONLY";
 
@@ -577,7 +577,7 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Add pagination parameters
+
                         command.Parameters.AddWithValue("@Offset", (pageNumber - 1) * pageSize);
                         command.Parameters.AddWithValue("@PageSize", pageSize);
 
@@ -594,10 +594,9 @@ namespace DataAcceessLayer
                                 string type = reader.GetString(6);
                                 byte[] image = (byte[])reader["Image"];
 
-                                // Retrieve the category object
+                                
                                 Category category = new CategoryDAO().GetCategoryById(categoryId);
 
-                                // Determine if the product is Makeup or Skincare and get the corresponding details
                                 if (type == "Makeup")
                                 {
                                     Makeup makeup = GetMakeupById(id, name, price, description, category, quantity, image);

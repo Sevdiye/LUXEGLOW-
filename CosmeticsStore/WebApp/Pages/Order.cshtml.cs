@@ -69,14 +69,15 @@ namespace WebApp.Pages
             {
                 _orderManager.CancelOrder(orderId);
                 TempData["SuccessMessage"] = "The order was successfully canceled.";
-                return RedirectToPage("/Index");
+                return RedirectToPage("/MyOrders");
             }
             catch (Exception ex)
             {
                 ModelState.AddModelError(string.Empty, ex.Message);
-                return RedirectToPage("/Index");
+                return Page(); 
             }
         }
+
 
 
     }
