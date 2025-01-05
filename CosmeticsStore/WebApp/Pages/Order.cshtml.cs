@@ -16,7 +16,7 @@ namespace WebApp.Pages
         public Order OrderDetails { get; set; }
 
         [BindProperty]
-        public Review Review { get; set; } // Bind Review directly
+        public Review Review { get; set; }
 
         public OrderModel(OrderManager orderManager, ReviewManager reviewManager, UserManager userManager, ProductManager productManager)
         {
@@ -38,18 +38,26 @@ namespace WebApp.Pages
             return Page();
         }
 
-        public IActionResult OnPostSubmitReview(int orderId, string description, int stars)
+        public IActionResult OnPostSubmitReview(int orderId, int productId, string description, int stars)
         {
+            // Fetch the current user
             string userIdClaim = User.FindFirstValue("Id");
             if (int.TryParse(userIdClaim, out int userId))
             {
                 var user = _userManager.GetUserById(userId);
-                var product = _productManager.GetProductById(Review.Product.Id);
+                var product = _productManager.GetProductById(productId);
 
+                if (user == null || product == null)
+                {
+                    ModelState.AddModelError(string.Empty, "User or product not found.");
+                    return Page();
+                }
+
+                // Create and add the review
                 var review = new Review(
                     0,
                     user,
-                    OrderDetails,
+                    _orderManager.GetOrderById(orderId),
                     product,
                     description,
                     stars
@@ -57,7 +65,8 @@ namespace WebApp.Pages
 
                 _reviewManager.AddReview(review);
 
-                return RedirectToPage("/MyOrders");
+                TempData["SuccessMessage"] = "Review submitted successfully.";
+                return RedirectToPage("/Order", new { orderId });
             }
 
             return BadRequest("Invalid user.");
@@ -74,13 +83,8 @@ namespace WebApp.Pages
             catch (Exception ex)
             {
                 ModelState.AddModelError(string.Empty, ex.Message);
-                return Page(); 
+                return Page();
             }
         }
-
-
-
     }
-
 }
-
