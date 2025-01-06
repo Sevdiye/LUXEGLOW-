@@ -227,12 +227,11 @@ namespace DataAcceessLayer
                         {
                             while (reader.Read())
                             {
-                                // Extract product details from the query result
-                                string productName = reader.GetString(0);  // Product Name
-                                decimal productPrice = reader.GetDecimal(1);  // Product Price
-                                int quantity = reader.GetInt32(2);  // Quantity
+                              
+                                string productName = reader.GetString(0); 
+                                decimal productPrice = reader.GetDecimal(1);  
+                                int quantity = reader.GetInt32(2); 
 
-                                // Initialize Product object
                                 Product product = new Product(
                                     reader.GetInt32(3),  // Product Id
                                     productName,
@@ -272,18 +271,18 @@ namespace DataAcceessLayer
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@UserId", userId);
-                        command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());  // Exclude 'Cart' status
+                        command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());  
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
                             {
                                 int orderId = reader.GetInt32(0);
-                                DateTime orderDate = reader.IsDBNull(1) ? DateTime.MinValue : reader.GetDateTime(1); // Provide default value
-                                decimal totalAmount = reader.IsDBNull(2) ? 0m : reader.GetDecimal(2); // Provide default value
+                                DateTime orderDate = reader.IsDBNull(1) ? DateTime.MinValue : reader.GetDateTime(1);
+                                decimal totalAmount = reader.IsDBNull(2) ? 0m : reader.GetDecimal(2); 
                                 OrderStatus status = Enum.Parse<OrderStatus>(reader.GetString(3));
 
-                                // Get items for the order
+                             
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);
                                 orders.Add(new Order(orderId, null, orderDate, totalAmount, status, null, items));
                             }
@@ -335,8 +334,11 @@ namespace DataAcceessLayer
 
         public List<Order> GetAllOrders()
         {
+            string query = @"
+        SELECT o.id, o.fk_user_id, o.order_date, o.status, o.total_price, o.address
+        FROM [Order] o";
+
             List<Order> orders = new List<Order>();
-            string query = "SELECT TOP (1000) [id], [fk_user_id], [order_date], [status], [total_price], [Address] FROM [dbi524069_luxeglow].[dbo].[Order]";
 
             try
             {
@@ -349,21 +351,38 @@ namespace DataAcceessLayer
                         {
                             while (reader.Read())
                             {
-                                int orderId = reader.GetInt32(0);
-                                DateTime orderDate = reader.GetDateTime(2);
-                                decimal totalAmount = reader.GetDecimal(4);
+                                int userId = reader.GetInt32(1);
+                                DateTime orderDate = reader.IsDBNull(2) ? DateTime.MinValue : reader.GetDateTime(2);
+                                OrderStatus status = Enum.Parse<OrderStatus>(reader.GetString(3));
+                                decimal totalAmount = reader.IsDBNull(4) ? 0m : reader.GetDecimal(4);
                                 string address = reader.IsDBNull(5) ? null : reader.GetString(5);
 
+                                // Get the user associated with the order
+                                var user = new UserEntity(
+                                    userId,
+                                    "", // First Name (You may want to modify to fetch these details)
+                                    "", // Last Name (You may want to modify to fetch these details)
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    UserRole.Customer
+                                );
 
-                                OrderStatus status;
-                                string statusString = reader.GetString(3);
-                                if (!Enum.TryParse(statusString, true, out status))
-                                {
-                                    status = OrderStatus.Pending; 
-                                }
+                                // Get the items associated with this order
+                                List<OrderItem> items = GetOrderItemsByOrderId(reader.GetInt32(0));
 
-                                List<OrderItem> items = GetOrderItemsByOrderId(orderId);
-                                orders.Add(new Order(orderId, null, orderDate, totalAmount, status, address, items));
+                                // Create and add the Order object to the list
+                                orders.Add(new Order(
+                                    reader.GetInt32(0),
+                                    user,
+                                    orderDate,
+                                    totalAmount,
+                                    status,
+                                    address,
+                                    items
+                                ));
                             }
                         }
                     }
@@ -376,6 +395,8 @@ namespace DataAcceessLayer
 
             return orders;
         }
+
+
 
         public Order GetOrderById(int orderId)
         {
@@ -640,6 +661,34 @@ namespace DataAcceessLayer
                 throw new Exception("Error while deducting product quantity.", ex);
             }
         }
+        public int GetOrderCountByUserId(int userId)
+        {
+            int orderCount = 0;
 
+            string query = @"
+        SELECT COUNT(*) 
+        FROM [Order] 
+        WHERE fk_user_id = @UserId 
+        AND status NOT IN ('Cart', 'Canceled')";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserId", userId);
+                        orderCount = (int)command.ExecuteScalar();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while retrieving order count by user ID.", ex);
+            }
+
+            return orderCount;
+        }
     }
 }

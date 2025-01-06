@@ -743,34 +743,89 @@ namespace DataAcceessLayer
 
 
         // Get products by category (for personalized recommendations)
-        public List<Product> GetProductsByCategory(string categoryName)
-        {
-            List<Product> products = new List<Product>();
+//        public List<Product> GetProductsByCategory(string categoryName, int maxProducts)
+//        {
+//            List<Product> products = new List<Product>();
 
-            // Ensure categoryName is not null or empty before passing it to the query
-            if (string.IsNullOrEmpty(categoryName))
-            {
-                throw new ArgumentException("Category name cannot be null or empty", nameof(categoryName));
-            }
+//            // Ensure categoryName is not null or empty before passing it to the query
+//            if (string.IsNullOrEmpty(categoryName))
+//            {
+//                throw new ArgumentException("Category name cannot be null or empty", nameof(categoryName));
+//            }
+
+//            string query = @"
+//SELECT 
+//    p.id, 
+//    p.name, 
+//    p.price, 
+//    p.description, 
+//    c.name AS category_name, 
+//    p.quantity, 
+//    p.type, 
+//    p.image, 
+//    p.fk_category_id
+//FROM 
+//    Product p
+//JOIN 
+//    Category c 
+//ON 
+//    p.fk_category_id = c.id
+//WHERE 
+//    c.name = @CategoryName
+//ORDER BY 
+//    p.name;"; 
+
+//            try
+//            {
+//                using (SqlConnection connection = GetConnection())
+//                {
+//                    connection.Open();
+//                    using (SqlCommand command = new SqlCommand(query, connection))
+//                    {
+//                        command.Parameters.AddWithValue("@CategoryName", categoryName);
+
+//                        using (SqlDataReader reader = command.ExecuteReader())
+//                        {
+//                            while (reader.Read() && products.Count < maxProducts)
+//                            {
+//                                int productId = reader.GetInt32(0);
+//                                string productName = reader.GetString(1);
+//                                decimal productPrice = reader.GetDecimal(2);
+//                                string productDescription = reader.IsDBNull(3) ? null : reader.GetString(3);
+//                                string productCategory = reader.GetString(4);
+//                                int productQuantity = reader.GetInt32(5);
+//                                string productType = reader.IsDBNull(6) ? null : reader.GetString(6);  // Fetch product type
+//                                byte[] productImage = reader["image"] as byte[];
+
+//                                // Create a Category object with the correct category name
+//                                Category category = new Category(reader.GetInt32(8), productCategory, "");  // Correctly fetch fk_category_id and assign
+
+//                                // Create the Product object, including the type
+//                                Product product = new Product(productId, productName, productPrice, productDescription, category, productQuantity, productType, productImage);
+
+//                                // Add the product to the list
+//                                products.Add(product);
+//                            }
+//                        }
+//                    }
+//                }
+//            }
+//            catch (SqlException ex)
+//            {
+//                throw new Exception("Error while retrieving products by category from the database.", ex);
+//            }
+
+//            return products;
+//        }
+        public List<Product> GetProductsByCategory(int categoryId, int limit)
+        {
+            var products = new List<Product>();
 
             string query = @"
-    SELECT 
-        p.id, 
-        p.name, 
-        p.price, 
-        p.description, 
-        c.name AS category_name, 
-        p.quantity, 
-        p.type, 
-        p.image
-    FROM 
-        Product p
-    JOIN 
-        Category c 
-    ON 
-        p.fk_category_id = c.id
-    WHERE 
-        c.name = @CategoryName";
+        SELECT TOP (@Limit) id, name, price, description, fk_category_id, quantity, type, image
+        FROM Product
+        WHERE fk_category_id = @CategoryId
+        ORDER BY NEWID()"; 
 
             try
             {
@@ -779,27 +834,22 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Use the categoryName parameter
-                        command.Parameters.AddWithValue("@CategoryName", categoryName);
+                        command.Parameters.AddWithValue("@CategoryId", categoryId);
+                        command.Parameters.AddWithValue("@Limit", limit);
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
                             {
-                                int productId = reader.GetInt32(0);
-                                string productName = reader.GetString(1);
-                                decimal productPrice = reader.GetDecimal(2);
-                                string productDescription = reader.IsDBNull(3) ? null : reader.GetString(3);
-                                string productCategory = reader.GetString(4); // category name
-                                int productQuantity = reader.GetInt32(5);
-                                string productType = reader.IsDBNull(6) ? null : reader.GetString(6);
-                                byte[] productImage = reader["image"] as byte[]; 
-
-                                // Create a Category object
-                                Category category = new Category(0, productCategory, ""); // Assuming 'type' can be empty or modify as needed
-
-                                // Create the Product object
-                                products.Add(new Product(productId, productName, productPrice, productDescription, category, productQuantity, productType, productImage));
+                                products.Add(new Product(
+                                    reader.GetInt32(0),
+                                    reader.GetString(1),
+                                    reader.GetDecimal(2),
+                                    reader.GetString(3),
+                                    new Category(reader.GetInt32(4), "", ""),
+                                    reader.GetInt32(5),
+                                    reader.GetString(6),
+                                    reader["image"] as byte[]));
                             }
                         }
                     }
@@ -807,25 +857,63 @@ namespace DataAcceessLayer
             }
             catch (SqlException ex)
             {
-                throw new Exception("Error while retrieving products by category from the database.", ex);
+                throw new Exception("Error while retrieving products by category.", ex);
             }
 
             return products;
         }
 
+        public Dictionary<int, int> GetCategoryPurchaseCountByUserId(int userId)
+        {
+            var categoryCounts = new Dictionary<int, int>();
 
+            string query = @"
+        SELECT p.fk_category_id, SUM(oi.quantity) AS TotalQuantity
+        FROM OrderItem oi
+        INNER JOIN Product p ON oi.fk_product_id = p.id
+        INNER JOIN [Order] o ON oi.fk_order_id = o.id
+        WHERE o.fk_user_id = @UserId AND o.status != 'Cart'
+        GROUP BY p.fk_category_id
+        ORDER BY TotalQuantity DESC";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserId", userId);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int categoryId = reader.GetInt32(0);
+                                int totalQuantity = reader.GetInt32(1);
+                                categoryCounts[categoryId] = totalQuantity;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while fetching category purchase counts.", ex);
+            }
+
+            return categoryCounts;
+        }
 
         public List<Product> GetMostSoldProducts()
         {
             List<Product> products = new List<Product>();
 
-            // SQL query to get the most sold products
             string query = @"
         SELECT TOP 8 p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image
         FROM Product p
-        INNER JOIN OrderItem oi ON p.id = oi.fk_product_id  -- Corrected column name
+        INNER JOIN OrderItem oi ON p.id = oi.fk_product_id  
         GROUP BY p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image
-        ORDER BY SUM(oi.quantity) DESC"; // Summing order items quantity to get most sold products
+        ORDER BY SUM(oi.quantity) DESC"; 
 
             try
             {

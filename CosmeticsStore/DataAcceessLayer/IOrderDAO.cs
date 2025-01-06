@@ -21,7 +21,7 @@ namespace DataAcceessLayer
         void UpdateOrderStatus(int orderId, OrderStatus status);
         void SetOrderDate(int orderId, DateTime orderDate);
         void UpdateProductQuantity(int productId, int quantity);
-
+        int GetOrderCountByUserId(int userId);
 
     }
 }

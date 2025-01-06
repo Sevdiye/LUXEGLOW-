@@ -16,156 +16,211 @@ namespace Manager
             _productDAO = productDAO;
         }
 
-        // Get the 8 most sold products overall using the new method
+        // Get the 8 most sold products overall
         public List<Product> GetMostPurchasedProducts()
         {
             try
             {
-                // Call the new GetMostSoldProducts method from the product DAO
-                return _productDAO.GetMostSoldProducts(); // Using the new method
+                return _productDAO.GetMostSoldProducts(); 
             }
             catch (Exception ex)
             {
                 throw new Exception("Error while retrieving most purchased products.", ex);
             }
         }
-
-        // Get personalized product recommendations for a user
-        public List<Product> GetUserRecommendations(int userId)
+        public List<Product> GetRecommendedProducts(int userId)
         {
+            var recommendedProducts = new List<Product>();
+
             try
             {
-                var orderHistory = _orderDAO.GetOrdersByUserId(userId);
-                var recommendationList = new List<Product>();
+                // Get the user's order count (total number of orders)
+                var orderCount = _orderDAO.GetOrderCountByUserId(userId); // Assume you have a method to fetch the total number of orders by the user.
 
-                if (orderHistory.Count == 0)
+                // Get category purchase counts for the user
+                var categoryCounts = _productDAO.GetCategoryPurchaseCountByUserId(userId);
+
+                if (categoryCounts.Count == 0)
                 {
-                    // No orders: display 8 most purchased products
-                    recommendationList = GetMostPurchasedProducts(); // Using the updated method
+                    // If no order history, return most popular products
+                    return _productDAO.GetMostSoldProducts();
                 }
-                else if (orderHistory.Count < 3)
+
+                // Sort categories by purchase count
+                var sortedCategories = categoryCounts.OrderByDescending(c => c.Value).ToList();
+
+                // Fetch products from the most-ordered category
+                var mostOrderedCategoryId = sortedCategories[0].Key;
+                var mostOrderedProducts = _productDAO.GetProductsByCategory(mostOrderedCategoryId, 5);
+                recommendedProducts.AddRange(mostOrderedProducts);
+
+                if (orderCount < 3)
                 {
-                    // Less than 3 orders: display 5 products from the user's most ordered category and 3 of the most popular products
-                    var mostOrderedCategory = GetUserMostOrderedCategory(userId);
-
-                    // Ensure that mostOrderedCategory is not null or empty
-                    if (string.IsNullOrEmpty(mostOrderedCategory))
-                    {
-                        throw new Exception("Most ordered category is null or empty.");
-                    }
-
-                    var categoryProducts = _productDAO.GetProductsByCategory(mostOrderedCategory).Take(5).ToList();
-                    var topProducts = GetMostPurchasedProducts().Take(3).ToList(); // Updated method usage
-
-                    recommendationList.AddRange(categoryProducts);
-                    recommendationList.AddRange(topProducts);
+                    // If less than 3 orders, fetch the most popular products
+                    var popularProducts = _productDAO.GetMostSoldProducts().Take(3);
+                    recommendedProducts.AddRange(popularProducts);
                 }
                 else
                 {
-                    // More than 3 orders: display 5 products from the user's most ordered category and 3 from the second most ordered category
-                    var topCategories = GetUserTopCategories(userId);
-
-                    // Check if topCategories has the expected values
-                    if (topCategories == null || topCategories.Count == 0)
+                    if (categoryCounts.Count > 1 && sortedCategories.Count > 1)
                     {
-                        throw new Exception("Top categories are empty or null.");
+                        // Fetch products from the second most-ordered category
+                        var secondMostOrderedCategoryId = sortedCategories[1].Key;
+                        var secondOrderedProducts = _productDAO.GetProductsByCategory(secondMostOrderedCategoryId, 3);
+                        recommendedProducts.AddRange(secondOrderedProducts);
                     }
-
-                    // Get the top two categories (keys from the dictionary)
-                    var category1 = topCategories.Keys.ElementAtOrDefault(0);  // First most ordered category
-                    var category2 = topCategories.Keys.ElementAtOrDefault(1);  // Second most ordered category
-
-                    // Check if category1 is valid
-                    if (string.IsNullOrEmpty(category1))
-                    {
-                        throw new Exception("Category 1 is null or empty.");
-                    }
-
-                    // If there are no second category, use the first category againException: Top categories are empty or null.
-
-                    var categoryProducts1 = _productDAO.GetProductsByCategory(category1).Take(5).ToList();
-                    var categoryProducts2 = category2 != null ? _productDAO.GetProductsByCategory(category2).Take(3).ToList() : new List<Product>();
-
-                    recommendationList.AddRange(categoryProducts1);
-                    recommendationList.AddRange(categoryProducts2);
                 }
-
-                return recommendationList;
             }
             catch (Exception ex)
             {
-                throw new Exception("Error while retrieving user recommendations.", ex);
+                throw new Exception("Error while generating product recommendations.", ex);
             }
+
+            return recommendedProducts;
         }
 
 
+        //// Get personalized product recommendations for a user
+        //public List<Product> GetUserRecommendations(int userId)
+        //{
+        //    try
+        //    {
+        //        var orderHistory = _orderDAO.GetOrdersByUserId(userId);
+        //        var recommendationList = new List<Product>();
 
-        // Get the user's most ordered category
-        private string GetUserMostOrderedCategory(int userId)
-        {
-            var orderHistory = _orderDAO.GetOrdersByUserId(userId);
-            var categoryCount = new Dictionary<string, int>();
+        //        if (orderHistory.Count == 0)
+        //        {
+        //            // No orders: display 8 most purchased products
+        //            recommendationList = GetMostPurchasedProducts(); // Using the updated method
+        //        }
+        //        else if (orderHistory.Count < 3)
+        //        {
+        //            // Less than 3 orders: display 5 products from the user's most ordered category and 3 of the most popular products
+        //            var mostOrderedCategory = GetUserMostOrderedCategory(userId);
 
-            foreach (var order in orderHistory)
-            {
-                foreach (var item in order.OrderItems)
-                {
-                    // Check if the Product and Category are not null before accessing Category.Name
-                    if (item.Product != null && item.Product.Category != null)
-                    {
-                        string category = item.Product.Category.Name;
-                        if (!string.IsNullOrEmpty(category)) // Ensure the category is not empty
-                        {
-                            if (categoryCount.ContainsKey(category))
-                            {
-                                categoryCount[category]++;
-                            }
-                            else
-                            {
-                                categoryCount[category] = 1;
-                            }
-                        }
-                    }
-                }
-            }
+        //            if (string.IsNullOrEmpty(mostOrderedCategory))
+        //            {
+        //                // If the category is empty, just return the most popular products
+        //                recommendationList = GetMostPurchasedProducts();
+        //            }
+        //            else
+        //            {
+        //                var categoryProducts = _productDAO.GetProductsByCategory(mostOrderedCategory, 5); // Take 5 products from the category
+        //                var topProducts = GetMostPurchasedProducts().Take(3).ToList(); // Take 3 of the most popular products
 
-            // Handle case where no category was found
-            return categoryCount.OrderByDescending(x => x.Value).FirstOrDefault().Key ?? "DefaultCategory";
-        }
+        //                recommendationList.AddRange(categoryProducts);
+        //                recommendationList.AddRange(topProducts);
+        //            }
+        //        }
+        //        else
+        //        {
+        //            // More than 3 orders: display 5 products from the user's most ordered category and 3 from the second most ordered category
+        //            var topCategories = GetUserTopCategories(userId);
+        //            var category1 = topCategories.Keys.ElementAtOrDefault(0); // First most ordered category
+        //            var category2 = topCategories.Keys.ElementAtOrDefault(1); // Second most ordered category
+
+        //            var categoryProducts1 = _productDAO.GetProductsByCategory(category1, 5); // Take 5 products from the first category
+        //            var categoryProducts2 = category2 != null ? _productDAO.GetProductsByCategory(category2, 3) : new List<Product>(); // Take 3 products from the second category
+
+        //            recommendationList.AddRange(categoryProducts1);
+        //            recommendationList.AddRange(categoryProducts2);
+        //        }
+
+        //        // Ensure the list always returns at least 8 recommendations
+        //        if (recommendationList.Count < 8)
+        //        {
+        //            var remainingProducts = GetMostPurchasedProducts().Take(8 - recommendationList.Count).ToList();
+        //            recommendationList.AddRange(remainingProducts);
+        //        }
+
+        //        return recommendationList;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new Exception("Error while retrieving user recommendations.", ex);
+        //    }
+        //}
+
+        //// Get the user's most ordered category
+        //private string GetUserMostOrderedCategory(int userId)
+        //{
+        //    var orderHistory = _orderDAO.GetOrdersByUserId(userId);
+        //    var categoryCount = new Dictionary<string, int>();
+
+        //    foreach (var order in orderHistory)
+        //    {
+        //        foreach (var item in order.OrderItems)
+        //        {
+        //            // Check if the Product and Category are not null before accessing Category.Name
+        //            if (item.Product != null && item.Product.Category != null)
+        //            {
+        //                string category = item.Product.Category.Name;
+        //                if (!string.IsNullOrEmpty(category)) // Ensure the category is not empty
+        //                {
+        //                    if (categoryCount.ContainsKey(category))
+        //                    {
+        //                        categoryCount[category]++;
+        //                    }
+        //                    else
+        //                    {
+        //                        categoryCount[category] = 1;
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
+
+        //    // If no categories were found or counted, throw an exception or return a valid fallback category name
+        //    if (categoryCount.Count == 0)
+        //    {
+        //        throw new ArgumentException($"No categories found in orders for user {userId}", nameof(userId));
+        //    }
+
+        //    // Return the most ordered category, or use a default category if there's a problem
+        //    var mostOrderedCategory = categoryCount.OrderByDescending(x => x.Value).FirstOrDefault().Key;
+
+        //    if (string.IsNullOrEmpty(mostOrderedCategory))
+        //    {
+        //        // Handle edge case where the category is empty after counting
+        //        throw new ArgumentException($"Most ordered category is empty for user {userId}");
+        //    }
+
+        //    return mostOrderedCategory;
+        //}
 
 
 
-        // Get the user's most ordered and second most ordered categories
-        private Dictionary<string, int> GetUserTopCategories(int userId)
-        {
-            var orderHistory = _orderDAO.GetOrdersByUserId(userId);
-            var categoryCount = new Dictionary<string, int>();
+        //// Get the user's most ordered and second most ordered categories
+        //private Dictionary<string, int> GetUserTopCategories(int userId)
+        //{
+        //    var orderHistory = _orderDAO.GetOrdersByUserId(userId);
+        //    var categoryCount = new Dictionary<string, int>();
 
-            foreach (var order in orderHistory)
-            {
-                foreach (var item in order.OrderItems)
-                {
-                    // Check if the product has a category before accessing its Name
-                    if (item.Product.Category != null)
-                    {
-                        string category = item.Product.Category.Name;
-                        if (categoryCount.ContainsKey(category))
-                        {
-                            categoryCount[category]++;
-                        }
-                        else
-                        {
-                            categoryCount[category] = 1;
-                        }
-                    }
-                }
-            }
+        //    foreach (var order in orderHistory)
+        //    {
+        //        foreach (var item in order.OrderItems)
+        //        {
+        //            // Check if the product has a category before accessing its Name
+        //            if (item.Product.Category != null)
+        //            {
+        //                string category = item.Product.Category.Name;
+        //                if (categoryCount.ContainsKey(category))
+        //                {
+        //                    categoryCount[category]++;
+        //                }
+        //                else
+        //                {
+        //                    categoryCount[category] = 1;
+        //                }
+        //            }
+        //        }
+        //    }
 
-            // Sort categories by count in descending order and take the top 2
-            var topCategories = categoryCount.OrderByDescending(x => x.Value).Take(2).ToDictionary(x => x.Key, x => x.Value);
+        //    // Sort categories by count in descending order and take the top 2
+        //    var topCategories = categoryCount.OrderByDescending(x => x.Value).Take(2).ToDictionary(x => x.Key, x => x.Value);
 
-            return topCategories;
-        }
+        //    return topCategories;
+        // }
 
     }
 

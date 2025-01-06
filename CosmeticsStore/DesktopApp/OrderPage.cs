@@ -10,16 +10,22 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Manager.EmailStrategy;
 
 namespace DesktopApp
 {
     public partial class OrderPage : Form
     {
         private OrderManager orderManager;
+        private UserManager userManager; 
+        private IEmailStrategy emailStrategy;
+
         public OrderPage()
         {
             InitializeComponent();
             this.orderManager = new OrderManager(new OrderDAO());
+            this.userManager = new UserManager(new UserDAO()); 
+            this.emailStrategy = new OrderStatusUpdateStrategy();  
             LoadOrdersIntoGrid();
         }
 
@@ -47,10 +53,9 @@ namespace DesktopApp
             }
         }
 
-
         private void btnUpdateStatus_Click(object sender, EventArgs e)
         {
-            if (dataGridViewOrders.SelectedRows.Count == 0)
+           if (dataGridViewOrders.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Please select an order to update its status.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -74,10 +79,20 @@ namespace DesktopApp
                         _ => selectedOrder.Status
                     };
 
-                    // Call the manager to update the status
                     orderManager.UpdateOrderStatus(orderId, newStatus);
 
-                    MessageBox.Show($"Order #{orderId} status updated to {newStatus}.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    string userEmail = userManager.GetEmailByOrderId(orderId);
+
+                    if (!string.IsNullOrEmpty(userEmail))
+                    {
+                        emailStrategy.SendEmail(userEmail, $"Order #{orderId} Status Update", $"Your order status has been updated to {newStatus}");
+                        MessageBox.Show($"Order #{orderId} status updated to {newStatus}. Email has been sent to {userEmail}.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    else
+                    {
+                        MessageBox.Show($"No user found for order #{orderId}. Email not sent.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+
                     LoadOrdersIntoGrid();
                 }
             }
@@ -87,6 +102,7 @@ namespace DesktopApp
                     "Invalid Status", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+        
 
         private void btnCancelOrder_Click(object sender, EventArgs e)
         {

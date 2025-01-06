@@ -64,16 +64,11 @@
                 {
                     <div class="col-md-3 col-sm-6 mb-4">
                         <div class="card">
-                            <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)" class="card-img-top img-fluid rounded product-image" alt="@product.Name" />
+                            <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)" class="card-img-top img-fluid" alt="@product.Name" />
                             <div class="card-body">
                                 <h5 class="card-title">@product.Name</h5>
                                 <p class="card-text">Price: @product.Price</p>
-                                <div class="d-flex justify-content-center">
-                                    <a asp-page="/Product" asp-route-id="@product.Id" class="btn btn-change-info mr-3">View Details</a>
-                                    <a asp-page="/Cart" asp-route-id="@product.Id" class="ml-3">
-                                        <img src="~/images/cart-icon.png" alt="Add to cart" style="width: 28px; height: 28px; margin-left: 30px" />
-                                    </a>
-                                </div>
+                                <a asp-page="/Product" asp-route-id="@product.Id" class="btn btn-primary">View Details</a>
                             </div>
                         </div>
                     </div>
@@ -81,6 +76,7 @@
             </div>
         </section>
     }
+
 
     <section class="our-history mb-5">
         <h2 class="text-center">Our History</h2>

@@ -19,7 +19,7 @@ namespace DataAcceessLayer
                     {
                         command.Parameters.AddWithValue("@Email", email);
                         int count = (int)command.ExecuteScalar();
-                        return count > 0; 
+                        return count > 0;
                     }
                 }
             }
@@ -226,5 +226,40 @@ namespace DataAcceessLayer
 
             return user;
         }
+        public string GetEmailByOrderId(int orderId)
+        {
+            string email = null;
+            string query = @"
+            SELECT u.email
+            FROM [dbo].[User] u
+            INNER JOIN [dbo].[Order] o ON o.fk_user_id = u.id
+            WHERE o.id = @OrderId";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                email = reader["email"].ToString();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving user email for the given order ID.", ex);
+            }
+
+            return email;
+        }
     }
 }
+

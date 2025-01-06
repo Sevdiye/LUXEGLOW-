@@ -10,5 +10,6 @@ namespace DataAcceessLayer
         List<UserEntity> GetAllUsers();
         UserEntity GetUserByEmail(string email);
         UserEntity GetUserById(int id);
+        string GetEmailByOrderId(int orderId);
     }
 }

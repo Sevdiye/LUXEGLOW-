@@ -69,11 +69,13 @@ namespace Manager
         {
             return this.userDAO.GetUserById(id);
         }
-
-
         public UserEntity GetUserByEmail(string email)
         {
             return this.userDAO.GetUserByEmail(email);
+        }
+        public string GetEmailByOrderId(int orderId)
+        {
+            return this.userDAO.GetEmailByOrderId(orderId);
         }
     }
 
