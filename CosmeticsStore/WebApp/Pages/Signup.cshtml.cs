@@ -44,9 +44,18 @@ namespace WebApp.Pages
                     Registration.Address,
                     UserRole.Customer
                 );
-               
 
-                TempData["SuccessMessage"] = "Thank you for registering! Now you can log in.";
+                // Send confirmation email
+                var subject = "Welcome to LuxeGlow!";
+                var body = $@"
+            <p>Dear {Registration.FirstName},</p>
+            <p>Thank you for registering at LuxeGlow.</p>
+            <p>You can now log in and enjoy our services.</p>
+            <p>Best regards, <br/> LuxeGlow Team</p>";
+
+                emailStrategy.SendEmail(Registration.EmailAddress, subject, body);
+
+                TempData["SuccessMessage"] = "Thank you for registering! A confirmation email has been sent to your email address.";
             }
             catch (Exception ex)
             {
@@ -56,5 +65,6 @@ namespace WebApp.Pages
 
             return RedirectToPage("/Index");
         }
+
     }
 }

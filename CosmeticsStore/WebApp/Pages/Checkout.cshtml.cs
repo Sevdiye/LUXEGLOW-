@@ -1,9 +1,10 @@
-using Manager;
+using Manager.EmailStrategy; // Add this for accessing your Email Strategy
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authorization;
 using Entity;
 using System.Security.Claims;
+using Manager;
 
 namespace WebApp.Pages
 {
@@ -13,15 +14,17 @@ namespace WebApp.Pages
         private readonly ILogger<CheckoutModel> logger;
         private readonly OrderManager orderManager;
         private readonly UserManager userManager;
+        private readonly IEmailStrategy emailStrategy;  // Inject IEmailStrategy
 
         public string UserAddress { get; private set; }
         public Order Cart { get; private set; }
 
-        public CheckoutModel(ILogger<CheckoutModel> logger, OrderManager orderManager, UserManager userManager)
+        public CheckoutModel(ILogger<CheckoutModel> logger, OrderManager orderManager, UserManager userManager, IEmailStrategy emailStrategy)
         {
             this.logger = logger;
             this.orderManager = orderManager;
             this.userManager = userManager;
+            this.emailStrategy = emailStrategy;  
         }
 
         public IActionResult OnGet()
@@ -61,16 +64,26 @@ namespace WebApp.Pages
                     return RedirectToPage("/Cart");
                 }
 
+                // Update product quantities
                 foreach (var item in Cart.OrderItems)
                 {
                     orderManager.UpdateProductQuantity(item.Product.Id, item.Quantity);
                 }
+
                 var currentDate = DateTime.Now;
-            
                 orderManager.UpdateOrderAddress(Cart.Id, address);
                 orderManager.SetOrderDate(Cart.Id, currentDate);
-               
                 orderManager.UpdateOrderStatus(Cart.Id, OrderStatus.Pending);
+
+                var user = userManager.GetUserById(userId);
+                var subject = "Order Confirmation";
+                var body = $"Dear {user.FirstName},<br><br>Your order has been successfully placed!<br><br>" +
+                           $"<strong>Total Amount:</strong> ˆ{Cart.TotalAmount}<br>" +
+                           $"<strong>Shipping Address:</strong> {address}<br>" +
+                           $"<strong>Order Date:</strong> {currentDate.ToString("yyyy-MM-dd")}<br><br>" + 
+                           "Thank you for shopping with us!";
+
+                emailStrategy.SendEmail(user.Email, subject, body);  // Send confirmation email
 
                 TempData["SuccessMessage"] = "Your order has been placed successfully!";
                 return RedirectToPage("/Index");

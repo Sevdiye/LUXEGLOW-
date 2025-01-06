@@ -793,7 +793,7 @@ namespace DataAcceessLayer
                                 string productCategory = reader.GetString(4); // category name
                                 int productQuantity = reader.GetInt32(5);
                                 string productType = reader.IsDBNull(6) ? null : reader.GetString(6);
-                                byte[] productImage = reader["image"] as byte[]; // Handle potential null values for image
+                                byte[] productImage = reader["image"] as byte[]; 
 
                                 // Create a Category object
                                 Category category = new Category(0, productCategory, ""); // Assuming 'type' can be empty or modify as needed

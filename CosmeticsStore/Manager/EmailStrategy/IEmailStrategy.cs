@@ -9,6 +9,6 @@ namespace Manager.EmailStrategy
 {
     public interface IEmailStrategy
     {
-        void SendEmail(UserEntity user, string information);
+        void SendEmail(string to, string subject, string body);
     }
 }
