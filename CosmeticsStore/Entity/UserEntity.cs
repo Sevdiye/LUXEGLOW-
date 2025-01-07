@@ -77,5 +77,21 @@ namespace Entity
         {
             return HashPassword(inputPass, this.PasswordSalt) == this.Password;
         }
+        public UserEntity Update(string firstName = null, string lastName = null, string phoneNumber = null,
+                                 string email = null, string password = null, byte[] passwordSalt = null,
+                                 string address = null, UserRole? userRole = null)
+        {
+            return new UserEntity(
+                this.Id,
+                firstName ?? this.FirstName,
+                lastName ?? this.LastName,
+                phoneNumber ?? this.PhoneNumber,
+                email ?? this.Email,
+                password ?? this.Password,
+                passwordSalt ?? this.PasswordSalt,
+                address ?? this.Address,
+                userRole ?? this.UserRole
+            );
+        }
     }
 }

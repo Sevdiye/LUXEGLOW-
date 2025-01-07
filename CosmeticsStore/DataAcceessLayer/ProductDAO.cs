@@ -409,10 +409,8 @@ namespace DataAcceessLayer
                                 string type = reader.GetString(6);
                                 byte[] image = (byte[])reader["Image"];
 
-                                // Retrieve the category object
                                 Category category = new CategoryDAO().GetCategoryById(categoryId);
 
-                                // Determine if the product is Makeup or Skincare and get the corresponding details
                                 if (type == "Makeup")
                                 {
                                     Makeup makeup = GetMakeupById(id, name, price, description, category, quantity, image);

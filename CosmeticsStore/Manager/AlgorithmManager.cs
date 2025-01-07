@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using DataAcceessLayer;
 using Entity;
 
@@ -16,29 +17,30 @@ namespace Manager
             _productDAO = productDAO;
         }
 
-        // Get the 8 most sold products overall
+  
         public List<Product> GetMostPurchasedProducts()
         {
             try
             {
-                return _productDAO.GetMostSoldProducts(); 
+                return _productDAO.GetMostSoldProducts();
             }
             catch (Exception ex)
             {
                 throw new Exception("Error while retrieving most purchased products.", ex);
             }
         }
+
         public List<Product> GetRecommendedProducts(int userId)
         {
-            var recommendedProducts = new List<Product>();
+            List<Product> recommendedProducts = new List<Product>();
 
             try
             {
-                // Get the user's order count (total number of orders)
-                var orderCount = _orderDAO.GetOrderCountByUserId(userId); // Assume you have a method to fetch the total number of orders by the user.
+                // Get the user's order count 
+                int orderCount = _orderDAO.GetOrderCountByUserId(userId); 
 
                 // Get category purchase counts for the user
-                var categoryCounts = _productDAO.GetCategoryPurchaseCountByUserId(userId);
+                Dictionary<int, int> categoryCounts = _productDAO.GetCategoryPurchaseCountByUserId(userId);
 
                 if (categoryCounts.Count == 0)
                 {
@@ -47,17 +49,17 @@ namespace Manager
                 }
 
                 // Sort categories by purchase count
-                var sortedCategories = categoryCounts.OrderByDescending(c => c.Value).ToList();
+                List<KeyValuePair<int, int>> sortedCategories = categoryCounts.OrderByDescending(c => c.Value).ToList();
 
                 // Fetch products from the most-ordered category
-                var mostOrderedCategoryId = sortedCategories[0].Key;
-                var mostOrderedProducts = _productDAO.GetProductsByCategory(mostOrderedCategoryId, 5);
+                int mostOrderedCategoryId = sortedCategories[0].Key;
+                List<Product> mostOrderedProducts = _productDAO.GetProductsByCategory(mostOrderedCategoryId, 5);
                 recommendedProducts.AddRange(mostOrderedProducts);
 
                 if (orderCount < 3)
                 {
                     // If less than 3 orders, fetch the most popular products
-                    var popularProducts = _productDAO.GetMostSoldProducts().Take(3);
+                    IEnumerable<Product> popularProducts = _productDAO.GetMostSoldProducts().Take(3);
                     recommendedProducts.AddRange(popularProducts);
                 }
                 else
@@ -65,8 +67,8 @@ namespace Manager
                     if (categoryCounts.Count > 1 && sortedCategories.Count > 1)
                     {
                         // Fetch products from the second most-ordered category
-                        var secondMostOrderedCategoryId = sortedCategories[1].Key;
-                        var secondOrderedProducts = _productDAO.GetProductsByCategory(secondMostOrderedCategoryId, 3);
+                        int secondMostOrderedCategoryId = sortedCategories[1].Key;
+                        List<Product> secondOrderedProducts = _productDAO.GetProductsByCategory(secondMostOrderedCategoryId, 3);
                         recommendedProducts.AddRange(secondOrderedProducts);
                     }
                 }
@@ -78,6 +80,8 @@ namespace Manager
 
             return recommendedProducts;
         }
+    }
+}
 
 
         //// Get personalized product recommendations for a user
@@ -221,8 +225,4 @@ namespace Manager
 
         //    return topCategories;
         // }
-
-    }
-
-}
 

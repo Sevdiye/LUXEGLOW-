@@ -34,8 +34,8 @@
                     <div class="card-body">
                         <h5 class="card-title">@product.Name</h5>
                         <p class="card-text">€@product.Price</p>
-                        <div class="d-flex justify-content-center">
-                            <a asp-page="/Product" asp-route-id="@product.Id" class="btn btn-change-info mr-3">View Details</a>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a asp-page="/Product" asp-route-id="@product.Id" class="btn btn-change-info">View Details</a>
 
                             @if (product.Quantity > 0)
                             {

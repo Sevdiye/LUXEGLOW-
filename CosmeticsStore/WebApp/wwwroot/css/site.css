@@ -41,8 +41,7 @@ body {
         display: flex;
         justify-content: center;
         text-align: center;
-        margin-left: auto;
-        margin-right: auto;
+        margin-right: 100px;
     }
 
         .top-bar .search-bar input {
@@ -51,6 +50,7 @@ body {
             border-radius: 20px;
             border: 1px solid #ccc;
             font-size: 17px;
+            margin-left: 250px;
         }
 
     .top-bar .search-btn {
@@ -61,6 +61,7 @@ body {
         border: none;
         border-radius: 5px;
         font-size: 17px;
+        margin-right: 280px;
     }
 
 
@@ -359,11 +360,12 @@ section {
 .btn-change-info {
     background-color: #f181a3;
     color: white;
-    padding: 12px 24px;
+    padding: 12px 14px;
     border-radius: 5px;
     text-decoration: none;
     font-size: 16px;
     transition: background-color 0.3s ease;
+ 
 }
 
 /* Custom navbar */
@@ -425,7 +427,7 @@ section {
 /* Consistent image box styling */
 .image-box {
     width: 100%;
-    height: 450px; /* Increased height to make the image boxes longer */
+    height: 550px; 
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -433,19 +435,15 @@ section {
 }
 
     .image-box img {
-        width: 100%; /* Keep the width 100% */
-        height: 100%; /* Make the height fill the container */
-        object-fit: cover; /* Ensures the image covers the area without distortion */
+        width: 100%; 
+        height: 100%; 
+        object-fit: cover; 
     }
-
-    
 
 .product-image {
     max-width: 500px; 
-   /* max-height: 1000px;*/
     padding-left: 0px;
 }
-/* Placeholder for products without images */
 
 
 .edit-profile-section {
@@ -576,15 +574,15 @@ section {
 .card {
     display: flex;
     flex-direction: column;
-    height: 100%; /* Makes all cards stretch to fill the height of their container */
+    height: 100%; 
 }
 
 /* Ensures the card content inside takes up all available space */
 .card-body {
-    flex-grow: 1; /* Ensures the body grows to fill the available space */
+    flex-grow: 1; 
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* Keeps content spaced evenly */
+    justify-content: space-between; 
 }
 
 /* Optional: to make cards a consistent size even if content varies */
@@ -600,17 +598,146 @@ section {
     white-space: nowrap;
 }
 
-/* Optional: For maintaining equal heights between sections */
+/* Adjust the grid layout for 4 products per row */
 .most-popular-products .row,
 .recommended-products .row {
-    gap: 15px; /* Controls spacing between columns */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Adjust spacing between products */
 }
 
 .most-popular-products .col-md-3,
 .recommended-products .col-md-3 {
+    flex: 1 1 22%; /* Adjust width to 22% to fit 4 items per row */
+    max-width: 22%; /* Ensure max-width is also 22% */
+    margin-bottom: 20px;
+}
+
+
+/* CSS for product details page */
+
+/* Product detail container */
+
+.product-detail-container {
     display: flex;
-    justify-content: stretch; /* Ensure the columns stretch */
+    flex-wrap: wrap;
+    gap: 150px;
+    justify-content: flex-start;
+    align-items: flex-start; 
+}
+
+/* Image box styling */
+.product-image-box {
+    flex: 1;
+    text-align: center; 
+    max-width: 600px; 
+    max-height: 900px; 
+    overflow: hidden; 
+    padding-right: 100px; 
+}
+
+/* Image styling */
+.product-detail-image {
+    width: 100%;
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 10px; 
+    
+}
+
+/* Product info styling */
+.product-detail-container h5 {
+    font-size: 1.2rem;
+    color: #495057;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.product-detail-container p {
+    font-size: 1rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+
+spacing-between-buttons {
+    gap: 20px; 
+    display: flex; 
+    align-items: center;
 }
 
 
 
+.card-body .d-flex {
+   
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+}
+
+.btn-custom {
+    background-color: #663a4e; 
+    color: white;
+
+}
+
+
+/* Styling for the review section */
+.review-form {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+    .review-form h6 {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .review-form label {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .review-form .form-group {
+        margin-bottom: 15px;
+    }
+
+        .review-form .form-group select,
+        .review-form .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+            .review-form .form-group select:focus,
+            .review-form .form-group textarea:focus {
+                border-color: #007bff;
+                box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            }
+
+    .review-form button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+
+        .review-form button:hover {
+            background-color: #0056b3;
+        }
+
+        .review-form button:focus {
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }

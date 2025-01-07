@@ -252,7 +252,7 @@ namespace DataAcceessLayer
 
                                 var product = new Product(
                                     reader.GetInt32(7),
-                                    reader.GetString(8),  // name
+                                    reader.GetString(8),  
                                     0,
                                     null,
                                     null,

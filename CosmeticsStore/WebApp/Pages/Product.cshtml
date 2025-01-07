@@ -7,61 +7,61 @@
 <div class="contact-container my-5">
     <h1 class="text-center">@Model.Product.Name</h1>
 
-    <div class="container mt-4">
-        <div class="row">
-            <div class="image-box">
-                <img src="data:image/png;base64,@Convert.ToBase64String(Model.Product.Image)" class="rounded product-image" alt="@Model.Product.Name" />
-            </div>
+    <div class="product-detail-container">
+        <div class="product-image-box">
+            <img src="data:image/png;base64,@Convert.ToBase64String(Model.Product.Image)"
+                 class="rounded product-image"
+                 alt="@Model.Product.Name" />
+        </div>
 
-            <div class="col-md-6">
-                <h5><strong>Description:</strong></h5>
-                <p>@Model.Product.Description</p>
+        <div class="product-info-box">
+            <h5><strong>Description:</strong></h5>
+            <p>@Model.Product.Description</p>
 
-                <h5><strong>Category:</strong></h5>
-                <p>@Model.Product.Category.Name</p>
+            <h5><strong>Category:</strong></h5>
+            <p>@Model.Product.Category.Name</p>
 
-                <h5><strong>Price:</strong></h5>
-                <p>€@Model.Product.Price</p>
+            <h5><strong>Price:</strong></h5>
+            <p>€@Model.Product.Price</p>
 
-                <h5><strong>Available Quantity:</strong></h5>
-                <p>@Model.Product.Quantity</p>
+            <h5><strong>Available Quantity:</strong></h5>
+            <p>@Model.Product.Quantity</p>
 
-                @if (Model.Product.Type == "Makeup")
-                {
-                    var makeup = (Entity.Makeup)Model.Product;
-                    <h5><strong>Color:</strong></h5>
-                    <p>@makeup.Color</p>
-                    <h5><strong>Finish Type:</strong></h5>
-                    <p>@makeup.FinishType</p>
-                    <h5><strong>Coverage:</strong></h5>
-                    <p>@makeup.Coverage</p>
-                }
-                else if (Model.Product.Type == "Skincare")
-                {
-                    var skincare = (Entity.Skincare)Model.Product;
-                    <h5><strong>Skin Type:</strong></h5>
-                    <p>@skincare.SkinType</p>
-                    <h5><strong>How to Use:</strong></h5>
-                    <p>@skincare.HowToUse</p>
-                }
+            @if (Model.Product.Type == "Makeup")
+            {
+                var makeup = (Entity.Makeup)Model.Product;
+                <h5><strong>Color:</strong></h5>
+                <p>@makeup.Color</p>
+                <h5><strong>Finish Type:</strong></h5>
+                <p>@makeup.FinishType</p>
+                <h5><strong>Coverage:</strong></h5>
+                <p>@makeup.Coverage</p>
+            }
+            else if (Model.Product.Type == "Skincare")
+            {
+                var skincare = (Entity.Skincare)Model.Product;
+                <h5><strong>Skin Type:</strong></h5>
+                <p>@skincare.SkinType</p>
+                <h5><strong>How to Use:</strong></h5>
+                <p>@skincare.HowToUse</p>
+            }
 
-                @if (Model.Product.Quantity > 0)
-                {
-                    <form method="post" asp-page-handler="Cart">
-                        <input type="hidden" name="id" value="@Model.Product.Id" />
-                        <h5><strong>Quantity:</strong></h5>
-                        <input type="number" name="quantity" min="1" max="@Model.Product.Quantity" value="1" class="form-control mb-3" />
-            
-                        <button type="submit" class="btn btn-change-info mr-3">Add to Cart</button>
-                    </form>
-                }
-                else
-                {
-                    <div class="alert alert-warning mt-3" role="alert">
-                        Product not in stock.
-                    </div>
-                }
-            </div>
+            @if (Model.Product.Quantity > 0)
+            {
+                <form method="post" asp-page-handler="Cart">
+                    <input type="hidden" name="id" value="@Model.Product.Id" />
+                    <h5><strong>Quantity:</strong></h5>
+                    <input type="number" name="quantity" min="1" max="@Model.Product.Quantity" value="1" class="form-control mb-3" />
+
+                    <button type="submit" class="btn btn-change-info mr-3">Add to Cart</button>
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-warning mt-3" role="alert">
+                    Product not in stock.
+                </div>
+            }
         </div>
     </div>
 </div>
