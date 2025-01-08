@@ -175,16 +175,12 @@ namespace DataAcceessLayer
                             {
                                 int orderId = reader.GetInt32(0);
 
-                                // Safely handle potential NULL values for order_date
                                 DateTime orderDate = reader.IsDBNull(1) ? default(DateTime) : reader.GetDateTime(1);
 
-                                // Safely handle potential NULL values for total_price
                                 decimal totalAmount = reader.IsDBNull(2) ? 0.0m : reader.GetDecimal(2);
 
-                                // Get the items associated with this order
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);
 
-                                // Return the Order object with the retrieved data
                                 return new Order(orderId, null, orderDate, totalAmount, OrderStatus.Cart, null, items);
                             }
                         }
@@ -198,8 +194,6 @@ namespace DataAcceessLayer
 
             return null;
         }
-
-
 
         public List<OrderItem> GetOrderItemsByOrderId(int orderId)
         {
@@ -439,7 +433,7 @@ namespace DataAcceessLayer
                 throw new Exception("Error while retrieving order by ID.", ex);
             }
 
-            return null; // Return null if the order was not found
+            return null;
         }
 
 

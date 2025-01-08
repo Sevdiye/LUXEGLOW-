@@ -100,7 +100,6 @@ namespace DataAcceessLayer
         {
             try
             {
-                // Remove the category from the query since you're not updating it
                 string query = "UPDATE Product SET Name = @Name, Price = @Price, Description = @Description, Quantity = @Quantity, Type = @Type, Image = @Image WHERE Id = @Id";
 
                 using (SqlConnection connection = GetConnection())
@@ -108,7 +107,6 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Add parameters, excluding CategoryId
                         command.Parameters.AddWithValue("@Id", product.Id);
                         command.Parameters.AddWithValue("@Name", product.Name);
                         command.Parameters.AddWithValue("@Price", product.Price);
@@ -121,7 +119,7 @@ namespace DataAcceessLayer
                     }
                 }
 
-                // Update specific product details based on its type (Makeup or Skincare)
+                // Update specific product type details
                 if (product is Makeup makeup)
                 {
                     UpdateMakeupProduct(makeup);
@@ -137,8 +135,6 @@ namespace DataAcceessLayer
             }
         }
 
-
-
         private void UpdateMakeupProduct(Makeup makeup)
         {
             try
@@ -147,6 +143,7 @@ namespace DataAcceessLayer
 
                 using (SqlConnection connection = GetConnection())
                 {
+                    connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@ProductId", makeup.Id);
@@ -171,6 +168,7 @@ namespace DataAcceessLayer
 
                 using (SqlConnection connection = GetConnection())
                 {
+                    connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@ProductId", skincare.Id);

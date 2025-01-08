@@ -18,7 +18,6 @@ namespace DesktopApp.CRUDPages
     {
         private ProductManager productManager;
         private CategoryManager categoryManager;
-        //private string productImagePath;
         private byte[] productImageBytes;
 
         public AddProduct(ProductManager productManager, CategoryManager categoryManager)

@@ -329,24 +329,22 @@ namespace DesktopApp.CRUDPages
         {
             try
             {
-                if (string.IsNullOrEmpty(txtProductName.Text) || string.IsNullOrEmpty(txtPrice.Text) || string.IsNullOrEmpty(txtDescription.Text))
+                if (string.IsNullOrWhiteSpace(txtProductName.Text) ||
+                    string.IsNullOrWhiteSpace(txtPrice.Text) ||
+                    string.IsNullOrWhiteSpace(txtDescription.Text))
                 {
-                    MessageBox.Show("Please fill in all the required fields.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Please fill in all required fields.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                decimal price;
-                if (!decimal.TryParse(txtPrice.Text, out price))
+                if (!decimal.TryParse(txtPrice.Text, out decimal price))
                 {
-                    MessageBox.Show("Invalid price format.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Invalid price format.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-
-                int quantity = (int)numericUpDownQuantity.Value;
 
                 Product updatedProduct;
 
-                // Depending on the type of product (Makeup or Skincare)
                 if (selectedProduct is Makeup makeupProduct)
                 {
                     updatedProduct = new Makeup(
@@ -354,50 +352,42 @@ namespace DesktopApp.CRUDPages
                         txtProductName.Text,
                         price,
                         txtDescription.Text,
-                        makeupProduct.Category,  // Keep the existing Category (no changes)
-                        quantity,
+                        makeupProduct.Category,
+                        (int)numericUpDownQuantity.Value,
                         "Makeup",
                         txtColor.Text,
                         (FinishType)comboBoxFinishType.SelectedItem,
                         (Coverage)comboBoxCoverage.SelectedItem,
-                        productImageBytes
-                     );
-
+                        productImageBytes ?? selectedProduct.Image
+                    );
                 }
                 else if (selectedProduct is Skincare skincareProduct)
                 {
                     updatedProduct = new Skincare(
-             skincareProduct.Id,
-             txtProductName.Text,
-             price,
-             txtDescription.Text,
-             skincareProduct.Category,  // Keep the existing Category (no changes)
-             quantity,
-             "Skincare",
-             (SkinType)comboBoxSkinType.SelectedItem,
-             txtHowToUse.Text,
-             productImageBytes
-         );
+                        skincareProduct.Id,
+                        txtProductName.Text,
+                        price,
+                        txtDescription.Text,
+                        skincareProduct.Category,
+                        (int)numericUpDownQuantity.Value,
+                        "Skincare",
+                        (SkinType)comboBoxSkinType.SelectedItem,
+                        txtHowToUse.Text,
+                        productImageBytes ?? selectedProduct.Image
+                    );
                 }
                 else
                 {
-                    MessageBox.Show("Unknown product type.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Unsupported product type.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                // Add Debugging: Ensure this line is being called
-                MessageBox.Show("Saving product...");
-
-                // Update the product
                 productManager.UpdateProduct(updatedProduct);
-
-                // Add Debugging: Check if this line is reached
                 MessageBox.Show("Product updated successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                // Add Debugging: Check where the exception is occurring
-                MessageBox.Show($"An error occurred while saving the product: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

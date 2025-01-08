@@ -57,23 +57,37 @@ namespace DataAcceessLayer
 
         public void DeleteCategory(int categoryId)
         {
-            string query = "UPDATE Category SET IsActive = 0 WHERE Id = @Id";
+            string checkQuery = "SELECT COUNT(*) FROM Product WHERE fk_category_id = @CategoryId";
 
             try
             {
                 using (SqlConnection connection = GetConnection())
                 {
                     connection.Open();
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    using (SqlCommand checkCommand = new SqlCommand(checkQuery, connection))
                     {
-                        command.Parameters.AddWithValue("@Id", categoryId);
-                        command.ExecuteNonQuery();
+                        checkCommand.Parameters.AddWithValue("@CategoryId", categoryId);
+
+                        int productCount = (int)checkCommand.ExecuteScalar();
+
+                        if (productCount > 0)
+                        {
+                            throw new Exception("Cannot delete category because it is associated with products.");
+                        }
+
+                        string query = "UPDATE Category SET IsActive = 0 WHERE Id = @Id";
+
+                        using (SqlCommand command = new SqlCommand(query, connection))
+                        {
+                            command.Parameters.AddWithValue("@Id", categoryId);
+                            command.ExecuteNonQuery();
+                        }
                     }
                 }
             }
             catch (SqlException ex)
             {
-                throw new Exception("Error while deactivating the category in the database.", ex);
+                throw new Exception("Error while checking or deactivating the category in the database.", ex);
             }
         }
 

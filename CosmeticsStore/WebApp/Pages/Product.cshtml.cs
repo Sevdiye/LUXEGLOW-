@@ -43,7 +43,7 @@ namespace WebApp.Pages
                 return RedirectToPage("/Error");
             }
 
-            // Get reviews for the product
+          
             Reviews = reviewManager.GetReviewsByProduct(id);
 
             return Page();

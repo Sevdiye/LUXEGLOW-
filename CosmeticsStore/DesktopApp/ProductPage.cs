@@ -209,17 +209,13 @@ namespace DesktopApp
         {
             if (dataGridViewProducts.SelectedRows.Count > 0)
             {
-                // Get the selected product
                 var selectedRow = dataGridViewProducts.SelectedRows[0];
                 var selectedProduct = (Product)selectedRow.DataBoundItem;
 
-                // Open a new instance of the UpdateProduct form
                 using (CRUDPages.UpdateProduct updateProductForm = new CRUDPages.UpdateProduct(selectedProduct, productManager))
                 {
-                    // Show the form modally to edit the product
                     if (updateProductForm.ShowDialog() == DialogResult.OK)
                     {
-                        // Reload grids to reflect any changes made
                         LoadIntoGrid();
                         LoadIntoGridSkincare();
                         LoadIntoGridMakeup();
