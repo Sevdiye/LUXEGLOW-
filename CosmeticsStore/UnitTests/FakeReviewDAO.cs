@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using DataAcceessLayer;
 using Entity;
 
 namespace UnitTests
 {
-    public class FakeReviewDAO
+    public class FakeReviewDAO :IReviewDAO
     {
         private readonly List<Review> _reviews;
         private readonly List<UserEntity> _users;
@@ -14,11 +15,10 @@ namespace UnitTests
 
         public FakeReviewDAO()
         {
-            // Mock data for users, products, and orders
             _users = new List<UserEntity>
             {
-                new UserEntity(1, "John", "Doe", "123456789", "john.doe@example.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer),
-                new UserEntity(2, "Jane", "Smith", "987654321", "jane.smith@example.com", "hashedPass", new byte[32], "456 Main St", UserRole.Customer)
+                new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer),
+                new UserEntity(2, "Jane", "Smith", "987654321", "jane.smith@outlook.com", "hashedPass", new byte[32], "456 Main St", UserRole.Customer)
             };
 
             _products = new List<Product>

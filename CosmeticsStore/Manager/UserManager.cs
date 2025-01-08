@@ -77,7 +77,6 @@ namespace Manager
         {
             return this.userDAO.GetEmailByOrderId(orderId);
         }
+
     }
-
-
 }

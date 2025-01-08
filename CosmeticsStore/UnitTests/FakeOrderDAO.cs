@@ -18,7 +18,6 @@ namespace UnitTests
             orderItems = new List<OrderItem>();
         }
 
-        // Simulating CreateCart method
         public Order CreateCart(int userId)
         {
             var order = new Order(1, null, DateTime.Now, 0, OrderStatus.Cart, null, new List<OrderItem>());

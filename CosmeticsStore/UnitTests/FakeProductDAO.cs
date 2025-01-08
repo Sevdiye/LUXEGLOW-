@@ -1,9 +1,10 @@
-﻿using Entity;
+﻿using DataAcceessLayer;
+using Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-public class FakeProductDAO
+public class FakeProductDAO :IProductDAO
 {
     private readonly List<Product> _products;
     private readonly List<Category> _categories;
@@ -46,7 +47,7 @@ public class FakeProductDAO
             new Order(2, new UserEntity(2, "Jane", "Smith", "987654321", "jane.smith@example.com", "hashedPass", new byte[32], "456 Elm St", UserRole.Customer), DateTime.Now, 150m, OrderStatus.Delivered, "456 Elm St", new List<OrderItem>
             {
                 new OrderItem(new Order(2, new UserEntity(2, "Jane", "Smith", "987654321", "jane.smith@example.com", "hashedPass", new byte[32], "456 Elm St", UserRole.Customer), DateTime.Now, 150m, OrderStatus.Delivered, "456 Elm St", new List<OrderItem>()), _products[2], 10)
-            }),
+            })
 
         };
     }
@@ -196,41 +197,3 @@ public class FakeProductDAO
         };
     }
 }
-//// Dictionary to track the total quantity sold for each product
-//var productSales = new Dictionary<int, int>();
-
-//// Iterate through orders and order items to aggregate sales
-//foreach (var order in _orders)
-//{
-//    foreach (var orderItem in order.OrderItems)
-//    {
-//        var productId = orderItem.Product.Id;
-//        var quantity = orderItem.Quantity;
-
-//        // Update the total quantity sold for the product
-//        if (productSales.ContainsKey(productId))
-//        {
-//            productSales[productId] += quantity;
-//        }
-//        else
-//        {
-//            productSales[productId] = quantity;
-//        }
-//    }
-//}
-
-//// Sort products by total quantity sold in descending order
-//var mostSoldProductIds = productSales
-//    .OrderByDescending(kv => kv.Value) // Sort by quantity sold
-//    .Take(8) // Take the top 8 products
-//    .Select(kv => kv.Key) // Get the product IDs
-//    .ToList();
-
-//// Retrieve the corresponding product objects from the _products list
-//var mostSoldProducts = _products
-//    .Where(p => mostSoldProductIds.Contains(p.Id))
-//    .OrderByDescending(p => productSales[p.Id]) // Ensure correct order based on sales
-//    .ToList();
-
-//return mostSoldProducts;
-//    }
