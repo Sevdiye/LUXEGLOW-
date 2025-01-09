@@ -87,10 +87,18 @@ namespace DesktopApp.CRUDPages
 
             try
             {
+                // Check if the updated category name already exists (excluding the current category being updated)
+                bool categoryExists = categoryManager.GetAllCategories()
+                                                      .Any(c => c.Name.Equals(newCategoryName, StringComparison.OrdinalIgnoreCase) && c.Id != categoryId);
 
+                if (categoryExists)
+                {
+                    MessageBox.Show("A category with this name already exists. Please choose a different name.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // Proceed with updating the category
                 Category updatedCategory = new Category(categoryId, newCategoryName, newCategoryType);
-
-
                 categoryManager.UpdateCategory(updatedCategory);
 
                 MessageBox.Show("Category updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -103,6 +111,7 @@ namespace DesktopApp.CRUDPages
             {
                 MessageBox.Show("An error occurred while updating the category: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
         }
 
         private void btnClosePage_Click(object sender, EventArgs e)

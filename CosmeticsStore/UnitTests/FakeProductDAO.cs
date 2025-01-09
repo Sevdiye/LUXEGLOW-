@@ -12,7 +12,6 @@ public class FakeProductDAO :IProductDAO
 
     public FakeProductDAO()
     {
-        // Mock data for categories
         _categories = new List<Category>
         {
             new Category(1, "Lipstick", "Makeup"),
@@ -36,7 +35,6 @@ public class FakeProductDAO :IProductDAO
 
         };
 
-        // Mock data for orders and order items
         _orders = new List<Order>
         {
             new Order(1, new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer), DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>
@@ -58,7 +56,7 @@ public class FakeProductDAO :IProductDAO
 
     public void DeleteProduct(int productId)
     {
-        var product = _products.FirstOrDefault(p => p.Id == productId);
+        Product product = _products.FirstOrDefault(p => p.Id == productId);
         if (product != null)
         {
             _products.Remove(product);
@@ -81,9 +79,8 @@ public class FakeProductDAO :IProductDAO
 
     public List<Makeup> GetAllMakeupProducts(int pageNumber, int pageSize, string sortBy)
     {
-        var makeupProducts = _products.OfType<Makeup>();
+        IEnumerable<Makeup> makeupProducts = _products.OfType<Makeup>();
 
-        // Apply sorting and pagination
         return ApplySorting(makeupProducts, sortBy)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
@@ -93,9 +90,8 @@ public class FakeProductDAO :IProductDAO
 
     public List<Skincare> GetAllSkincareProducts(int pageNumber, int pageSize, string sortBy)
     {
-        var skincareProducts = _products.OfType<Skincare>();
+        IEnumerable<Skincare> skincareProducts = _products.OfType<Skincare>();
 
-        // Apply sorting and pagination
         return ApplySorting(skincareProducts, sortBy)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
@@ -110,15 +106,13 @@ public class FakeProductDAO :IProductDAO
 
     public void UpdateProduct(Product product)
     {
-        var existingProduct = _products.FirstOrDefault(p => p.Id == product.Id);
+        Product existingProduct = _products.FirstOrDefault(p => p.Id == product.Id);
         if (existingProduct != null)
         {
-            var index = _products.IndexOf(existingProduct);
+            int index = _products.IndexOf(existingProduct);
             _products[index] = product;
         }
     }
-
-    // Statistics and Filtering
     public int GetTotalMakeupProductsCount()
     {
         return _products.Count(p => p is Makeup);
@@ -136,10 +130,9 @@ public class FakeProductDAO :IProductDAO
 
     public List<Product> GetMostSoldProducts()
     {
-        // Create a dictionary to store productId and total sold quantity
+        //dictionary to store product id and total sold quantity
         Dictionary<int, int> productSales = new Dictionary<int, int>();
 
-        // Aggregate sales quantities from OrderItems
         foreach (var order in _orders)
         {
             foreach (var orderItem in order.OrderItems)
@@ -155,16 +148,14 @@ public class FakeProductDAO :IProductDAO
             }
         }
 
-     
-        var mostSoldProducts = productSales
+        List<Product> mostSoldProducts = productSales
             .OrderByDescending(kvp => kvp.Value)
-            .Take(8) // 
+            .Take(8)  
             .Select(kvp => _products.First(p => p.Id == kvp.Key)) 
             .ToList();
 
         return mostSoldProducts;
     }
-
 
     public List<Product> GetProductsByCategory(int categoryId, int limit)
     {
@@ -174,7 +165,6 @@ public class FakeProductDAO :IProductDAO
             .ToList();
     }
 
-    // Helper function for sorting
     private IEnumerable<Product> ApplySorting(IEnumerable<Product> products, string sortBy)
     {
         return sortBy switch

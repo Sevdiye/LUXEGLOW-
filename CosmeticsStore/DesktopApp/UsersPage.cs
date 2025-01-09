@@ -22,12 +22,28 @@ namespace DesktopApp
             InitializeComponent();
             this.userManager = new UserManager(new UserDAO());
             LoadIntoGrid();
+            InitializeUserRoleCheckBox();
+            InitializeSorting();
+        }
+        private void InitializeSorting()
+        {
+            cbSort.SelectedIndex = 0;
+        }
+        private void InitializeUserRoleCheckBox()
+        {
+            if (checkedListBoxUserRole.Items.Count == 0)
+            {
+                foreach (var role in Enum.GetValues(typeof(UserRole)))
+                {
+                    checkedListBoxUserRole.Items.Add(role.ToString(), true);
+                }
+            }
         }
         private void LoadIntoGrid()
         {
             try
             {
-                var users = userManager.GetAllUsers();
+                List<UserEntity> users = userManager.GetAllUsers();
                 BindUsersToGrid(users);
             }
             catch (Exception ex)
@@ -44,23 +60,21 @@ namespace DesktopApp
 
                 dataGridView1.Columns["Password"].Visible = false;
                 dataGridView1.Columns["PasswordSalt"].Visible = false;
+
+                dataGridView1.Columns["Id"].HeaderText = "Id";
+                dataGridView1.Columns["FirstName"].HeaderText = "First Name";
+                dataGridView1.Columns["LastName"].HeaderText = "Last Name";
+                dataGridView1.Columns["PhoneNumber"].HeaderText = "Phone";
+                dataGridView1.Columns["Email"].HeaderText = "Email";
+                dataGridView1.Columns["Address"].HeaderText = "Address";
+                dataGridView1.Columns["UserRole"].HeaderText = "User Role";
             }
             else
             {
                 MessageBox.Show("No users found.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
-        private void UsersPage_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
+       
         private void btnSearch_Click(object sender, EventArgs e)
         {
             string searchTerm = txtSearch.Text.Trim();
@@ -78,7 +92,7 @@ namespace DesktopApp
         {
             try
             {
-                var allUsers = userManager.GetAllUsers();
+                List<UserEntity> allUsers = userManager.GetAllUsers();
 
                 var filteredUsers = allUsers
                     .Where(u => u.FirstName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
@@ -88,22 +102,104 @@ namespace DesktopApp
                                 u.Address.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
                     .ToList();
 
-                BindUsersToGrid(filteredUsers);
+                ApplyRoleFilter(filteredUsers);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("An error occurred while searching users: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        private void ApplyRoleFilter(List<UserEntity> filteredUsers)
+        { 
+            var selectedRoles = checkedListBoxUserRole.CheckedItems.Cast<string>().ToList();
 
-        private void label3_Click(object sender, EventArgs e)
-        {
-
+            if (selectedRoles.Count > 0)
+            {
+                filteredUsers = filteredUsers
+                    .Where(u => selectedRoles.Contains(u.UserRole.ToString()))
+                    .ToList();
+            }
+            BindUsersToGrid(filteredUsers);
         }
 
-        private void txtSearch_TextChanged(object sender, EventArgs e)
-        {
 
+        private void ApplySorting()
+        {
+            try
+            {
+                List<UserEntity> allUsers = userManager.GetAllUsers();
+                string sortOption = cbSort.SelectedItem?.ToString();
+
+                if (string.IsNullOrEmpty(sortOption))
+                    return;
+
+                switch (sortOption)
+                {
+                    case "ID asc":
+                        allUsers = allUsers.OrderBy(u => u.Id).ToList();
+                        break;
+                    case "ID desc":
+                        allUsers = allUsers.OrderByDescending(u => u.Id).ToList();
+                        break;
+                    case "First Name asc":
+                        allUsers = allUsers.OrderBy(u => u.FirstName).ToList();
+                        break;
+                    case "First Name desc":
+                        allUsers = allUsers.OrderByDescending(u => u.FirstName).ToList();
+                        break;
+                    case "Last Name asc":
+                        allUsers = allUsers.OrderBy(u => u.LastName).ToList();
+                        break;
+                    case "Last Name desc":
+                        allUsers = allUsers.OrderByDescending(u => u.LastName).ToList();
+                        break;
+                    case "Phone number asc":
+                        allUsers = allUsers.OrderBy(u => u.PhoneNumber).ToList();
+                        break;
+                    case "Phone number desc":
+                        allUsers = allUsers.OrderByDescending(u => u.PhoneNumber).ToList();
+                        break;
+                    case "Email asc":
+                        allUsers = allUsers.OrderBy(u => u.Email).ToList();
+                        break;
+                    case "Email desc":
+                        allUsers = allUsers.OrderByDescending(u => u.Email).ToList();
+                        break;
+                    case "Address asc":
+                        allUsers = allUsers.OrderBy(u => u.Address).ToList();
+                        break;
+                    case "Address desc":
+                        allUsers = allUsers.OrderByDescending(u => u.Address).ToList();
+                        break;
+                }
+
+                BindUsersToGrid(allUsers);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while sorting users: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private void cbSort_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbSort.SelectedItem == null)
+            {
+                cbSort.SelectedIndex = 0;
+            }
+            ApplySorting();
+        }
+
+        private void checkedListBoxUserRole_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                List<UserEntity> allUsers = userManager.GetAllUsers();
+                ApplyRoleFilter(allUsers);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while filtering users: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

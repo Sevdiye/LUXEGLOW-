@@ -34,6 +34,10 @@
             dataGridViewReviews = new DataGridView();
             label2 = new Label();
             btnDelete = new Button();
+            cbSort = new ComboBox();
+            label3 = new Label();
+            label4 = new Label();
+            checkedListBoxStars = new CheckedListBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewReviews).BeginInit();
@@ -92,7 +96,7 @@
             btnDelete.BackColor = Color.PaleVioletRed;
             btnDelete.Font = new Font("Segoe UI", 14F);
             btnDelete.ForeColor = Color.White;
-            btnDelete.Location = new Point(1147, 276);
+            btnDelete.Location = new Point(1111, 807);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(225, 68);
             btnDelete.TabIndex = 9;
@@ -100,12 +104,53 @@
             btnDelete.UseVisualStyleBackColor = false;
             btnDelete.Click += btnDelete_Click;
             // 
+            // cbSort
+            // 
+            cbSort.FormattingEnabled = true;
+            cbSort.Items.AddRange(new object[] { "ID asc, ID desc, User asc, User desc, Product asc, Product desc, Description asc, Description desc, Stars asc, Stars desc" });
+            cbSort.Location = new Point(1220, 223);
+            cbSort.Name = "cbSort";
+            cbSort.Size = new Size(169, 28);
+            cbSort.TabIndex = 10;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 12F);
+            label3.Location = new Point(1111, 223);
+            label3.Name = "label3";
+            label3.Size = new Size(85, 28);
+            label3.TabIndex = 11;
+            label3.Text = "Sort by: ";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 12F);
+            label4.Location = new Point(1111, 288);
+            label4.Name = "label4";
+            label4.Size = new Size(58, 28);
+            label4.TabIndex = 12;
+            label4.Text = "Stars:";
+            // 
+            // checkedListBoxStars
+            // 
+            checkedListBoxStars.FormattingEnabled = true;
+            checkedListBoxStars.Location = new Point(1111, 344);
+            checkedListBoxStars.Name = "checkedListBoxStars";
+            checkedListBoxStars.Size = new Size(296, 180);
+            checkedListBoxStars.TabIndex = 13;
+            // 
             // ReviewPage
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
             ClientSize = new Size(1697, 1002);
+            Controls.Add(checkedListBoxStars);
+            Controls.Add(label4);
+            Controls.Add(label3);
+            Controls.Add(cbSort);
             Controls.Add(btnDelete);
             Controls.Add(label2);
             Controls.Add(dataGridViewReviews);
@@ -129,5 +174,9 @@
         private DataGridView dataGridViewReviews;
         private Label label2;
         private Button btnDelete;
+        private ComboBox cbSort;
+        private Label label3;
+        private Label label4;
+        private CheckedListBox checkedListBoxStars;
     }
 }

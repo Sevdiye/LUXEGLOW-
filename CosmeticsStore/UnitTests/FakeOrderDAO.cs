@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace UnitTests
 {
-    public class FakeOrderDAO /*: IOrderDAO*/
+    public class FakeOrderDAO : IOrderDAO
     {
         private List<Order> _orders;
         private List<OrderItem> _orderItems;
@@ -56,11 +56,11 @@ namespace UnitTests
                 throw new Exception("User not found.");
             }
 
-            // Step 2: check if a cart order exists for the user
-            var cart = _orders.FirstOrDefault(o => o.User.Id == userId && o.Status == OrderStatus.Cart);
+            //step 2: check if a cart order exists for the user
+            Order cart = _orders.FirstOrDefault(o => o.User.Id == userId && o.Status == OrderStatus.Cart);
             if (cart == null)
             {
-                // Step 3: create a new cart if one does not exist
+                //step 3: create a new cart if one does not exist
                 cart = new Order(
                     _orders.Count + 1,
                     user,
@@ -73,15 +73,15 @@ namespace UnitTests
                 _orders.Add(cart);
             }
 
-            // Step 4: get the product
-            var product = _products.FirstOrDefault(p => p.Id == productId);
+            //step 4: get the product
+            Product product = _products.FirstOrDefault(p => p.Id == productId);
             if (product == null)
             {
                 throw new Exception("Product not found.");
             }
 
-            // Step 5: check if the product is already in the cart
-            var existingItem = cart.OrderItems.FirstOrDefault(oi => oi.Product.Id == productId);
+            //step 5: check if the product is already in the cart
+            OrderItem existingItem = cart.OrderItems.FirstOrDefault(oi => oi.Product.Id == productId);
             if (existingItem != null)
             {
                 OrderItem updatedItem = new OrderItem(cart, product, existingItem.Quantity + quantity);
@@ -116,6 +116,253 @@ namespace UnitTests
         {
             return _orders.FirstOrDefault(o => o.User.Id == userId && o.Status == OrderStatus.Cart);
         }
+        public List<Order> GetOrdersByUserId(int userId)
+        {
+            return _orders
+                .Where(o => o.User.Id == userId && o.Status != OrderStatus.Cart)
+                .ToList();
+        }
+        public List<OrderItem> GetOrderItemsByOrderId(int orderId)
+        {
+            Order order = _orders.FirstOrDefault(o => o.Id == orderId);
+            return order?.OrderItems ?? new List<OrderItem>();  //empty list if order is not found
+        }
+        public Dictionary<string, int> GetProductCategoryPurchaseCount()
+        {
+            Dictionary<string,int> categoryCount = new Dictionary<string, int>();
 
+            foreach (var order in _orders)
+            {
+                foreach (var orderItem in order.OrderItems)
+                {
+                    string category = orderItem.Product.Category.Name;
+
+                    if (categoryCount.ContainsKey(category))
+                    {
+                        categoryCount[category] += orderItem.Quantity;
+                    }
+                    else
+                    {
+                        categoryCount[category] = orderItem.Quantity;
+                    }
+                }
+            }
+
+            return categoryCount;
+        }
+        public List<Order> GetAllOrders()
+        {
+            List<Order> orders = new List<Order>();
+
+            foreach (var order in _orders)
+            {
+                List<OrderItem> orderItems = GetOrderItemsByOrderId(order.Id);
+                orders.Add(new Order(
+                    order.Id,
+                    order.User,
+                    order.OrderDate,
+                    order.TotalAmount,
+                    order.Status,
+                    order.Address,
+                    orderItems
+                ));
+            }
+
+            return orders;
+        }
+        public Order GetOrderById(int orderId)
+        {
+            Order order = _orders.FirstOrDefault(o => o.Id == orderId);
+
+            if (order != null)
+            {
+  
+                List<OrderItem> items = GetOrderItemsByOrderId(orderId);
+
+                return new Order(
+                    order.Id,
+                    order.User,
+                    order.OrderDate,
+                    order.TotalAmount,
+                    order.Status,
+                    order.Address,
+                    items
+                );
+            }
+
+            return null;
+        }
+        public void CancelOrder(int orderId)
+        {
+            Order order = _orders.FirstOrDefault(o => o.Id == orderId);
+
+            if (order != null)
+            {
+                Order updatedOrder = new Order(
+                    order.Id,
+                    order.User,
+                    order.OrderDate,
+                    order.TotalAmount,
+                    OrderStatus.Cancelled, 
+                    order.Address,
+                    order.OrderItems
+                );
+
+                
+                _orders.Remove(order);
+                _orders.Add(updatedOrder);
+            }
+            else
+            {
+                throw new Exception("Order not found.");
+            }
+        }
+
+        public void RemoveOrderItem(int orderId, int productId)
+        {
+            Order order = _orders.FirstOrDefault(o => o.Id == orderId);
+
+            if (order != null)
+            {
+                OrderItem orderItem = order.OrderItems.FirstOrDefault(oi => oi.Product.Id == productId);
+                if (orderItem != null)
+                {
+                    order.OrderItems.Remove(orderItem);
+                    UpdateOrderTotalAmount(orderId);
+                }
+                else
+                {
+                    throw new Exception("Order item not found.");
+                }
+            }
+            else
+            {
+                throw new Exception("Order not found.");
+            }
+        }
+
+        private void UpdateOrderTotalAmount(int orderId)
+        {
+            Order order = _orders.FirstOrDefault(o => o.Id == orderId);
+            if (order != null)
+            {
+                decimal totalAmount = order.OrderItems.Sum(oi => oi.Quantity * oi.Product.Price);
+
+                Order updatedOrder = new Order(
+                    order.Id,
+                    order.User,
+                    order.OrderDate,
+                    totalAmount,  
+                    order.Status,
+                    order.Address,
+                    order.OrderItems
+                );
+
+               
+                _orders.Remove(order);
+                _orders.Add(updatedOrder);
+            }
+            else
+            {
+                throw new Exception("Order not found.");
+            }
+        }
+
+        public void UpdateOrderAddress(int orderId, string newAddress)
+        {
+            var order = _orders.FirstOrDefault(o => o.Id == orderId);
+            if (order != null)
+            {
+                Order updatedOrder = new Order(
+                    order.Id,
+                    order.User,
+                    order.OrderDate,
+                    order.TotalAmount,
+                    order.Status,
+                    newAddress,
+                    order.OrderItems
+                );
+                _orders.Remove(order);
+                _orders.Add(updatedOrder);
+            }
+            else
+            {
+                throw new Exception("Order not found.");
+            }
+        }
+        public void UpdateOrderStatus(int orderId, OrderStatus newStatus)
+        {
+            var order = _orders.FirstOrDefault(o => o.Id == orderId);
+            if (order != null)
+            {
+                Order updatedOrder = new Order(
+                    order.Id,
+                    order.User,
+                    order.OrderDate,
+                    order.TotalAmount,
+                    newStatus,
+                    order.Address,
+                    order.OrderItems
+                );
+                _orders.Remove(order);
+                _orders.Add(updatedOrder);
+            }
+            else
+            {
+                throw new Exception("Order not found.");
+            }
+        }
+        public void UpdateProductQuantity(int productId, int newQuantity)
+        {
+            OrderItem orderItem = _orderItems.FirstOrDefault(oi => oi.Product.Id == productId);
+            if (orderItem != null && orderItem.Product.Quantity >= newQuantity)
+            {
+                Product updatedProduct = new Product(
+                    orderItem.Product.Id,
+                    orderItem.Product.Name,
+                    orderItem.Product.Price,
+                    orderItem.Product.Description,
+                    orderItem.Product.Category, 
+                    orderItem.Product.Quantity - newQuantity, 
+                    orderItem.Product.Type,
+                    orderItem.Product.Image
+                );
+
+
+                OrderItem updatedOrderItem = new OrderItem(
+                    orderItem.Order,
+                    updatedProduct,
+                    orderItem.Quantity
+                );
+
+         
+                Order order = _orders.FirstOrDefault(o => o.Id == orderItem.Order.Id);
+                if (order != null)
+                {
+                    var updatedOrderItems = order.OrderItems.Select(oi => oi.Product.Id == productId ? updatedOrderItem : oi).ToList();
+                    Order updatedOrder = new Order(
+                        order.Id,
+                        order.User,
+                        order.OrderDate,
+                        order.TotalAmount,
+                        order.Status,
+                        order.Address,
+                        updatedOrderItems
+                    );
+                    _orders.Remove(order);
+                    _orders.Add(updatedOrder);
+                }
+            }
+            else
+            {
+                throw new Exception($"Product {productId} not found or insufficient stock.");
+            }
+        }
+
+        public int GetOrderCountByUserId(int userId)
+        {
+            return _orders.Count(o => o.User.Id == userId && o.Status != OrderStatus.Cart && o.Status != OrderStatus.Cancelled);
+        }
     }
+  
 }

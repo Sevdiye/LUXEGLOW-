@@ -33,10 +33,8 @@ namespace DesktopApp.CRUDPages
         private const int HT_CAPTION = 0x2;
         private void btnAddNewProduct_Click(object sender, EventArgs e)
         {
-
             string categoryName = txtNameCategory.Text;
             string categoryType = cbbType.SelectedItem?.ToString();
-
 
             if (string.IsNullOrEmpty(categoryName))
             {
@@ -49,21 +47,31 @@ namespace DesktopApp.CRUDPages
                 MessageBox.Show("Please select a category type", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+
             try
             {
+                // Check if the category with the same name already exists
+                bool categoryExists = categoryManager.GetAllCategories()
+                                                     .Any(c => c.Name.Equals(categoryName, StringComparison.OrdinalIgnoreCase));
 
+                if (categoryExists)
+                {
+                    MessageBox.Show("A category with this name already exists. Please choose a different name.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // Proceed with adding the new category
                 Category newCategory = new Category(0, categoryName, categoryType);
 
                 categoryManager.AddCategory(newCategory);
 
                 MessageBox.Show("Category added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-
+                // Clear the input fields
                 txtNameCategory.Clear();
             }
             catch (Exception ex)
             {
-
                 MessageBox.Show("An error occurred while adding the category: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

@@ -15,8 +15,8 @@ namespace Manager
         {
             _orderDAO = orderDAO;
             _productDAO = productDAO;
+            
         }
-
   
         public List<Product> GetMostPurchasedProducts()
         {
@@ -68,6 +68,11 @@ namespace Manager
                         int secondMostOrderedCategoryId = sortedCategories[1].Key;
                         List<Product> secondOrderedProducts = _productDAO.GetProductsByCategory(secondMostOrderedCategoryId, 3);
                         recommendedProducts.AddRange(secondOrderedProducts);
+                    }
+                    else
+                    {
+                        IEnumerable<Product> popularProducts = _productDAO.GetMostSoldProducts().Take(3);
+                        recommendedProducts.AddRange(popularProducts);
                     }
                 }
             }
