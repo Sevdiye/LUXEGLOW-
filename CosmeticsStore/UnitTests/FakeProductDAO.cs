@@ -39,23 +39,22 @@ public class FakeProductDAO :IProductDAO
         // Mock data for orders and order items
         _orders = new List<Order>
         {
-            new Order(1, new UserEntity(1, "John", "Doe", "123456789", "john.doe@example.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer), DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>
+            new Order(1, new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer), DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>
             {
-                new OrderItem(new Order(1, new UserEntity(1, "John", "Doe", "123456789", "john.doe@example.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer), DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>()), _products[0], 3), // Red Lipstick with quantity 3
-                new OrderItem(new Order(1, new UserEntity(1, "John", "Doe", "123456789", "john.doe@example.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer), DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>()), _products[1], 5), // Nude Lipstick with quantity 5
+                new OrderItem(new Order(1, new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer), DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>()), _products[0], 3), // Red Lipstick with quantity 3
+                new OrderItem(new Order(1, new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer), DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>()), _products[1], 5), // Nude Lipstick with quantity 5
             }),
-            new Order(2, new UserEntity(2, "Jane", "Smith", "987654321", "jane.smith@example.com", "hashedPass", new byte[32], "456 Elm St", UserRole.Customer), DateTime.Now, 150m, OrderStatus.Delivered, "456 Elm St", new List<OrderItem>
+            new Order(2, new UserEntity(2, "Jane", "Smith", "987654321", "jane.smith@outlook.com", "hashedPass", new byte[32], "456 Elm St", UserRole.Customer), DateTime.Now, 150m, OrderStatus.Delivered, "456 Elm St", new List<OrderItem>
             {
-                new OrderItem(new Order(2, new UserEntity(2, "Jane", "Smith", "987654321", "jane.smith@example.com", "hashedPass", new byte[32], "456 Elm St", UserRole.Customer), DateTime.Now, 150m, OrderStatus.Delivered, "456 Elm St", new List<OrderItem>()), _products[2], 10)
+                new OrderItem(new Order(2, new UserEntity(2, "Jane", "Smith", "987654321", "jane.smith@outlook.com", "hashedPass", new byte[32], "456 Elm St", UserRole.Customer), DateTime.Now, 150m, OrderStatus.Delivered, "456 Elm St", new List<OrderItem>()), _products[2], 10)
             })
 
         };
     }
-
-        public void AddProduct(Product product)
-        {
+    public void AddProduct(Product product)
+    {
         _products.Add(product);
-        }
+    }
 
     public void DeleteProduct(int productId)
     {

@@ -27,10 +27,12 @@ namespace DataAcceessLayer
                 using (SqlConnection connection = GetConnection())
                 {
                     connection.Open();
-
-                    // Step 1: Check if a "Cart" order already exists for the user
+ 
+                    
                     int orderId;
                     decimal currentTotalPrice = 0;
+                    //step 1: check if a cart order already exists for the user
+
                     using (SqlCommand checkCartCommand = new SqlCommand(checkCartQuery, connection))
                     {
                         checkCartCommand.Parameters.AddWithValue("@UserId", userId);
@@ -50,7 +52,7 @@ namespace DataAcceessLayer
                         }
                     }
 
-                    // Step 2: If no existing cart, create a new order
+                    //step 2: if no existing cart, create a new order 
                     if (orderId == 0)
                     {
                         using (SqlCommand createOrderCommand = new SqlCommand(createOrderQuery, connection))
@@ -62,7 +64,7 @@ namespace DataAcceessLayer
                         }
                     }
 
-                    // Step 3: Get the price of the product
+                    //step 3: get the price of the product
                     decimal productPrice;
                     using (SqlCommand getProductPriceCommand = new SqlCommand(getProductPriceQuery, connection))
                     {
@@ -77,7 +79,7 @@ namespace DataAcceessLayer
                         productPrice = Convert.ToDecimal(result);
                     }
 
-                    // Step 4: Check if the product is already in the cart
+                    //step 4: check if the product is already in the cart
                     int existingQuantity = 0;
                     using (SqlCommand checkOrderItemCommand = new SqlCommand(checkOrderItemQuery, connection))
                     {
@@ -88,10 +90,9 @@ namespace DataAcceessLayer
                         existingQuantity = result != null ? Convert.ToInt32(result) : 0;
                     }
 
-                    // Step 5: Update or Insert OrderItem
+                    //step 5: update or add order item
                     if (existingQuantity > 0)
                     {
-                        // Update quantity in OrderItem
                         int newQuantity = existingQuantity + quantity;
                         using (SqlCommand updateOrderItemCommand = new SqlCommand(updateOrderItemQuery, connection))
                         {
@@ -102,13 +103,11 @@ namespace DataAcceessLayer
                             updateOrderItemCommand.ExecuteNonQuery();
                         }
 
-                        // Update the total price
                         decimal addedAmount = productPrice * quantity;
                         currentTotalPrice += addedAmount;
                     }
                     else
                     {
-                        // Insert new OrderItem
                         using (SqlCommand insertOrderItemCommand = new SqlCommand(insertOrderItemQuery, connection))
                         {
                             insertOrderItemCommand.Parameters.AddWithValue("@OrderId", orderId);
@@ -118,12 +117,11 @@ namespace DataAcceessLayer
                             insertOrderItemCommand.ExecuteNonQuery();
                         }
 
-                        // Update the total price
                         decimal addedAmount = productPrice * quantity;
                         currentTotalPrice += addedAmount;
                     }
 
-                    // Step 6: Update the total price in the Order table
+                    //step 6: update the total price in the Order table
                     using (SqlCommand updateOrderTotalCommand = new SqlCommand(updateOrderTotalQuery, connection))
                     {
                         updateOrderTotalCommand.Parameters.AddWithValue("@NewTotalPrice", currentTotalPrice);
@@ -138,7 +136,6 @@ namespace DataAcceessLayer
                 throw new Exception("Error while adding item to the cart.", ex);
             }
         }
-
 
         private decimal CalculateTotalAmount(int orderId, SqlConnection connection)
         {
@@ -251,11 +248,11 @@ namespace DataAcceessLayer
 
             return orderItems;
         }
-       
+        //excluding cart status
         public List<Order> GetOrdersByUserId(int userId)
         {
             List<Order> orders = new List<Order>();
-            string query = "SELECT id, order_date, total_price, status FROM [Order] WHERE fk_user_id = @UserId AND status != @Status";  // Exclude Cart status
+            string query = "SELECT id, order_date, total_price, status FROM [Order] WHERE fk_user_id = @UserId AND status != @Status";  
 
             try
             {
@@ -293,7 +290,7 @@ namespace DataAcceessLayer
         }
 
 
-        // Get the purchase count for each product category across all orders
+        // get the purchase count for each product category (all orders)
         public Dictionary<string, int> GetProductCategoryPurchaseCount()
         {
             Dictionary<string, int> categoryCount = new Dictionary<string, int>();

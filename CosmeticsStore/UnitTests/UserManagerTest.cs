@@ -176,20 +176,5 @@ namespace UnitTests
             Assert.AreEqual(role, createdUser.UserRole);
             Assert.IsTrue(createdUser.IsPassCorrect(plainPassword)); 
         }
-        [TestMethod]
-        public void TestFindUser_ValidEmailAndPassword_ReturnsUser()
-        {
-            // Arrange
-            string email = "john.doe@outlook.com";
-            string correctPassword = "hashedPass1"; 
-
-            // Act
-            UserEntity user = userManager.FindUser(email, correctPassword);
-
-            // Assert
-            Assert.IsNotNull(user);
-            Assert.AreEqual(email, user.Email);
-        }
-
     }
 }

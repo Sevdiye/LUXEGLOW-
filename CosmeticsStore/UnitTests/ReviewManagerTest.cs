@@ -24,10 +24,10 @@ namespace UnitTests
         public void AddReview_ValidReview_ShouldAddReview()
         {
             // Arrange
-            var user = new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer);
-            var product = new Product(1, "Red Lipstick", 10.99m, "Matte lipstick", null, 100, "Makeup", null);
-            var order = new Order(1, user, DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>());
-            var newReview = new Review(3, user, order, product, "Amazing product!", 5);
+            UserEntity user = new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer);
+            Product product = new Product(1, "Red Lipstick", 10.99m, "Matte lipstick", null, 100, "Makeup", null);
+            Order order = new Order(1, user, DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>());
+            Review newReview = new Review(3, user, order, product, "Amazing product!", 5);
 
             // Act
             reviewManager.AddReview(newReview);
@@ -51,10 +51,10 @@ namespace UnitTests
         public void AddReview_InvalidStars_ShouldThrowException()
         {
             // Arrange
-            var user = new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer);
-            var product = new Product(1, "Red Lipstick", 10.99m, "Matte lipstick", null, 100, "Makeup", null);
-            var order = new Order(1, user, DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>());
-            var invalidReview = new Review(4, user, order, product, "Bad product!", 6);
+            UserEntity user = new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass", new byte[32], "123 Main St", UserRole.Customer);
+            Product product = new Product(1, "Red Lipstick", 10.99m, "Matte lipstick", null, 100, "Makeup", null);
+            Order order = new Order(1, user, DateTime.Now, 100m, OrderStatus.Pending, "123 Main St", new List<OrderItem>());
+            Review invalidReview = new Review(4, user, order, product, "Bad product!", 6);
 
             // Act
             reviewManager.AddReview(invalidReview);
@@ -64,7 +64,7 @@ namespace UnitTests
         public void GetReviewsByProduct_ValidProductId_ShouldReturnReviews()
         {
             // Act
-            var reviews = reviewManager.GetReviewsByProduct(1);
+            List<Review> reviews = reviewManager.GetReviewsByProduct(1);
 
             // Assert
             Assert.AreEqual(1, reviews.Count);
@@ -83,7 +83,7 @@ namespace UnitTests
         public void GetReviewsByUser_ValidUserId_ShouldReturnReviews()
         {
             // Act
-            var reviews = reviewManager.GetReviewsByUser(1);
+            List<Review> reviews = reviewManager.GetReviewsByUser(1);
 
             // Assert
             Assert.AreEqual(1, reviews.Count);
@@ -102,7 +102,7 @@ namespace UnitTests
         public void UpdateReview_ValidReview_ShouldUpdateReview()
         {
             // Arrange
-            var updatedReview = new Review(1, fakeReviewDAO.GetReviewsByUser(1)[0].User, null, null, "Updated description!", 5);
+            Review updatedReview = new Review(1, fakeReviewDAO.GetReviewsByUser(1)[0].User, null, null, "Updated description!", 5);
 
             // Act
             reviewManager.UpdateReview(updatedReview);
@@ -125,7 +125,7 @@ namespace UnitTests
         public void DeleteReview_ValidReviewId_ShouldRemoveReview()
         {
             // Arrange
-            var reviewId = 1;
+            int reviewId = 1;
 
             // Act
             reviewManager.DeleteReview(reviewId);
@@ -148,7 +148,7 @@ namespace UnitTests
         public void GetAllReviews_ShouldReturnAllReviews()
         {
             // Act
-            var reviews = reviewManager.GetAllReviews();
+            List<Review> reviews = reviewManager.GetAllReviews();
 
             // Assert
             Assert.AreEqual(2, reviews.Count);

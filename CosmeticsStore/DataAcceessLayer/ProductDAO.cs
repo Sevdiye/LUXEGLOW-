@@ -701,7 +701,6 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Add pagination parameters
                         command.Parameters.AddWithValue("@Offset", (pageNumber - 1) * pageSize);
                         command.Parameters.AddWithValue("@PageSize", pageSize);
 
@@ -837,12 +836,13 @@ namespace DataAcceessLayer
                         {
                             while (reader.Read())
                             {
+                                Category category = new CategoryDAO().GetCategoryById(reader.GetInt32(4));
                                 products.Add(new Product(
                                     reader.GetInt32(0),
                                     reader.GetString(1),
                                     reader.GetDecimal(2),
                                     reader.GetString(3),
-                                    new Category(reader.GetInt32(4), "", ""),
+                                    category,
                                     reader.GetInt32(5),
                                     reader.GetString(6),
                                     reader["image"] as byte[]));
@@ -918,25 +918,22 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Execute the query
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
                             {
-                                // Retrieve product fields from the reader
                                 int productId = reader.GetInt32(0);
                                 string productName = reader.GetString(1);
                                 decimal productPrice = reader.GetDecimal(2);
                                 string productDescription = reader.GetString(3);
-                                int productCategoryId = reader.GetInt32(4); // fk_category_id
+                                int productCategoryId = reader.GetInt32(4); 
                                 int productQuantity = reader.GetInt32(5);
                                 string productType = reader.GetString(6);
-                                byte[] productImage = reader["image"] as byte[]; // Handle potential null values for image
+                                byte[] productImage = reader["image"] as byte[];
 
-                                // Retrieve Category object by id
-                                Category category = new Category(productCategoryId, "", ""); // You can modify to fetch full category info if needed
 
-                                // Create the product object using the constructor
+                                Category category = new CategoryDAO().GetCategoryById(productCategoryId);
+
                                 products.Add(new Product(productId, productName, productPrice, productDescription, category, productQuantity, productType, productImage));
                             }
                         }
