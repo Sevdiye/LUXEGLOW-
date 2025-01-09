@@ -905,11 +905,11 @@ namespace DataAcceessLayer
             List<Product> products = new List<Product>();
 
             string query = @"
-        SELECT TOP 8 p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image
+        SELECT TOP 8 p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image, SUM(oi.quantity) AS total_quantity_sold
         FROM Product p
         INNER JOIN OrderItem oi ON p.id = oi.fk_product_id  
         GROUP BY p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image
-        ORDER BY SUM(oi.quantity) DESC"; 
+        ORDER BY total_quantity_sold DESC;"; 
 
             try
             {

@@ -137,7 +137,7 @@ public class FakeProductDAO :IProductDAO
     public List<Product> GetMostSoldProducts()
     {
         // Create a dictionary to store productId and total sold quantity
-        var productSales = new Dictionary<int, int>();
+        Dictionary<int, int> productSales = new Dictionary<int, int>();
 
         // Aggregate sales quantities from OrderItems
         foreach (var order in _orders)
@@ -155,11 +155,11 @@ public class FakeProductDAO :IProductDAO
             }
         }
 
-        // Sort products by total sold quantity in descending order
+     
         var mostSoldProducts = productSales
             .OrderByDescending(kvp => kvp.Value)
-            .Take(8) // Get top 8
-            .Select(kvp => _products.First(p => p.Id == kvp.Key)) // Find the product by ID
+            .Take(8) // 
+            .Select(kvp => _products.First(p => p.Id == kvp.Key)) 
             .ToList();
 
         return mostSoldProducts;
@@ -188,11 +188,11 @@ public class FakeProductDAO :IProductDAO
     }
     public Dictionary<int, int> GetCategoryPurchaseCountByUserId(int userId)
     {
-        // Mock data simulating purchase counts
+ 
         return new Dictionary<int, int>
         {
-            { 1, 5 }, // CategoryId 1 (Makeup) - 5 purchases
-            { 2, 3 }, // CategoryId 2 (Skincare) - 3 purchases
+            { 1, 5 }, // categoryId 1 - 5 purchases
+            { 2, 3 }, // CctegoryId 2 - 3 purchases
         };
     }
 }
