@@ -18,13 +18,11 @@ namespace WebApp.Pages
         public List<Product> PopularProducts { get; set; }
         public List<Product> RecommendedProducts { get; set; }
         public UserEntity UserProfile { get; set; }
-
-        // Inject AlgorithmManager and ProductManager into the constructor
         public IndexModel(ILogger<IndexModel> logger, AlgorithmManager algorithmManager, ProductManager productManager, UserManager userManager)
         {
             _logger = logger;
             _algorithmManager = algorithmManager;
-            _productManager = productManager;  // Initialize ProductManager
+            _productManager = productManager;  
             _userManager = userManager;
         }
 

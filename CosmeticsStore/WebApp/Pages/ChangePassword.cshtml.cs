@@ -21,10 +21,6 @@ namespace WebApp.Pages
             this.userManager = userManager;
         }
 
-        public void OnGet()
-        {
-        }
-
         public IActionResult OnPost()
         {
             if (!ModelState.IsValid)

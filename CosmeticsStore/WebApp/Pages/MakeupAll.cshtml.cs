@@ -49,8 +49,6 @@ namespace WebApp.Pages
             TotalPages = (int)Math.Ceiling(productManager.GetTotalMakeupProductsCount() / (double)PageSize);
             MakeupProducts = allMakeupProducts;
         }
-
-
         public IActionResult OnPostCart(int id, int quantity)
         {
             var userIdClaim = User.FindFirstValue("Id");

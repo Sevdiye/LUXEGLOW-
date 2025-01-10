@@ -61,7 +61,6 @@ namespace WebApp.Pages
             {
                 try
                 {
-                    // Add item to cart
                     orderManager.AddItemToCart(userId, id, quantity);
 
                     TempData["SuccessMessage"] = "Item successfully added to your cart.";

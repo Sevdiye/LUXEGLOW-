@@ -35,9 +35,6 @@ namespace Entity
             this.address = address;
             this.orderItems = orderItems ?? new List<OrderItem>();
         }
-
-
-    
       
     }
 }
