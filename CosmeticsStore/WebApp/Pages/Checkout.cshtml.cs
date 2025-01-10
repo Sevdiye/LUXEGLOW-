@@ -19,12 +19,12 @@ namespace WebApp.Pages
         public string UserAddress { get; private set; }
         public Order Cart { get; private set; }
 
-        public CheckoutModel(ILogger<CheckoutModel> logger, OrderManager orderManager, UserManager userManager, IEmailStrategy emailStrategy)
+        public CheckoutModel(ILogger<CheckoutModel> logger, OrderManager orderManager, UserManager userManager)
         {
             this.logger = logger;
             this.orderManager = orderManager;
             this.userManager = userManager;
-            this.emailStrategy = emailStrategy;  
+            this.emailStrategy = new OrderConfirmationStrategy();
         }
 
         public IActionResult OnGet()
@@ -75,14 +75,7 @@ namespace WebApp.Pages
                 orderManager.UpdateOrderStatus(Cart.Id, OrderStatus.Pending);
 
                 var user = userManager.GetUserById(userId);
-                var subject = "Order Confirmation";
-                var body = $"Dear {user.FirstName},<br><br>Your order has been successfully placed!<br><br>" +
-                           $"<strong>Total Amount:</strong> ˆ{Cart.TotalAmount}<br>" +
-                           $"<strong>Shipping Address:</strong> {address}<br>" +
-                           $"<strong>Order Date:</strong> {currentDate.ToString("yyyy-MM-dd")}<br><br>" + 
-                           "Thank you for shopping with us!";
-
-                emailStrategy.SendEmail(user.Email, subject, body);  
+                emailStrategy.SendEmail(user, Cart);
 
                 TempData["SuccessMessage"] = "Your order has been placed successfully!";
                 return RedirectToPage("/Index");

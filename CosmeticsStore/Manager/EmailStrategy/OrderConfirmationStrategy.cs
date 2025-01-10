@@ -1,36 +1,26 @@
 ﻿using System.Net;
 using System.Net.Mail;
 using System;
+using Entity;
 
 namespace Manager.EmailStrategy
 {
     public class OrderConfirmationStrategy : IEmailStrategy
     {
-        private readonly string smtpServer = "smtp.gmail.com";
-        private readonly int smtpPort = 587;
-        private readonly string senderEmail = "luxegloweindhoven@gmail.com";
-        private readonly string senderPassword = "udae hwtt ezrm haqk"; 
-
-        public void SendEmail(string to, string subject, string body)
+        public void SendEmail(UserEntity user, object context)
         {
-            SmtpClient smtpClient = new SmtpClient(smtpServer)
-            {
-                Port = smtpPort,
-                Credentials = new NetworkCredential(senderEmail, senderPassword),
-                EnableSsl = true
-            };
+            if (context is not Order order)
+                throw new ArgumentException("Invalid context for Order Confirmation Email");
 
-            MailMessage mailMessage = new MailMessage
-            {
-                From = new MailAddress(senderEmail),
-                Subject = subject,
-                Body = body,
-                IsBodyHtml = true
-            };
+            string subject = "Order Confirmation";
+            string body = $@"
+               <p>Dear {user.FirstName},</p>
+               <p>Your order has been successfully placed!</p>
+               <p><strong>Total Amount:</strong> €{order.TotalAmount}</p>
+               <p>You can find more information about your order in your profile and follow the status of your order.</p>
+               <p>Thank you for shopping with us!</p>";
 
-            mailMessage.To.Add(to);
-
-            smtpClient.Send(mailMessage);
+            EmailHelper.Send(user.Email, subject, body);
         }
     }
 }

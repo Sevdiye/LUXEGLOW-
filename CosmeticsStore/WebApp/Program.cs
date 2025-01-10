@@ -18,6 +18,7 @@ builder.Services.AddScoped<IProductDAO, ProductDAO>();
 builder.Services.AddScoped<IOrderDAO, OrderDAO>();
 builder.Services.AddScoped<ICategoryDAO, CategoryDAO>();
 builder.Services.AddScoped<IReviewDAO, ReviewDAO>();
+
 builder.Services.AddScoped<IEmailStrategy, RegistrationEmailStrategy>();
 builder.Services.AddScoped<IEmailStrategy, OrderConfirmationStrategy>();
 

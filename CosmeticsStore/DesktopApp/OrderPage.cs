@@ -126,11 +126,17 @@ namespace DesktopApp
 
                     orderManager.UpdateOrderStatus(orderId, newStatus);
 
+                    // Fetching the user's email
                     string userEmail = userManager.GetEmailByOrderId(orderId);
 
                     if (!string.IsNullOrEmpty(userEmail))
                     {
-                        emailStrategy.SendEmail(userEmail, $"Order #{orderId} Status Update", $"Your order status has been updated to {newStatus}");
+                        // Create a user entity object for the email context
+                        UserEntity user = userManager.GetUserByEmail(userEmail);
+
+                        // Send the status update email using the correct strategy
+                        emailStrategy.SendEmail(user, selectedOrder); // Send the email using the strategy
+
                         MessageBox.Show($"Order #{orderId} status updated to {newStatus}. Email has been sent to {userEmail}.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     else
@@ -143,8 +149,7 @@ namespace DesktopApp
             }
             else
             {
-                MessageBox.Show("No further updates are allowed!",
-                    "Invalid Status", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("No further updates are allowed!", "Invalid Status", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
         private void checkedListBoxOrderStatus_SelectedIndexChanged(object sender, EventArgs e)

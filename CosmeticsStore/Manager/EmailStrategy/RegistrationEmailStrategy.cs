@@ -7,32 +7,19 @@ namespace Manager.EmailStrategy
 {
     public class RegistrationEmailStrategy : IEmailStrategy
     {
-        private readonly string smtpServer = "smtp.gmail.com";
-        private readonly int smtpPort = 587; 
-        private readonly string senderEmail = "luxegloweindhoven@gmail.com";
-        private readonly string senderPassword = "udae hwtt ezrm haqk"; 
-
-        public void SendEmail(string to, string subject, string body)
+        public void SendEmail(UserEntity user, object context)
         {
-            SmtpClient smtpClient = new SmtpClient(smtpServer)
-            {
-                Port = smtpPort,
-                Credentials = new NetworkCredential(senderEmail, senderPassword),
-                EnableSsl = true
-            };
+            if (context is not null)
+                throw new ArgumentException("Registration Email does not require additional context");
 
-            MailMessage mailMessage = new MailMessage
-            {
-                From = new MailAddress(senderEmail),
-                Subject = subject,
-                Body = body,
-                IsBodyHtml = true
-            };
+            var subject = "Welcome to LuxeGlow!";
+            var body = $@"
+                <p>Dear {user.FirstName} {user.LastName},</p>
+                <p>Thank you for registering at LuxeGlow.</p>
+                <p>You can now log in and enjoy our services.</p>
+                <p>Best regards,<br/> LuxeGlow Team</p>";
 
-            mailMessage.To.Add(to);
-
-            smtpClient.Send(mailMessage);
+            EmailHelper.Send(user.Email, subject, body);
         }
-       
     }
 }

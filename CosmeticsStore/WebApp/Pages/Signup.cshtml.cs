@@ -15,10 +15,10 @@ namespace WebApp.Pages
         [BindProperty]
         public RegistrationDTO Registration { get; set; }
 
-        public SignupModel(UserManager userManager, IEmailStrategy emailStrategy)
+        public SignupModel(UserManager userManager)
         {
             this.userManager = userManager;
-            this.emailStrategy = emailStrategy;
+            this.emailStrategy = new RegistrationEmailStrategy();
         }
 
         public IActionResult OnPost()
@@ -40,14 +40,13 @@ namespace WebApp.Pages
                     UserRole.Customer
                 );
 
-                string subject = "Welcome to LuxeGlow!";
-                string body = $@"
-            <p>Dear {Registration.FirstName},</p>
-            <p>Thank you for registering at LuxeGlow.</p>
-            <p>You can now log in and enjoy our services.</p>
-            <p>Best regards, <br/> LuxeGlow Team</p>";
+                var createdUser = userManager.GetUserByEmail(Registration.EmailAddress);
 
-                emailStrategy.SendEmail(Registration.EmailAddress, subject, body);
+                if (createdUser != null)
+                {
+                    // Send the registration email
+                    emailStrategy.SendEmail(createdUser, null);  // Passing null as context for registration
+                }
 
                 TempData["SuccessMessage"] = "Thank you for registering! A confirmation email has been sent to your email address. Now you can login";
             }
@@ -59,6 +58,6 @@ namespace WebApp.Pages
 
             return RedirectToPage("/Index");
         }
-
     }
 }
+
