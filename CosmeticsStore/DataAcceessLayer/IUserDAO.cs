@@ -11,5 +11,6 @@ namespace DataAcceessLayer
         UserEntity GetUserByEmail(string email);
         UserEntity GetUserById(int id);
         string GetEmailByOrderId(int orderId);
+        void DeleteUser(int userId);
     }
 }

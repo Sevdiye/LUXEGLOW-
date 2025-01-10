@@ -178,7 +178,7 @@
             btnSearch.BackColor = SystemColors.ControlDarkDark;
             btnSearch.Font = new Font("Segoe UI", 10F);
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(1403, 71);
+            btnSearch.Location = new Point(1423, 64);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(105, 43);
             btnSearch.TabIndex = 18;
@@ -188,7 +188,7 @@
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(1045, 80);
+            txtSearch.Location = new Point(1065, 73);
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(327, 27);
             txtSearch.TabIndex = 17;
@@ -197,7 +197,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label4.Location = new Point(1045, 43);
+            label4.Location = new Point(1065, 36);
             label4.Name = "label4";
             label4.Size = new Size(70, 28);
             label4.TabIndex = 16;
@@ -208,10 +208,10 @@
             tabControl1.Controls.Add(tabPageAllPr);
             tabControl1.Controls.Add(tabPageSkincarePr);
             tabControl1.Controls.Add(tabPageMakeupPr);
-            tabControl1.Location = new Point(64, 276);
+            tabControl1.Location = new Point(40, 180);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1548, 776);
+            tabControl1.Size = new Size(1573, 776);
             tabControl1.TabIndex = 19;
             // 
             // tabPageAllPr
@@ -232,7 +232,7 @@
             tabPageAllPr.Controls.Add(label3);
             tabPageAllPr.Location = new Point(4, 29);
             tabPageAllPr.Name = "tabPageAllPr";
-            tabPageAllPr.Size = new Size(1540, 743);
+            tabPageAllPr.Size = new Size(1565, 743);
             tabPageAllPr.TabIndex = 2;
             tabPageAllPr.Text = "All products";
             tabPageAllPr.UseVisualStyleBackColor = true;
@@ -244,9 +244,9 @@
             panel2.Controls.Add(cbSort);
             panel2.Controls.Add(label6);
             panel2.Controls.Add(checkedListBoxCategory);
-            panel2.Location = new Point(1045, 149);
+            panel2.Location = new Point(1065, 142);
             panel2.Name = "panel2";
-            panel2.Size = new Size(327, 248);
+            panel2.Size = new Size(327, 430);
             panel2.TabIndex = 26;
             // 
             // label7
@@ -284,7 +284,7 @@
             checkedListBoxCategory.FormattingEnabled = true;
             checkedListBoxCategory.Location = new Point(17, 135);
             checkedListBoxCategory.Name = "checkedListBoxCategory";
-            checkedListBoxCategory.Size = new Size(296, 70);
+            checkedListBoxCategory.Size = new Size(296, 268);
             checkedListBoxCategory.TabIndex = 21;
             checkedListBoxCategory.SelectedIndexChanged += checkedListBoxCategory_SelectedIndexChanged;
             // 
@@ -347,7 +347,7 @@
             tabPageSkincarePr.Location = new Point(4, 29);
             tabPageSkincarePr.Name = "tabPageSkincarePr";
             tabPageSkincarePr.Padding = new Padding(3);
-            tabPageSkincarePr.Size = new Size(1540, 743);
+            tabPageSkincarePr.Size = new Size(1565, 743);
             tabPageSkincarePr.TabIndex = 0;
             tabPageSkincarePr.Text = "Skincare products";
             tabPageSkincarePr.UseVisualStyleBackColor = true;
@@ -399,7 +399,7 @@
             tabPageMakeupPr.Location = new Point(4, 29);
             tabPageMakeupPr.Name = "tabPageMakeupPr";
             tabPageMakeupPr.Padding = new Padding(3);
-            tabPageMakeupPr.Size = new Size(1540, 743);
+            tabPageMakeupPr.Size = new Size(1565, 743);
             tabPageMakeupPr.TabIndex = 1;
             tabPageMakeupPr.Text = "Makeup products";
             tabPageMakeupPr.UseVisualStyleBackColor = true;

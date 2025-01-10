@@ -258,6 +258,33 @@ namespace DataAcceessLayer
 
             return email;
         }
+        public void DeleteUser(int userId)
+        {
+            string query = "DELETE FROM [User] WHERE id = @Id";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Id", userId);
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected == 0)
+                        {
+                            throw new Exception("User not found or already deleted.");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error deleting user from the database.", ex);
+            }
+        }
+
     }
 }
 

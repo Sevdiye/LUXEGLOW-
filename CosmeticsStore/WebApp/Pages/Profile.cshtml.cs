@@ -7,6 +7,7 @@ using System.Security.Claims;
 using Manager;
 using Microsoft.AspNetCore.Identity;
 using ModelsWeb;
+using Microsoft.AspNetCore.Authentication;
 namespace WebApp.Pages
 {
     [Authorize(Roles = nameof(UserRole.Customer))]
@@ -30,6 +31,23 @@ namespace WebApp.Pages
                 UserProfile = userManager.GetUserById(id);
             }
            
+        }
+        public IActionResult OnPost()
+        {
+            string userIdClaim = User.FindFirstValue("Id");
+            if (int.TryParse(userIdClaim, out int id))
+            {
+                var userToDelete = userManager.GetUserById(id);
+                if (userToDelete != null)
+                {                 
+                    userManager.DeleteUser(id);
+
+                    HttpContext.SignOutAsync();
+
+                    return RedirectToPage("/Index");
+                }
+            }
+            return Page();
         }
     }
 }

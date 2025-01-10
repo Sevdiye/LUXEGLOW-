@@ -13,7 +13,7 @@ namespace UnitTest
 
         public FakeUserDAO()
         {
-            
+
             _users = new List<UserEntity>
             {
                 new UserEntity(1, "John", "Doe", "123456789", "john.doe@outlook.com", "hashedPass1", new byte[32], "123 Main St", UserRole.Customer),
@@ -27,7 +27,7 @@ namespace UnitTest
             };
         }
 
-            public bool IsEmailInUse(string email)
+        public bool IsEmailInUse(string email)
         {
             return _users.Exists(u => u.Email == email);
         }
@@ -69,10 +69,21 @@ namespace UnitTest
         public string GetEmailByOrderId(int orderId)
         {
             var order = _orders.FirstOrDefault(o => o.Id == orderId);
-            
-            return order.User.Email; 
-           
-        }
 
+            return order.User.Email;
+
+        }
+        public void DeleteUser(int userId)
+        {
+            var userToDelete = _users.FirstOrDefault(u => u.Id == userId);
+            if (userToDelete != null)
+            {
+                _users.Remove(userToDelete);
+            }
+            else
+            {
+                throw new Exception("User not found.");
+            }
+        }
     }
 }

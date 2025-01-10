@@ -35,6 +35,7 @@ namespace DesktopApp
             LoadIntoGrid();
             LoadIntoGridSkincare();
             LoadIntoGridMakeup();
+            PopulateCategoryList();
         }
 
         private void btnAddNewProduct_Click(object sender, EventArgs e)
@@ -55,20 +56,12 @@ namespace DesktopApp
                 dataGridViewProducts.AutoGenerateColumns = true;
                 BindCategoriesToGrid(products);
 
-                // Change column names
                 dataGridViewProducts.Columns["Id"].HeaderText = "ID";
                 dataGridViewProducts.Columns["Name"].HeaderText = "Name";
                 dataGridViewProducts.Columns["Price"].HeaderText = "Price";
                 dataGridViewProducts.Columns["Description"].HeaderText = "Description";
-                dataGridViewProducts.Columns["Category"].HeaderText = "Category ID"; // Show Category ID
+                dataGridViewProducts.Columns["CategoryName"].HeaderText = "Category Name";
                 dataGridViewProducts.Columns["Quantity"].HeaderText = "Quantity";
-
-                // Bind Category ID to Category column
-                foreach (DataGridViewRow row in dataGridViewProducts.Rows)
-                {
-                    var product = (Product)row.DataBoundItem;
-                    row.Cells["Category"].Value = product.Category.Id; // Set Category ID
-                }
 
                 int totalProductCount = productManager.GetTotalProductsCount();
                 UpdatePaginationControls(currentPageProducts, totalProductCount, pageSizeProducts, btnPrevious, btnNext, lblPageNumber);
@@ -80,13 +73,22 @@ namespace DesktopApp
         }
 
 
-
         private void BindCategoriesToGrid(List<Product> products)
         {
             if (products != null && products.Count > 0)
             {
-                dataGridViewProducts.DataSource = products;
-                dataGridViewProducts.Columns["Image"].Visible = false;
+                // Transform the data for display
+                var productDisplayList = products.Select(product => new
+                {
+                    product.Id,
+                    product.Name,
+                    product.Price,
+                    product.Description,
+                    CategoryName = product.Category?.Name,
+                    product.Quantity
+                }).ToList();
+
+                dataGridViewProducts.DataSource = productDisplayList;
             }
             else
             {
@@ -145,12 +147,10 @@ namespace DesktopApp
         {
             if (dataGridViewProducts.SelectedRows.Count > 0)
             {
-
                 var selectedRow = dataGridViewProducts.SelectedRows[0];
-                var selectedProduct = (Product)selectedRow.DataBoundItem;
+                var selectedProductData = (dynamic)selectedRow.DataBoundItem;
 
-
-                var confirmResult = MessageBox.Show($"Are you sure you want to delete the product '{selectedProduct.Name}'?",
+                var confirmResult = MessageBox.Show($"Are you sure you want to delete the product '{selectedProductData.Name}'?",
                                                      "Confirm Deletion",
                                                      MessageBoxButtons.YesNo,
                                                      MessageBoxIcon.Warning);
@@ -159,6 +159,9 @@ namespace DesktopApp
                 {
                     try
                     {
+                        // Retrieve the actual product from the data layer using the ID
+                        var selectedProduct = productManager.GetProductById(selectedProductData.Id);
+
                         productManager.DeleteProduct(selectedProduct.Id);
 
                         LoadIntoGrid();
@@ -244,16 +247,32 @@ namespace DesktopApp
             if (dataGridViewProducts.SelectedRows.Count > 0)
             {
                 var selectedRow = dataGridViewProducts.SelectedRows[0];
-                var selectedProduct = (Product)selectedRow.DataBoundItem;
+                var selectedProductData = (dynamic)selectedRow.DataBoundItem; 
 
-                using (CRUDPages.UpdateProduct updateProductForm = new CRUDPages.UpdateProduct(selectedProduct, productManager))
+                try
                 {
-                    if (updateProductForm.ShowDialog() == DialogResult.OK)
+                    var selectedProduct = productManager.GetProductById(selectedProductData.Id);
+
+                    if (selectedProduct != null)
                     {
-                        LoadIntoGrid();
-                        LoadIntoGridSkincare();
-                        LoadIntoGridMakeup();
+                        using (CRUDPages.UpdateProduct updateProductForm = new CRUDPages.UpdateProduct(selectedProduct, productManager))
+                        {
+                            if (updateProductForm.ShowDialog() == DialogResult.OK)
+                            {
+                                LoadIntoGrid();
+                                LoadIntoGridSkincare();
+                                LoadIntoGridMakeup();
+                            }
+                        }
                     }
+                    else
+                    {
+                        MessageBox.Show("Could not retrieve the selected product details.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else
@@ -316,17 +335,106 @@ namespace DesktopApp
                 LoadIntoGridMakeup();
             }
         }
+        private void PopulateCategoryList()
+        {
+            try
+            {
+                List<Category> categories = categoryManager.GetAllCategories();
+         
+                checkedListBoxCategory.Items.Clear();
+
+                foreach (var category in categories)
+                {
+                    checkedListBoxCategory.Items.Add(category.Name);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
 
         private void checkedListBoxCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
+            var selectedCategories = checkedListBoxCategory.CheckedItems.Cast<string>().ToList();
 
+            if (selectedCategories.Any())
+            {
+                try
+                {
+                    var allProducts = productManager.GetAllProducts();
+
+                    var filteredProducts = allProducts
+                        .Where(product => selectedCategories.Contains(product.Category.Name))
+                        .ToList();
+
+                    BindCategoriesToGrid(filteredProducts);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("An error occurred while filtering products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            else
+            {
+                LoadIntoGrid();
+            }
         }
       
        
 
         private void cbSort_SelectedIndexChanged(object sender, EventArgs e)
         {
-         
+            try
+            {
+                string selectedSortOption = cbSort.SelectedItem.ToString();
+
+                List<Product> sortedProducts;
+
+                switch (selectedSortOption)
+                {
+                    case "ID asc":
+                        sortedProducts = productManager.GetAllProducts().OrderBy(p => p.Id).ToList();
+                        break;
+                    case "ID desc":
+                        sortedProducts = productManager.GetAllProducts().OrderByDescending(p => p.Id).ToList();
+                        break;
+                    case "Name asc":
+                        sortedProducts = productManager.GetAllProducts().OrderBy(p => p.Name).ToList();
+                        break;
+                    case "Name desc":
+                        sortedProducts = productManager.GetAllProducts().OrderByDescending(p => p.Name).ToList();
+                        break;
+                    case "Price asc":
+                        sortedProducts = productManager.GetAllProducts().OrderBy(p => p.Price).ToList();
+                        break;
+                    case "Price desc":
+                        sortedProducts = productManager.GetAllProducts().OrderByDescending(p => p.Price).ToList();
+                        break;
+                    case "Category ID asc":
+                        sortedProducts = productManager.GetAllProducts().OrderBy(p => p.Category?.Id).ToList();
+                        break;
+                    case "Category ID desc":
+                        sortedProducts = productManager.GetAllProducts().OrderByDescending(p => p.Category?.Id).ToList();
+                        break;
+                    case "Quantity asc":
+                        sortedProducts = productManager.GetAllProducts().OrderBy(p => p.Quantity).ToList();
+                        break;
+                    case "Quantity desc":
+                        sortedProducts = productManager.GetAllProducts().OrderByDescending(p => p.Quantity).ToList();
+                        break;
+                    default:
+                        MessageBox.Show("Invalid sorting option selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                }
+
+                // Bind sorted data to the grid
+                BindCategoriesToGrid(sortedProducts);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while sorting products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

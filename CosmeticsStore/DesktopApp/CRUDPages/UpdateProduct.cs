@@ -24,7 +24,7 @@ namespace DesktopApp.CRUDPages
         {
             InitializeComponent();
             this.productManager = productManager;
-            this.selectedProduct = product; 
+            this.selectedProduct = product;
 
             comboBoxSkinType.DataSource = Enum.GetValues(typeof(SkinType));
             comboBoxFinishType.DataSource = Enum.GetValues(typeof(FinishType));
@@ -41,11 +41,11 @@ namespace DesktopApp.CRUDPages
                 return;
             }
 
-            txtProductName.Text = selectedProduct.Name;
+            txtNameProduct.Text = selectedProduct.Name;
             txtPrice.Text = selectedProduct.Price.ToString();
             txtDescription.Text = selectedProduct.Description;
             numericUpDownQuantity.Value = selectedProduct.Quantity;
-
+            lblDisplayCategory.Text = selectedProduct.Category.Name;
             // polymorphism for Makeup or Skincare
             if (selectedProduct is Makeup makeupProduct)
             {
@@ -175,7 +175,7 @@ namespace DesktopApp.CRUDPages
 
         private void LoadProductDetailsComboBox(Product product)
         {
-            txtProductName.Text = product.Name;
+            txtNameProduct.Text = product.Name;
             txtPrice.Text = product.Price.ToString();
             txtDescription.Text = product.Description;
             numericUpDownQuantity.Value = product.Quantity;
@@ -207,7 +207,7 @@ namespace DesktopApp.CRUDPages
                 ShowSkincareControls();
                 comboBoxSkinType.SelectedItem = skincareProduct.SkinType;
                 txtHowToUse.Text = skincareProduct.HowToUse;
-            }   
+            }
         }
         private void cbbUpdate_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -234,11 +234,17 @@ namespace DesktopApp.CRUDPages
                 }
             }
         }
-        private void btnSave_Click(object sender, EventArgs e)
+
+        private void UpdateProduct_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSave_Click_1(object sender, EventArgs e)
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(txtProductName.Text) ||
+                if (string.IsNullOrWhiteSpace(txtNameProduct.Text) ||
                     string.IsNullOrWhiteSpace(txtPrice.Text) ||
                     string.IsNullOrWhiteSpace(txtDescription.Text))
                 {
@@ -263,7 +269,7 @@ namespace DesktopApp.CRUDPages
                 {
                     updatedProduct = new Makeup(
                         makeupProduct.Id,
-                        txtProductName.Text,
+                        txtNameProduct.Text,
                         price,
                         txtDescription.Text,
                         makeupProduct.Category,
@@ -279,7 +285,7 @@ namespace DesktopApp.CRUDPages
                 {
                     updatedProduct = new Skincare(
                         skincareProduct.Id,
-                        txtProductName.Text,
+                        txtNameProduct.Text,
                         price,
                         txtDescription.Text,
                         skincareProduct.Category,
@@ -303,6 +309,31 @@ namespace DesktopApp.CRUDPages
             {
                 MessageBox.Show($"Error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void btnUploadPic_Click_1(object sender, EventArgs e)
+        {
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+
+                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                {
+
+                    pictureBox1.Image = Image.FromFile(openFileDialog.FileName);
+
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        Image.FromFile(openFileDialog.FileName).Save(ms, ImageFormat.Png);
+                        productImageBytes = ms.ToArray();
+                    }
+                }
+            }
+        }
+
+        private void btnClosePage_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

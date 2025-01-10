@@ -75,6 +75,9 @@ namespace Manager
         {
             return this.userDAO.GetEmailByOrderId(orderId);
         }
-
+        public void DeleteUser(int userId)
+        {
+            this.userDAO.DeleteUser(userId);
+        }
     }
 }
