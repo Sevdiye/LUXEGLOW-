@@ -1,4 +1,4 @@
-using Manager.EmailStrategy; // Add this for accessing your Email Strategy
+using Manager.EmailStrategy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authorization;
@@ -14,7 +14,7 @@ namespace WebApp.Pages
         private readonly ILogger<CheckoutModel> logger;
         private readonly OrderManager orderManager;
         private readonly UserManager userManager;
-        private readonly IEmailStrategy emailStrategy;  // Inject IEmailStrategy
+        private readonly IEmailStrategy emailStrategy; 
 
         public string UserAddress { get; private set; }
         public Order Cart { get; private set; }

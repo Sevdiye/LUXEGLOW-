@@ -40,7 +40,6 @@ namespace WebApp.Pages
 
         public IActionResult OnPostSubmitReview(int orderId, int productId, string description, int stars)
         {
-            // Fetch the current user
             string userIdClaim = User.FindFirstValue("Id");
             if (int.TryParse(userIdClaim, out int userId))
             {
@@ -53,7 +52,6 @@ namespace WebApp.Pages
                     return Page();
                 }
 
-                // Create and add the review
                 var review = new Review(
                     0,
                     user,

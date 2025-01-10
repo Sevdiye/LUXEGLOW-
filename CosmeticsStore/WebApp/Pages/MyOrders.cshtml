@@ -28,9 +28,6 @@
                             <p>Date: @order.OrderDate.ToShortDateString()</p>
                             <p>Total Amount: €@order.TotalAmount.ToString("F2")</p>
                             <a asp-page="/Order" asp-route-orderId="@order.Id" class="btn btn-change-info mr-3">View Order Details</a>
-
-
-
                         </div>
                     </div>
                 </div>

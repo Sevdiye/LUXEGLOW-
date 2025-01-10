@@ -186,15 +186,16 @@ namespace DesktopApp
                 dataGridViewMakeup.AutoGenerateColumns = true;
                 dataGridViewMakeup.DataSource = makeupProducts;
 
-                // Change column names
+           
                 dataGridViewMakeup.Columns["Id"].HeaderText = "ID";
                 dataGridViewMakeup.Columns["Name"].HeaderText = "Name";
                 dataGridViewMakeup.Columns["Price"].HeaderText = "Price";
+                dataGridViewMakeup.Columns["Category"].HeaderText = "Category ID";
                 dataGridViewMakeup.Columns["Description"].HeaderText = "Description";
                 dataGridViewMakeup.Columns["Category"].HeaderText = "Category";
                 dataGridViewMakeup.Columns["Quantity"].HeaderText = "Quantity";
 
-                dataGridViewMakeup.Columns["Category"].Visible = false;
+               
                 dataGridViewMakeup.Columns["Image"].Visible = false;
                 dataGridViewMakeup.Columns["Type"].Visible = false;
 
@@ -320,65 +321,12 @@ namespace DesktopApp
         {
 
         }
-        private void ApplySorting(List<Product> productsToSort)
-        {
-            try
-            {
-                if (cbSort.SelectedItem == null)
-                {
-                    MessageBox.Show("Please select a sorting option.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                switch (cbSort.SelectedItem.ToString())
-                {
-                    case "ID asc":
-                        productsToSort = productsToSort.OrderBy(p => p.Id).ToList();
-                        break;
-                    case "ID desc":
-                        productsToSort = productsToSort.OrderByDescending(p => p.Id).ToList();
-                        break;
-                    case "Name asc":
-                        productsToSort = productsToSort.OrderBy(p => p.Name).ToList();
-                        break;
-                    case "Name desc":
-                        productsToSort = productsToSort.OrderByDescending(p => p.Name).ToList();
-                        break;
-                    case "Price asc":
-                        productsToSort = productsToSort.OrderBy(p => p.Price).ToList();
-                        break;
-                    case "Price desc":
-                        productsToSort = productsToSort.OrderByDescending(p => p.Price).ToList();
-                        break;
-                    case "Category ID asc":
-                        productsToSort = productsToSort.OrderBy(p => p.Category.Id).ToList();
-                        break;
-                    case "Category ID desc":
-                        productsToSort = productsToSort.OrderByDescending(p => p.Category.Id).ToList();
-                        break;
-                    case "Quantity asc":
-                        productsToSort = productsToSort.OrderBy(p => p.Quantity).ToList();
-                        break;
-                    case "Quantity desc":
-                        productsToSort = productsToSort.OrderByDescending(p => p.Quantity).ToList();
-                        break;
-                    default:
-                        MessageBox.Show("Invalid sorting option selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                }
-
-                // After sorting, update the grid
-                BindCategoriesToGrid(productsToSort);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("An error occurred while sorting products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+      
+       
 
         private void cbSort_SelectedIndexChanged(object sender, EventArgs e)
         {
-            LoadIntoGrid();
+         
         }
     }
 }

@@ -89,7 +89,6 @@ namespace DesktopApp
                 MessageBox.Show($"An error occurred while deleting the review: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void checkedListBoxStars_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
@@ -113,7 +112,6 @@ namespace DesktopApp
                 MessageBox.Show($"An error occurred while filtering reviews: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void cbSort_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
@@ -202,7 +200,6 @@ namespace DesktopApp
                 MessageBox.Show($"An error occurred while searching reviews: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void btnSearch_Click(object sender, EventArgs e)
         {
             string searchTerm = txtSearch.Text.Trim();

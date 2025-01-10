@@ -125,7 +125,7 @@ namespace UnitTests
         public List<OrderItem> GetOrderItemsByOrderId(int orderId)
         {
             Order order = _orders.FirstOrDefault(o => o.Id == orderId);
-            return order?.OrderItems ?? new List<OrderItem>();  //empty list if order is not found
+            return order?.OrderItems ?? new List<OrderItem>(); 
         }
         public Dictionary<string, int> GetProductCategoryPurchaseCount()
         {
@@ -266,7 +266,6 @@ namespace UnitTests
                 throw new Exception("Order not found.");
             }
         }
-
 
         public void UpdateOrderAddress(int orderId, string newAddress)
         {

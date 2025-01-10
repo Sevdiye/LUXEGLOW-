@@ -33,7 +33,6 @@ namespace UnitTests
                 new Order(2, _users[1], DateTime.Now, 50m, OrderStatus.Pending, "456 Main St", new List<OrderItem>())
             };
 
-            // Mock data for reviews
             _reviews = new List<Review>
             {
                 new Review(1, _users[0], _orders[0], _products[0], "Great product!", 5),

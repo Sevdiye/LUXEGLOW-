@@ -51,7 +51,6 @@ namespace DesktopApp
                 MessageBox.Show("An error occurred while loading users: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void BindUsersToGrid(List<UserEntity> users)
         {
             if (users != null && users.Count > 0)

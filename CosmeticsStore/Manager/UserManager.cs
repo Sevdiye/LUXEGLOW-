@@ -43,8 +43,6 @@ namespace Manager
         {
             this.userDAO.UpdateUser(user);
         }
-
-
         public UserEntity FindUser(string emailAddress, string password)
         {
             UserEntity userEntity = userDAO.GetUserByEmail(emailAddress);

@@ -30,7 +30,6 @@ namespace DesktopApp
             dataGridViewOrders.CellFormatting += dataGridViewOrders_CellFormatting;
             PopulateOrderStatusCheckBox();
             InitializeSorting();
-
         }
         private void InitializeSorting()
         {
@@ -49,7 +48,6 @@ namespace DesktopApp
                 }
             }
         }
-
         private void LoadOrdersIntoGrid()
         {
             try
@@ -87,7 +85,6 @@ namespace DesktopApp
             dataGridViewOrders.Columns["Address"].HeaderText = "Address";
             dataGridViewOrders.Columns["Status"].HeaderText = "Order Status"; 
         }
-
         private void dataGridViewOrders_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             if (dataGridViewOrders.Columns[e.ColumnIndex].Name == "OrderDate" && e.Value is DateTime date)
@@ -101,7 +98,6 @@ namespace DesktopApp
                 e.FormattingApplied = true;
             }
         }
-
         private void btnUpdateStatus_Click(object sender, EventArgs e)
         {
             if (dataGridViewOrders.SelectedRows.Count == 0)

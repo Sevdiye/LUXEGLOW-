@@ -34,7 +34,6 @@ namespace UnitTest
                 categories.Remove(existingCategory);
             }
         }
-
         public List<Category> GetAllCategories()
         {
             return categories.ToList();

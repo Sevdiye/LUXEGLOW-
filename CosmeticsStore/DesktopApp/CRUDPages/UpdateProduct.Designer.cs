@@ -99,7 +99,7 @@
             numericUpDownQuantity.Name = "numericUpDownQuantity";
             numericUpDownQuantity.Size = new Size(64, 27);
             numericUpDownQuantity.TabIndex = 55;
-            numericUpDownQuantity.ValueChanged += numericUpDownQuantity_ValueChanged;
+            //numericUpDownQuantity.ValueChanged += numericUpDownQuantity_ValueChanged;
             // 
             // label8
             // 
@@ -337,7 +337,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "UpdateProduct";
             Text = "0";
-            Load += UpdateProduct_Load;
+            //Load += UpdateProduct_Load;
             ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);

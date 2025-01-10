@@ -81,7 +81,6 @@
         const toggleConfirmPasswordButton = document.getElementById('toggleConfirmPassword');
         const confirmPasswordInput = document.getElementById('confirmPassword');
 
-        // Toggle password visibility for password field
         toggleSignupPasswordButton.addEventListener('click', function () {
             const isPasswordHidden = passwordInputSignup.type === 'password';
             passwordInputSignup.type = isPasswordHidden ? 'text' : 'password';
@@ -91,7 +90,6 @@
             icon.classList.toggle('fa-eye-slash');
         });
 
-        // Toggle password visibility for confirm password field
         toggleConfirmPasswordButton.addEventListener('click', function () {
             const isPasswordHidden = confirmPasswordInput.type === 'password';
             confirmPasswordInput.type = isPasswordHidden ? 'text' : 'password';

@@ -21,8 +21,6 @@ namespace Manager
         {
             this.categoryDAO.AddCategory(category);
         }
-
-       
         public void UpdateCategory(Category category)
         {
             this.categoryDAO.UpdateCategory(category);
