@@ -28,13 +28,14 @@ namespace WebApp.Pages
 
         public void OnGet()
         {
-           PopularProducts = _algorithmManager.GetMostPurchasedProducts();
+            PopularProducts = _algorithmManager.GetMostPurchasedProducts().Where(p => p != null).ToList();
+
             if (User.Identity.IsAuthenticated && User.IsInRole(nameof(UserRole.Customer)))
             {
                 var userIdClaim = User.FindFirstValue("Id");
                 if (int.TryParse(userIdClaim, out int userId))
                 {
-                    RecommendedProducts = _algorithmManager.GetRecommendedProducts(userId);
+                    RecommendedProducts = _algorithmManager.GetRecommendedProducts(userId).Where(p => p != null).ToList();
                 }
             }
         }

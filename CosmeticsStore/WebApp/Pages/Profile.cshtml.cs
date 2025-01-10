@@ -10,7 +10,7 @@ using ModelsWeb;
 using Microsoft.AspNetCore.Authentication;
 namespace WebApp.Pages
 {
-    [Authorize(Roles = nameof(UserRole.Customer))]
+    [Authorize(Roles = nameof(UserRole.Customer) + "," + nameof(UserRole.Admin))]
     public class ProfileModel : PageModel
     {
         private readonly UserManager userManager;

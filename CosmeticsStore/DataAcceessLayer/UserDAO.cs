@@ -260,10 +260,10 @@ namespace DataAcceessLayer
         }
         public void DeleteUser(int userId)
         {
-            string query = "DELETE FROM [User] WHERE id = @Id";
-
             try
             {
+                string query = "DELETE FROM [User] WHERE id = @Id";
+
                 using (SqlConnection connection = GetConnection())
                 {
                     connection.Open();

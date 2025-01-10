@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace WebApp.Pages
 {
-    [Authorize(Roles = nameof(UserRole.Customer))]
+  
     public class ChangePasswordModel : PageModel
     {
         private readonly UserManager userManager;

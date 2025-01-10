@@ -33,7 +33,7 @@ namespace Entity
             this.price = price;
             this.description = description;
             this.category = category;
-            this.quantity = quantity;
+            this.quantity = quantity; 
             this.type = type;
             this.image = image;
         }

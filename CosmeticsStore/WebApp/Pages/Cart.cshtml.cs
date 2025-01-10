@@ -7,7 +7,7 @@ using System.Security.Claims;
 
 namespace WebApp.Pages
 {
-    [Authorize(Roles = nameof(UserRole.Customer))]
+    [Authorize(Roles = nameof(UserRole.Customer) + "," + nameof(UserRole.Admin))]
     public class CartModel : PageModel
     {
         private readonly ILogger<CartModel> logger;
