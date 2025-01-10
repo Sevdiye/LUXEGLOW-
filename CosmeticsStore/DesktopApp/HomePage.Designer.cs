@@ -31,6 +31,7 @@
             panel1 = new Panel();
             pictureBox2 = new PictureBox();
             label1 = new Label();
+            label2 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
@@ -64,12 +65,24 @@
             label1.TabIndex = 0;
             label1.Text = "Home";
             // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.White;
+            label2.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label2.Location = new Point(12, 147);
+            label2.Name = "label2";
+            label2.Size = new Size(273, 31);
+            label2.TabIndex = 9;
+            label2.Text = "Top 8 most sold produts";
+            // 
             // HomePage
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
             ClientSize = new Size(1733, 1096);
+            Controls.Add(label2);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "HomePage";
@@ -78,6 +91,7 @@
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -85,5 +99,6 @@
         private Panel panel1;
         private PictureBox pictureBox2;
         private Label label1;
+        private Label label2;
     }
 }

@@ -176,5 +176,22 @@ namespace UnitTests
             Assert.AreEqual(role, createdUser.UserRole);
             Assert.IsTrue(createdUser.IsPassCorrect(plainPassword)); 
         }
+        [TestMethod]
+        public void TestDeleteUser_ValidUser_DeletesUserSuccessfully()
+        {
+            // Arrange
+            int userIdToDelete = 1;
+            UserEntity userBeforeDelete = userManager.GetUserById(userIdToDelete);
+
+            // Assert
+            Assert.IsNotNull(userBeforeDelete);
+
+            // Act
+            userManager.DeleteUser(userIdToDelete);
+
+            // Assert
+            UserEntity userAfterDelete = userManager.GetUserById(userIdToDelete);
+            Assert.IsNull(userAfterDelete);
+        }
     }
 }

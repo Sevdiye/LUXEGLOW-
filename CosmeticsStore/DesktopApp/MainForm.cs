@@ -15,6 +15,7 @@ namespace DesktopApp
         public MainForm()
         {
             InitializeComponent();
+            AddControls(new HomePage());
         }
         public void AddControls(ProductPage f)
         {
