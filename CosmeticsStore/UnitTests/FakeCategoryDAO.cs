@@ -44,5 +44,9 @@ namespace UnitTest
 
             return categories.FirstOrDefault(c => c.Id == categoryId);
         }
+        public List<Category> GetCategoriesByType(string type)
+        {
+            return categories.Where(c => c.Type.Equals(type, System.StringComparison.OrdinalIgnoreCase)).ToList();
+        }
     }
 }

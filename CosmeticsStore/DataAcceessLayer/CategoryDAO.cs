@@ -157,5 +157,41 @@ namespace DataAcceessLayer
 
             return null;
         }
+        public List<Category> GetCategoriesByType(string type)
+        {
+            List<Category> categories = new List<Category>();
+            string query = "SELECT Id, Name, Type FROM Category WHERE Type = @Type";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Type", type);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Category category = new Category(
+                                    reader.GetInt32(0),  // Id
+                                    reader.GetString(1), // Name
+                                    reader.GetString(2)  // Type
+                                );
+                                categories.Add(category);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error while retrieving categories by type from the database.", ex);
+            }
+
+            return categories;
+        }
     }
 }

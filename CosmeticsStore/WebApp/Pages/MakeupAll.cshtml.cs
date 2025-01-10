@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using Entity;
 using Manager;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
@@ -14,41 +15,60 @@ namespace WebApp.Pages
         private readonly ILogger<MakeupAllModel> logger;
         private readonly ProductManager productManager;
         private readonly OrderManager orderManager;
+        private readonly CategoryManager categoryManager;
 
         public List<Makeup> MakeupProducts { get; private set; }
+        public List<Category> MakeupCategories { get; private set; }
+
         public int CurrentPage { get; private set; }
         public int TotalPages { get; private set; }
         private const int PageSize = 15;
 
         public string SortBy { get; set; }
-        public string SearchQuery { get; set; } 
+        public string SearchQuery { get; set; }
+        public string SelectedCategory { get; set; }
 
-        public MakeupAllModel(ILogger<MakeupAllModel> logger, ProductManager productManager, OrderManager orderManager)
+        public MakeupAllModel(ILogger<MakeupAllModel> logger, ProductManager productManager, OrderManager orderManager, CategoryManager categoryManager)
         {
             this.logger = logger;
             this.productManager = productManager;
             this.orderManager = orderManager;
+            this.categoryManager = categoryManager;
         }
 
-        public void OnGet(int pageNumber = 1, string sortBy = "NameAsc", string searchQuery = "")
+        public void OnGet(int pageNumber = 1, string sortBy = "NameAsc", string searchQuery = "", string selectedCategory = "")
         {
             CurrentPage = pageNumber;
             SortBy = sortBy;
             SearchQuery = searchQuery;
+            SelectedCategory = selectedCategory;
 
-            ViewData["SearchTarget"] = "/MakeupAll";  
-            ViewData["SearchQuery"] = searchQuery;    
+            ViewData["SearchTarget"] = "/MakeupAll";
+            ViewData["SearchQuery"] = searchQuery;
+
+            MakeupCategories = categoryManager.GetCategoriesByType("Makeup");
 
             List<Makeup> allMakeupProducts = productManager.GetAllMakeupProducts(pageNumber, PageSize, SortBy);
 
             if (!string.IsNullOrEmpty(searchQuery))
             {
-                allMakeupProducts = allMakeupProducts.Where(p => p.Name.Contains(searchQuery, System.StringComparison.OrdinalIgnoreCase)).ToList();
+                allMakeupProducts = allMakeupProducts
+                    .Where(p => p.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            if (!string.IsNullOrEmpty(selectedCategory))
+            {
+                allMakeupProducts = allMakeupProducts
+                    .Where(p => p.Category.Name == selectedCategory)
+                    .ToList();
             }
 
             TotalPages = (int)Math.Ceiling(productManager.GetTotalMakeupProductsCount() / (double)PageSize);
+
             MakeupProducts = allMakeupProducts;
         }
+
         public IActionResult OnPostCart(int id, int quantity)
         {
             var userIdClaim = User.FindFirstValue("Id");

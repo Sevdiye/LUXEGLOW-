@@ -16,6 +16,7 @@ namespace WebApp.Pages
         private readonly ILogger<SkincareAllModel> logger;
         private readonly ProductManager productManager;
         private readonly OrderManager orderManager;
+        private readonly CategoryManager categoryManager; 
 
         public List<Skincare> SkincareProducts { get; private set; }
         public int CurrentPage { get; private set; }
@@ -25,34 +26,52 @@ namespace WebApp.Pages
         public string FilterCategory { get; set; }
         public string SortBy { get; set; }
         public string SearchQuery { get; set; }
+        public string SelectedCategory { get; set; }
         public List<SelectListItem> CategoryOptions { get; set; }
 
-        public SkincareAllModel(ILogger<SkincareAllModel> logger, ProductManager productManager, OrderManager orderManager)
+        public SkincareAllModel(ILogger<SkincareAllModel> logger, ProductManager productManager, OrderManager orderManager, CategoryManager categoryManager)
         {
             this.logger = logger;
             this.productManager = productManager;
             this.orderManager = orderManager;
+            this.categoryManager = categoryManager; // Inject CategoryManager
         }
 
-        public void OnGet(int pageNumber = 1, string sortBy = "NameAsc", string searchQuery = "")
+        public void OnGet(int pageNumber = 1, string sortBy = "NameAsc", string searchQuery = "", string filterCategory = "")
         {
             CurrentPage = pageNumber;
             SortBy = sortBy;
             SearchQuery = searchQuery;
+            FilterCategory = filterCategory;
 
-            ViewData["SearchTarget"] = "/SkincareAll";
-            ViewData["SearchQuery"] = searchQuery;
+            // Populate category options
+            var categories = categoryManager.GetCategoriesByType("Skincare");  // Assuming 'Skincare' type
+            CategoryOptions = categories.Select(c => new SelectListItem
+            {
+                Text = c.Name,
+                Value = c.Name
+            }).ToList();
 
+            // Default "All Categories" option
+            CategoryOptions.Insert(0, new SelectListItem { Text = "All Categories", Value = "" });
+
+            // Apply category filter
             List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts(pageNumber, PageSize, SortBy);
 
             if (!string.IsNullOrEmpty(searchQuery))
             {
-                allSkincareProducts = allSkincareProducts.Where(p => p.Name.Contains(searchQuery, System.StringComparison.OrdinalIgnoreCase)).ToList();
+                allSkincareProducts = allSkincareProducts.Where(p => p.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
             }
 
-            TotalPages = (int)Math.Ceiling(productManager.GetTotalMakeupProductsCount() / (double)PageSize);
+            if (!string.IsNullOrEmpty(filterCategory))
+            {
+                allSkincareProducts = allSkincareProducts.Where(p => p.Category.Name.Equals(filterCategory, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+
+            TotalPages = (int)Math.Ceiling(productManager.GetTotaSkincareProductsCount() / (double)PageSize);
             SkincareProducts = allSkincareProducts;
         }
+
         public IActionResult OnPostCart(int id, int quantity)
         {
             var userIdClaim = User.FindFirstValue("Id");
@@ -62,7 +81,6 @@ namespace WebApp.Pages
                 try
                 {
                     orderManager.AddItemToCart(userId, id, quantity);
-
                     TempData["SuccessMessage"] = "Item successfully added to your cart.";
                     return RedirectToPage();
                 }
@@ -76,6 +94,7 @@ namespace WebApp.Pages
 
             return RedirectToPage("/Login");
         }
-
     }
+
 }
+

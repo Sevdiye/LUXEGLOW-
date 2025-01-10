@@ -7,7 +7,7 @@
 <h1 class="text-center" style="margin:30px">Makeup Products</h1>
 
 <div class="d-flex justify-content-between mb-4">
-    <div>
+    <div class="d-flex">
         <form method="get">
             <label for="sortBy">Sort by:</label>
             <select id="sortBy" class="form-control" asp-for="SortBy" onchange="this.form.submit()">
@@ -18,7 +18,23 @@
             </select>
         </form>
     </div>
+
+    <div class="d-flex">
+        <form method="get">
+            <label for="categoryFilter" class="ml-3">Category:</label>
+            <select id="categoryFilter" class="form-control" asp-for="SelectedCategory" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                @foreach (var category in Model.MakeupCategories)
+                {
+                    <option value="@category.Name" selected="@((Model.SelectedCategory == category.Name) ? "selected" : null)">
+                        @category.Name
+                    </option>
+                }
+            </select>
+        </form>
+    </div>
 </div>
+
 
 @if (Model.MakeupProducts?.Any() == true)
 {

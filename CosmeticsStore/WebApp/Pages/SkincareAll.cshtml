@@ -1,13 +1,13 @@
 ﻿@page
 @model WebApp.Pages.SkincareAllModel
 @{
-    ViewData["Title"] = "Skincare Products";
+    ViewData["Title"] = "SkincareAll";
 }
 
 <h1 class="text-center" style="margin:30px">Skincare Products</h1>
 
 <div class="d-flex justify-content-between mb-4">
-    <div>
+    <div class="d-flex">
         <form method="get">
             <label for="sortBy">Sort by:</label>
             <select id="sortBy" class="form-control" asp-for="SortBy" onchange="this.form.submit()">
@@ -15,6 +15,21 @@
                 <option value="NameDesc" selected="@((Model.SortBy == "NameDesc") ? "selected" : null)">Name (Z to A)</option>
                 <option value="PriceAsc" selected="@((Model.SortBy == "PriceAsc") ? "selected" : null)">Price (Low to High)</option>
                 <option value="PriceDesc" selected="@((Model.SortBy == "PriceDesc") ? "selected" : null)">Price (High to Low)</option>
+            </select>
+        </form>
+    </div>
+
+ 
+    <div class="d-flex">
+        <form method="get">
+            <label for="categoryFilter" class="ml-3">Category:</label>
+            <select id="categoryFilter" class="form-control" asp-for="SelectedCategory" onchange="this.form.submit()">
+                @foreach (var category in Model.CategoryOptions)
+                {
+                    <option value="@category.Value" selected="@((Model.SelectedCategory == category.Value) ? "selected" : null)">
+                        @category.Text
+                    </option>
+                }
             </select>
         </form>
     </div>

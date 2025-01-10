@@ -9,5 +9,6 @@ namespace DataAcceessLayer
         List<Category> GetAllCategories();
         void UpdateCategory(Category category);
         Category GetCategoryById(int categoryId);
+        List<Category> GetCategoriesByType(string type);
     }
 }
