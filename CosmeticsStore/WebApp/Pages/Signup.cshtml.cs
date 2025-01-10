@@ -45,17 +45,17 @@ namespace WebApp.Pages
                     UserRole.Customer
                 );
 
-                // Send confirmation email
-                var subject = "Welcome to LuxeGlow!";
-                var body = $@"
-            <p>Dear {Registration.FirstName},</p>
-            <p>Thank you for registering at LuxeGlow.</p>
-            <p>You can now log in and enjoy our services.</p>
-            <p>Best regards, <br/> LuxeGlow Team</p>";
+            //    // Send confirmation email
+            //    var subject = "Welcome to LuxeGlow!";
+            //    var body = $@"
+            //<p>Dear {Registration.FirstName},</p>
+            //<p>Thank you for registering at LuxeGlow.</p>
+            //<p>You can now log in and enjoy our services.</p>
+            //<p>Best regards, <br/> LuxeGlow Team</p>";
 
-                emailStrategy.SendEmail(Registration.EmailAddress, subject, body);
+            //    emailStrategy.SendEmail(Registration.EmailAddress, subject, body);
 
-                TempData["SuccessMessage"] = "Thank you for registering! A confirmation email has been sent to your email address.";
+            //    TempData["SuccessMessage"] = "Thank you for registering! A confirmation email has been sent to your email address. Now you can login";
             }
             catch (Exception ex)
             {
