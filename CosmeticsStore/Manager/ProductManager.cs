@@ -13,12 +13,10 @@ namespace Manager
         {
             this.productDAO = product;
         }
-
         public void AddProduct(Product product)
         {
             this.productDAO.AddProduct(product);
         }
-
         public void UpdateProduct(Product product)
         {
             this.productDAO.UpdateProduct(product);
@@ -28,7 +26,6 @@ namespace Manager
         {
             this.productDAO.DeleteProduct(productId);
         }
-
         public Product GetProductById(int productId)
         {
             return this.productDAO.GetProductById(productId);
@@ -38,11 +35,6 @@ namespace Manager
         {
             return this.productDAO.GetAllProducts();
         }
-
-        //public List<Makeup> GetAllMakeupProducts()
-        //{
-        //    return this.productDAO.GetAllMakeupProducts();
-        //}
         public List<Makeup> GetAllMakeupProducts(int pageNumber, int pageSize, string sortBy)
         {
             return this.productDAO.GetAllMakeupProducts(pageNumber, pageSize, sortBy);

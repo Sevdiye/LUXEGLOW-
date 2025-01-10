@@ -37,16 +37,5 @@ namespace Entity
             this.type = type;
             this.image = image;
         }
-        public decimal CalculateShippingCost()
-        {   
-            if (Price > 50)
-            {
-                return 0m; 
-            }
-            else
-            {
-                return 5m;
-            }
-        }
     }
 }

@@ -14,13 +14,10 @@ namespace Manager
             _orderDAO = orderDAO;
         }
 
-        // Add an order item (adds to the cart or creates a new cart if none exists)
-
         public void AddItemToCart(int userId, int productId, int quantity)
         {
             try
             {
-                // Call the DAO method to handle adding items to the cart
                 _orderDAO.AddItemToCart(userId, productId, quantity);
             }
             catch (Exception ex)
@@ -28,7 +25,6 @@ namespace Manager
                 throw new Exception("Error while adding an item to the cart.", ex);
             }
         }
-        // Get the cart for a specific user by userId
         public Order GetCartByUserId(int userId)
         {
             try
@@ -40,8 +36,6 @@ namespace Manager
                 throw new Exception("Error while retrieving the cart.", ex);
             }
         }
-
-        // Get all orders by userId
         public List<Order> GetOrdersByUserId(int userId)
         {
             try
@@ -53,8 +47,6 @@ namespace Manager
                 throw new Exception("Error while retrieving orders by user.", ex);
             }
         }
-
-        // Get all orders in the system
         public List<Order> GetAllOrders()
         {
             try
@@ -66,8 +58,6 @@ namespace Manager
                 throw new Exception("Error while retrieving all orders.", ex);
             }
         }
-
-        // Get the order details by orderId
         public Order GetOrderById(int orderId)
         {
             try
@@ -79,8 +69,6 @@ namespace Manager
                 throw new Exception("Error while retrieving the order by ID.", ex);
             }
         }
-
-        // Get the items of an order by orderId
         public List<OrderItem> GetOrderItemsByOrderId(int orderId)
         {
             try
@@ -92,8 +80,6 @@ namespace Manager
                 throw new Exception("Error while retrieving order items by order ID.", ex);
             }
         }
-
-        // Update the total amount of the order
         public void UpdateOrderTotalAmount(Order order)
         {
             try
@@ -105,8 +91,6 @@ namespace Manager
                 throw new Exception("Error while updating the order total amount.", ex);
             }
         }
-
-        // Update the total amount of the order by orderId
         public void UpdateOrderTotalAmount(int orderId)
         {
             try
@@ -118,8 +102,6 @@ namespace Manager
                 throw new Exception("Error while updating the order total amount by order ID.", ex);
             }
         }
-
-        // Cancel an order by orderId
         public void CancelOrder(int orderId)
         {
             try
@@ -131,9 +113,6 @@ namespace Manager
                 throw new Exception("Error while canceling the order.", ex);
             }
         }
-
-
-        // Get the product category purchase count
         public Dictionary<string, int> GetProductCategoryPurchaseCount()
         {
             try
@@ -145,8 +124,6 @@ namespace Manager
                 throw new Exception("Error while retrieving product category purchase count.", ex);
             }
         }
-
-        // Remove an order item
         public void RemoveOrderItem(int orderId, int productId)
         {
             try
@@ -159,7 +136,6 @@ namespace Manager
             }
         }
 
-        // Update the quantity of an order item
         public void UpdateOrderItemQuantity(int orderId, int productId, int newQuantity)
         {
             try
@@ -216,7 +192,5 @@ namespace Manager
             }
           
         }
-
-
     }
 }

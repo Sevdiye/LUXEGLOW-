@@ -13,7 +13,6 @@ namespace Manager
         {
             _reviewDAO = reviewDAO;
         }
-
         public void AddReview(Review review)
         {
             if (review == null)
@@ -28,7 +27,6 @@ namespace Manager
 
             _reviewDAO.AddReview(review);
         }
-
         public List<Review> GetReviewsByProduct(int productId)
         {
             if (productId <= 0)
@@ -38,7 +36,6 @@ namespace Manager
 
             return _reviewDAO.GetReviewsByProduct(productId);
         }
-
         public List<Review> GetReviewsByUser(int userId)
         {
             if (userId <= 0)
@@ -48,7 +45,6 @@ namespace Manager
 
             return _reviewDAO.GetReviewsByUser(userId);
         }
-
         public void UpdateReview(Review review)
         {
             if (review == null)
@@ -63,7 +59,6 @@ namespace Manager
 
             _reviewDAO.UpdateReview(review);
         }
-
         public void DeleteReview(int reviewId)
         {
             if (reviewId <= 0)

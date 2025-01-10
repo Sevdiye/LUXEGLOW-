@@ -89,7 +89,6 @@ namespace DataAcceessLayer
                 throw new Exception("Error while deleting the category from the database.", ex);
             }
         }
-
         public List<Category> GetAllCategories()
         {
             List<Category> categories = new List<Category>();
@@ -124,7 +123,6 @@ namespace DataAcceessLayer
 
             return categories;
         }
-
         public Category GetCategoryById(int categoryId)
         {
             string query = "SELECT Id, Name, Type FROM Category WHERE Id = @Id";

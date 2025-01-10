@@ -118,8 +118,6 @@ namespace DataAcceessLayer
                         command.ExecuteNonQuery();
                     }
                 }
-
-                // Update specific product type details
                 if (product is Makeup makeup)
                 {
                     UpdateMakeupProduct(makeup);
@@ -159,7 +157,6 @@ namespace DataAcceessLayer
                 throw new Exception("Error while updating the makeup product details.", ex);
             }
         }
-
         private void UpdateSkincareProduct(Skincare skincare)
         {
             try
@@ -183,12 +180,10 @@ namespace DataAcceessLayer
                 throw new Exception("Error while updating the skincare product details.", ex);
             }
         }
-
         public void DeleteProduct(int productId)
         {
             try
             {
-                
                 string productTypeQuery = "SELECT Type FROM Product WHERE Id = @Id";
 
                 using (SqlConnection connection = GetConnection())
@@ -310,9 +305,6 @@ namespace DataAcceessLayer
 
             return null;
         }
-
-
-
         public Makeup GetMakeupById(int productId, string name, decimal price, string description, Category category, int quantity, byte[] image)
         {
             string query = "SELECT Color, FinishType, Coverage FROM Makeup WHERE fk_id = @ProductId";
@@ -442,56 +434,6 @@ namespace DataAcceessLayer
             return products;
         }
 
-
-
-
-        //public List<Makeup> GetAllMakeupProducts()
-        //{
-        //    List<Makeup> makeupProducts = new List<Makeup>();
-
-        //    string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Image, M.Color, M.FinishType, M.Coverage " +
-        //                   "FROM Product P " +
-        //                   "INNER JOIN Makeup M ON P.Id = M.fk_id " +
-        //                   "WHERE P.Type = 'Makeup'";
-        //    try
-        //    {
-        //        using (SqlConnection connection = GetConnection())
-        //        {
-        //            connection.Open();
-        //            using (SqlCommand command = new SqlCommand(query, connection))
-        //            {
-        //                using (SqlDataReader reader = command.ExecuteReader())
-        //                {
-        //                    while (reader.Read())
-        //                    {
-        //                        int id = reader.GetInt32(0);
-        //                        string name = reader.GetString(1);
-        //                        decimal price = reader.GetDecimal(2);
-        //                        string description = reader.GetString(3);
-        //                        int categoryId = reader.GetInt32(4);
-        //                        int quantity = reader.GetInt32(5);
-        //                        byte[] image = (byte[])reader["Image"];
-
-        //                        string color = reader.GetString(7);
-        //                        FinishType finishType = Enum.Parse<FinishType>(reader.GetString(8));
-        //                        Coverage coverage = Enum.Parse<Coverage>(reader.GetString(9));
-
-        //                        Category category = new CategoryDAO().GetCategoryById(categoryId);
-
-        //                        Makeup makeup = new Makeup(id, name, price, description, category, quantity, "Makeup", color, finishType, coverage, image);
-        //                        makeupProducts.Add(makeup);
-        //                    }
-        //                }
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        throw new Exception($"Error fetching makeup products. Details: {ex.Message}", ex);
-        //    }
-
-        //    return makeupProducts;
-        //}
         public List<Makeup> GetAllMakeupProducts(int pageNumber, int pageSize, string sortBy)
         {
             List<Makeup> makeupProducts = new List<Makeup>();
@@ -626,53 +568,6 @@ namespace DataAcceessLayer
             return products;
         }
 
-
-        //public List<Skincare> GetAllSkincareProducts()
-        //{
-        //    List<Skincare> skincareProducts = new List<Skincare>();
-
-        //    string query = "SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Image, S.SkinType, S.HowToUse " +
-        //                   "FROM Product P " +
-        //                   "INNER JOIN Skincare S ON P.Id = S.fk_id " +
-        //                   "WHERE P.Type = 'Skincare'";
-        //    try
-        //    {
-        //        using (SqlConnection connection = GetConnection())
-        //        {
-        //            connection.Open();
-        //            using (SqlCommand command = new SqlCommand(query, connection))
-        //            {
-        //                using (SqlDataReader reader = command.ExecuteReader())
-        //                {
-        //                    while (reader.Read())
-        //                    {
-        //                        int id = reader.GetInt32(0);
-        //                        string name = reader.GetString(1);
-        //                        decimal price = reader.GetDecimal(2);
-        //                        string description = reader.GetString(3);
-        //                        int categoryId = reader.GetInt32(4);
-        //                        int quantity = reader.GetInt32(5);
-        //                        byte[] image = (byte[])reader["Image"];
-        //                        SkinType skinType = Enum.Parse<SkinType>(reader.GetString(7));
-        //                        string howToUse = reader.GetString(8);
-
-        //                        Category category = new CategoryDAO().GetCategoryById(categoryId);
-
-        //                        Skincare skincare = new Skincare(id, name, price, description, category, quantity, "Skincare", skinType, howToUse, image);
-        //                        skincareProducts.Add(skincare);
-        //                    }
-        //                }
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        throw new Exception($"Error fetching skincare products. Details: {ex.Message}", ex);
-        //    }
-        //    return skincareProducts;
-        //}
-
-
         public List<Skincare> GetAllSkincareProducts(int pageNumber, int pageSize, string sortBy)
         {
             List<Skincare> skincareProducts = new List<Skincare>();
@@ -735,83 +630,6 @@ namespace DataAcceessLayer
             return skincareProducts;
         }
 
-
-
-        // Get products by category (for personalized recommendations)
-//        public List<Product> GetProductsByCategory(string categoryName, int maxProducts)
-//        {
-//            List<Product> products = new List<Product>();
-
-//            // Ensure categoryName is not null or empty before passing it to the query
-//            if (string.IsNullOrEmpty(categoryName))
-//            {
-//                throw new ArgumentException("Category name cannot be null or empty", nameof(categoryName));
-//            }
-
-//            string query = @"
-//SELECT 
-//    p.id, 
-//    p.name, 
-//    p.price, 
-//    p.description, 
-//    c.name AS category_name, 
-//    p.quantity, 
-//    p.type, 
-//    p.image, 
-//    p.fk_category_id
-//FROM 
-//    Product p
-//JOIN 
-//    Category c 
-//ON 
-//    p.fk_category_id = c.id
-//WHERE 
-//    c.name = @CategoryName
-//ORDER BY 
-//    p.name;"; 
-
-//            try
-//            {
-//                using (SqlConnection connection = GetConnection())
-//                {
-//                    connection.Open();
-//                    using (SqlCommand command = new SqlCommand(query, connection))
-//                    {
-//                        command.Parameters.AddWithValue("@CategoryName", categoryName);
-
-//                        using (SqlDataReader reader = command.ExecuteReader())
-//                        {
-//                            while (reader.Read() && products.Count < maxProducts)
-//                            {
-//                                int productId = reader.GetInt32(0);
-//                                string productName = reader.GetString(1);
-//                                decimal productPrice = reader.GetDecimal(2);
-//                                string productDescription = reader.IsDBNull(3) ? null : reader.GetString(3);
-//                                string productCategory = reader.GetString(4);
-//                                int productQuantity = reader.GetInt32(5);
-//                                string productType = reader.IsDBNull(6) ? null : reader.GetString(6);  // Fetch product type
-//                                byte[] productImage = reader["image"] as byte[];
-
-//                                // Create a Category object with the correct category name
-//                                Category category = new Category(reader.GetInt32(8), productCategory, "");  // Correctly fetch fk_category_id and assign
-
-//                                // Create the Product object, including the type
-//                                Product product = new Product(productId, productName, productPrice, productDescription, category, productQuantity, productType, productImage);
-
-//                                // Add the product to the list
-//                                products.Add(product);
-//                            }
-//                        }
-//                    }
-//                }
-//            }
-//            catch (SqlException ex)
-//            {
-//                throw new Exception("Error while retrieving products by category from the database.", ex);
-//            }
-
-//            return products;
-//        }
         public List<Product> GetProductsByCategory(int categoryId, int limit)
         {
             var products = new List<Product>();
@@ -1008,6 +826,5 @@ namespace DataAcceessLayer
                 throw new Exception($"Error counting products. Details: {ex.Message}", ex);
             }
         }
-
     }
 }

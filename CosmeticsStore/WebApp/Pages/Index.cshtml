@@ -41,7 +41,7 @@
                         <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)" class="card-img-top img-fluid rounded product-image" alt="@product.Name" />
                         <div class="card-body">
                             <h5 class="card-title">@product.Name</h5>
-                            <p class="card-text">Price: @product.Price</p>
+                            <p class="card-text">Price: € @product.Price</p>
                             <div class="d-flex justify-content-center">
                                 <a asp-page="/Product" asp-route-id="@product.Id" class="btn btn-custom">View Details</a>
                                @*  <a asp-page="/Cart" asp-route-id="@product.Id" class="ml-3">
@@ -67,7 +67,7 @@
                             <img src="data:image/png;base64,@Convert.ToBase64String(product.Image)" class="card-img-top img-fluid" alt="@product.Name" />
                             <div class="card-body">
                                 <h5 class="card-title">@product.Name</h5>
-                                <p class="card-text">Price: @product.Price</p>
+                                <p class="card-text">Price: € @product.Price</p>
                                 <a asp-page="/Product" asp-route-id="@product.Id" class="btn btn-custom">View Details</a>
                             </div>
                         </div>

@@ -113,7 +113,7 @@
             label2.Size = new Size(157, 32);
             label2.TabIndex = 4;
             label2.Text = "All categories";
-            label2.Click += label2_Click;
+           // label2.Click += label2_Click;
             // 
             // button1
             // 
@@ -133,7 +133,7 @@
             button2.BackColor = Color.PaleVioletRed;
             button2.Font = new Font("Segoe UI", 14F);
             button2.ForeColor = Color.White;
-            button2.Location = new Point(782, 191);
+            button2.Location = new Point(792, 191);
             button2.Name = "button2";
             button2.Size = new Size(129, 58);
             button2.TabIndex = 6;

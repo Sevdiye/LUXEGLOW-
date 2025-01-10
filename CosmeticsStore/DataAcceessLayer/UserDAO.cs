@@ -65,7 +65,6 @@ namespace DataAcceessLayer
                 throw new Exception("Error adding user to the database.", ex);
             }
         }
-
         public void UpdateUser(UserEntity user)
         {
             string query = "UPDATE [User] SET first_name = @FirstName, last_name = @LastName, " +
@@ -100,7 +99,6 @@ namespace DataAcceessLayer
                 throw new Exception("Error updating user in the database.", ex);
             }
         }
-
         public List<UserEntity> GetAllUsers()
         {
             List<UserEntity> users = new List<UserEntity>();

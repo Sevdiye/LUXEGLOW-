@@ -64,7 +64,6 @@ namespace WebApp.Pages
                     return RedirectToPage("/Cart");
                 }
 
-                // Update product quantities
                 foreach (var item in Cart.OrderItems)
                 {
                     orderManager.UpdateProductQuantity(item.Product.Id, item.Quantity);
@@ -83,7 +82,7 @@ namespace WebApp.Pages
                            $"<strong>Order Date:</strong> {currentDate.ToString("yyyy-MM-dd")}<br><br>" + 
                            "Thank you for shopping with us!";
 
-                emailStrategy.SendEmail(user.Email, subject, body);  // Send confirmation email
+                emailStrategy.SendEmail(user.Email, subject, body);  
 
                 TempData["SuccessMessage"] = "Your order has been placed successfully!";
                 return RedirectToPage("/Index");

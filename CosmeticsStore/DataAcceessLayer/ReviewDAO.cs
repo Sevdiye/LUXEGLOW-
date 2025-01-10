@@ -31,7 +31,6 @@ namespace DataAcceessLayer
                 throw new Exception("Error while adding a new review to the database.", ex);
             }
         }
-
         public List<Review> GetReviewsByProduct(int productId)
         {
             string query = @"
@@ -57,7 +56,6 @@ namespace DataAcceessLayer
                         {
                             while (reader.Read())
                             {
-                                // Construct objects
                                 var user = new UserEntity(
                                     reader.GetInt32(3),
                                     reader.GetString(4),  // first_name
@@ -113,7 +111,6 @@ namespace DataAcceessLayer
 
             return reviews;
         }
-
 
         public List<Review> GetReviewsByUser(int userId)
         {
@@ -283,8 +280,5 @@ namespace DataAcceessLayer
 
             return reviews;
         }
-
-
-
     }
 }

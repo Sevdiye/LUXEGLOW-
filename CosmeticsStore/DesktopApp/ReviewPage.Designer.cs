@@ -35,12 +35,18 @@
             label2 = new Label();
             btnDelete = new Button();
             cbSort = new ComboBox();
-            label3 = new Label();
             label4 = new Label();
             checkedListBoxStars = new CheckedListBox();
+            btnSearch = new Button();
+            txtSearch = new TextBox();
+            label5 = new Label();
+            panel2 = new Panel();
+            label7 = new Label();
+            label8 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewReviews).BeginInit();
+            panel2.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
@@ -75,7 +81,7 @@
             // dataGridViewReviews
             // 
             dataGridViewReviews.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewReviews.Location = new Point(67, 226);
+            dataGridViewReviews.Location = new Point(46, 314);
             dataGridViewReviews.Name = "dataGridViewReviews";
             dataGridViewReviews.RowHeadersWidth = 51;
             dataGridViewReviews.Size = new Size(962, 649);
@@ -85,7 +91,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 14F);
-            label2.Location = new Point(67, 171);
+            label2.Location = new Point(46, 265);
             label2.Name = "label2";
             label2.Size = new Size(127, 32);
             label2.TabIndex = 8;
@@ -96,9 +102,9 @@
             btnDelete.BackColor = Color.PaleVioletRed;
             btnDelete.Font = new Font("Segoe UI", 14F);
             btnDelete.ForeColor = Color.White;
-            btnDelete.Location = new Point(1111, 807);
+            btnDelete.Location = new Point(63, 162);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(225, 68);
+            btnDelete.Size = new Size(146, 54);
             btnDelete.TabIndex = 9;
             btnDelete.Text = "Delete";
             btnDelete.UseVisualStyleBackColor = false;
@@ -107,27 +113,18 @@
             // cbSort
             // 
             cbSort.FormattingEnabled = true;
-            cbSort.Items.AddRange(new object[] { "ID asc, ID desc, User asc, User desc, Product asc, Product desc, Description asc, Description desc, Stars asc, Stars desc" });
-            cbSort.Location = new Point(1220, 223);
+            cbSort.Items.AddRange(new object[] { "ID asc", "ID desc,", "User ID asc", "User desc", "Product ID asc", "Product ID desc", "Description asc", "Description desc", "Stars asc", "Stars desc" });
+            cbSort.Location = new Point(144, 24);
             cbSort.Name = "cbSort";
             cbSort.Size = new Size(169, 28);
             cbSort.TabIndex = 10;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F);
-            label3.Location = new Point(1111, 223);
-            label3.Name = "label3";
-            label3.Size = new Size(85, 28);
-            label3.TabIndex = 11;
-            label3.Text = "Sort by: ";
+            cbSort.SelectedIndexChanged += cbSort_SelectedIndexChanged;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 12F);
-            label4.Location = new Point(1111, 288);
+            label4.Location = new Point(17, 87);
             label4.Name = "label4";
             label4.Size = new Size(58, 28);
             label4.TabIndex = 12;
@@ -136,10 +133,73 @@
             // checkedListBoxStars
             // 
             checkedListBoxStars.FormattingEnabled = true;
-            checkedListBoxStars.Location = new Point(1111, 344);
+            checkedListBoxStars.Location = new Point(17, 129);
             checkedListBoxStars.Name = "checkedListBoxStars";
             checkedListBoxStars.Size = new Size(296, 180);
             checkedListBoxStars.TabIndex = 13;
+            checkedListBoxStars.SelectedIndexChanged += checkedListBoxStars_SelectedIndexChanged;
+            // 
+            // btnSearch
+            // 
+            btnSearch.BackColor = SystemColors.ControlDarkDark;
+            btnSearch.Font = new Font("Segoe UI", 10F);
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Location = new Point(1479, 183);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(105, 43);
+            btnSearch.TabIndex = 18;
+            btnSearch.Text = "Search";
+            btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(1073, 199);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(351, 27);
+            txtSearch.TabIndex = 17;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 12F);
+            label5.Location = new Point(1073, 158);
+            label5.Name = "label5";
+            label5.Size = new Size(70, 28);
+            label5.TabIndex = 16;
+            label5.Text = "Search";
+            // 
+            // panel2
+            // 
+            panel2.BackColor = Color.WhiteSmoke;
+            panel2.Controls.Add(label7);
+            panel2.Controls.Add(checkedListBoxStars);
+            panel2.Controls.Add(label4);
+            panel2.Controls.Add(cbSort);
+            panel2.Location = new Point(1073, 314);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(351, 337);
+            panel2.TabIndex = 30;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 12F);
+            label7.Location = new Point(17, 24);
+            label7.Name = "label7";
+            label7.Size = new Size(85, 28);
+            label7.TabIndex = 19;
+            label7.Text = "Sort by: ";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI", 8F);
+            label8.Location = new Point(29, 228);
+            label8.Name = "label8";
+            label8.Size = new Size(230, 19);
+            label8.TabIndex = 31;
+            label8.Text = "Select the review you want to delete";
             // 
             // ReviewPage
             // 
@@ -147,11 +207,12 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.MistyRose;
             ClientSize = new Size(1697, 1002);
-            Controls.Add(checkedListBoxStars);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(cbSort);
+            Controls.Add(label8);
+            Controls.Add(panel2);
+            Controls.Add(btnSearch);
+            Controls.Add(txtSearch);
             Controls.Add(btnDelete);
+            Controls.Add(label5);
             Controls.Add(label2);
             Controls.Add(dataGridViewReviews);
             Controls.Add(panel1);
@@ -162,6 +223,8 @@
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewReviews).EndInit();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -175,8 +238,13 @@
         private Label label2;
         private Button btnDelete;
         private ComboBox cbSort;
-        private Label label3;
         private Label label4;
         private CheckedListBox checkedListBoxStars;
+        private Button btnSearch;
+        private TextBox txtSearch;
+        private Label label5;
+        private Panel panel2;
+        private Label label7;
+        private Label label8;
     }
 }

@@ -66,12 +66,6 @@ namespace DesktopApp
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = displayData;
         }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnAddNewProduct_Click(object sender, EventArgs e)
         {
             CRUDPages.AddCategory addCategoryForm = new CRUDPages.AddCategory(categoryManager);
@@ -130,7 +124,6 @@ namespace DesktopApp
                 LoadCategoriesIntoGrid();
             }
         }
-
         private void SearchCategory(string searchTerm)
         {
             try
@@ -148,7 +141,6 @@ namespace DesktopApp
                 MessageBox.Show("An error occurred while searching categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void ApplySorting(List<Category> categoriesToSort)
         {
             try

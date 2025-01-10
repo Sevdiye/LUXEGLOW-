@@ -15,9 +15,7 @@ namespace Manager
         {
             _orderDAO = orderDAO;
             _productDAO = productDAO;
-            
         }
-  
         public List<Product> GetMostPurchasedProducts()
         {
             try

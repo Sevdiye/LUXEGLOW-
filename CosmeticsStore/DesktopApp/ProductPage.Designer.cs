@@ -42,6 +42,13 @@
             label4 = new Label();
             tabControl1 = new TabControl();
             tabPageAllPr = new TabPage();
+            panel2 = new Panel();
+            label7 = new Label();
+            cbSort = new ComboBox();
+            label6 = new Label();
+            checkedListBoxCategory = new CheckedListBox();
+            label8 = new Label();
+            label5 = new Label();
             lblPageNumber = new Label();
             btnNext = new Button();
             btnPrevious = new Button();
@@ -60,6 +67,7 @@
             ((System.ComponentModel.ISupportInitialize)dataGridViewProducts).BeginInit();
             tabControl1.SuspendLayout();
             tabPageAllPr.SuspendLayout();
+            panel2.SuspendLayout();
             tabPageSkincarePr.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewSkincare).BeginInit();
             tabPageMakeupPr.SuspendLayout();
@@ -100,7 +108,7 @@
             label3.AutoSize = true;
             label3.BackColor = Color.WhiteSmoke;
             label3.Font = new Font("Segoe UI", 8F);
-            label3.Location = new Point(1115, 522);
+            label3.Location = new Point(665, 88);
             label3.Name = "label3";
             label3.Size = new Size(239, 19);
             label3.TabIndex = 13;
@@ -111,11 +119,11 @@
             button2.BackColor = Color.PaleVioletRed;
             button2.Font = new Font("Segoe UI", 14F);
             button2.ForeColor = Color.White;
-            button2.Location = new Point(1115, 425);
+            button2.Location = new Point(721, 27);
             button2.Name = "button2";
-            button2.Size = new Size(238, 68);
+            button2.Size = new Size(127, 58);
             button2.TabIndex = 12;
-            button2.Text = "Delete product";
+            button2.Text = "Delete";
             button2.UseVisualStyleBackColor = false;
             button2.Click += button2_Click;
             // 
@@ -124,11 +132,11 @@
             btnAddNewProduct.BackColor = Color.PaleVioletRed;
             btnAddNewProduct.Font = new Font("Segoe UI", 14F);
             btnAddNewProduct.ForeColor = Color.White;
-            btnAddNewProduct.Location = new Point(1115, 70);
+            btnAddNewProduct.Location = new Point(63, 27);
             btnAddNewProduct.Name = "btnAddNewProduct";
-            btnAddNewProduct.Size = new Size(236, 68);
+            btnAddNewProduct.Size = new Size(127, 58);
             btnAddNewProduct.TabIndex = 8;
-            btnAddNewProduct.Text = "Add new product";
+            btnAddNewProduct.Text = "Add";
             btnAddNewProduct.UseVisualStyleBackColor = false;
             btnAddNewProduct.Click += btnAddNewProduct_Click;
             // 
@@ -137,11 +145,11 @@
             button1.BackColor = Color.PaleVioletRed;
             button1.Font = new Font("Segoe UI", 14F);
             button1.ForeColor = Color.White;
-            button1.Location = new Point(1116, 229);
+            button1.Location = new Point(384, 27);
             button1.Name = "button1";
-            button1.Size = new Size(238, 68);
+            button1.Size = new Size(127, 58);
             button1.TabIndex = 11;
-            button1.Text = "Edit product";
+            button1.Text = "Edit ";
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
             // 
@@ -158,10 +166,10 @@
             // dataGridViewProducts
             // 
             dataGridViewProducts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewProducts.Location = new Point(17, 45);
+            dataGridViewProducts.Location = new Point(22, 149);
             dataGridViewProducts.Name = "dataGridViewProducts";
             dataGridViewProducts.RowHeadersWidth = 51;
-            dataGridViewProducts.Size = new Size(981, 615);
+            dataGridViewProducts.Size = new Size(981, 515);
             dataGridViewProducts.TabIndex = 9;
             dataGridViewProducts.CellContentClick += dataGridViewProducts_CellContentClick;
             // 
@@ -170,7 +178,7 @@
             btnSearch.BackColor = SystemColors.ControlDarkDark;
             btnSearch.Font = new Font("Segoe UI", 10F);
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(705, 212);
+            btnSearch.Location = new Point(1403, 71);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(105, 43);
             btnSearch.TabIndex = 18;
@@ -180,18 +188,18 @@
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(64, 221);
+            txtSearch.Location = new Point(1045, 80);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(583, 27);
+            txtSearch.Size = new Size(327, 27);
             txtSearch.TabIndex = 17;
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 14F);
-            label4.Location = new Point(64, 174);
+            label4.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label4.Location = new Point(1045, 43);
             label4.Name = "label4";
-            label4.Size = new Size(85, 32);
+            label4.Size = new Size(70, 28);
             label4.TabIndex = 16;
             label4.Text = "Search";
             // 
@@ -208,6 +216,12 @@
             // 
             // tabPageAllPr
             // 
+            tabPageAllPr.Controls.Add(panel2);
+            tabPageAllPr.Controls.Add(btnSearch);
+            tabPageAllPr.Controls.Add(label8);
+            tabPageAllPr.Controls.Add(txtSearch);
+            tabPageAllPr.Controls.Add(label5);
+            tabPageAllPr.Controls.Add(label4);
             tabPageAllPr.Controls.Add(lblPageNumber);
             tabPageAllPr.Controls.Add(dataGridViewProducts);
             tabPageAllPr.Controls.Add(button1);
@@ -222,6 +236,78 @@
             tabPageAllPr.TabIndex = 2;
             tabPageAllPr.Text = "All products";
             tabPageAllPr.UseVisualStyleBackColor = true;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = Color.WhiteSmoke;
+            panel2.Controls.Add(label7);
+            panel2.Controls.Add(cbSort);
+            panel2.Controls.Add(label6);
+            panel2.Controls.Add(checkedListBoxCategory);
+            panel2.Location = new Point(1045, 149);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(327, 248);
+            panel2.TabIndex = 26;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 12F);
+            label7.Location = new Point(17, 24);
+            label7.Name = "label7";
+            label7.Size = new Size(85, 28);
+            label7.TabIndex = 19;
+            label7.Text = "Sort by: ";
+            // 
+            // cbSort
+            // 
+            cbSort.FormattingEnabled = true;
+            cbSort.Items.AddRange(new object[] { "ID asc", "ID desc", "Name asc", "Name desc", "Price asc ", "Price desc", "Category ID asc", "Category ID desc", "Quantity asc", "Quantity desc" });
+            cbSort.Location = new Point(128, 24);
+            cbSort.Name = "cbSort";
+            cbSort.Size = new Size(169, 28);
+            cbSort.TabIndex = 18;
+            cbSort.SelectedIndexChanged += cbSort_SelectedIndexChanged;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 12F);
+            label6.Location = new Point(17, 88);
+            label6.Name = "label6";
+            label6.Size = new Size(96, 28);
+            label6.TabIndex = 20;
+            label6.Text = "Category:";
+            // 
+            // checkedListBoxCategory
+            // 
+            checkedListBoxCategory.FormattingEnabled = true;
+            checkedListBoxCategory.Location = new Point(17, 135);
+            checkedListBoxCategory.Name = "checkedListBoxCategory";
+            checkedListBoxCategory.Size = new Size(296, 70);
+            checkedListBoxCategory.TabIndex = 21;
+            checkedListBoxCategory.SelectedIndexChanged += checkedListBoxCategory_SelectedIndexChanged;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI", 8F);
+            label8.Location = new Point(22, 88);
+            label8.Name = "label8";
+            label8.Size = new Size(207, 19);
+            label8.TabIndex = 25;
+            label8.Text = "Click to open add category page";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.BackColor = Color.WhiteSmoke;
+            label5.Font = new Font("Segoe UI", 8F);
+            label5.Location = new Point(334, 88);
+            label5.Name = "label5";
+            label5.Size = new Size(245, 19);
+            label5.TabIndex = 18;
+            label5.Text = "Select the product you want to update";
             // 
             // lblPageNumber
             // 
@@ -363,9 +449,6 @@
             BackColor = Color.MistyRose;
             ClientSize = new Size(1718, 1077);
             Controls.Add(tabControl1);
-            Controls.Add(btnSearch);
-            Controls.Add(txtSearch);
-            Controls.Add(label4);
             Controls.Add(label2);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
@@ -379,6 +462,8 @@
             tabControl1.ResumeLayout(false);
             tabPageAllPr.ResumeLayout(false);
             tabPageAllPr.PerformLayout();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
             tabPageSkincarePr.ResumeLayout(false);
             tabPageSkincarePr.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewSkincare).EndInit();
@@ -418,5 +503,12 @@
         private Button btnPreviousMakeup;
         private Label lblPageNumberSkincare;
         private Label lblPageNumberMakeup;
+        private Label label5;
+        private Label label8;
+        private Panel panel2;
+        private Label label7;
+        private ComboBox cbSort;
+        private Label label6;
+        private CheckedListBox checkedListBoxCategory;
     }
 }

@@ -22,7 +22,6 @@ namespace DesktopApp.CRUDPages
 
             LoadCategoriesIntoComboBox();
         }
-
         private void LoadCategoriesIntoComboBox()
         {
             try
@@ -48,7 +47,6 @@ namespace DesktopApp.CRUDPages
                 MessageBox.Show("An error occurred while loading categories: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
 
         protected override void WndProc(ref Message m)
         {
@@ -87,7 +85,6 @@ namespace DesktopApp.CRUDPages
 
             try
             {
-                // Check if the updated category name already exists (excluding the current category being updated)
                 bool categoryExists = categoryManager.GetAllCategories()
                                                       .Any(c => c.Name.Equals(newCategoryName, StringComparison.OrdinalIgnoreCase) && c.Id != categoryId);
 
@@ -97,7 +94,6 @@ namespace DesktopApp.CRUDPages
                     return;
                 }
 
-                // Proceed with updating the category
                 Category updatedCategory = new Category(categoryId, newCategoryName, newCategoryType);
                 categoryManager.UpdateCategory(updatedCategory);
 
@@ -111,9 +107,7 @@ namespace DesktopApp.CRUDPages
             {
                 MessageBox.Show("An error occurred while updating the category: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
-
         private void btnClosePage_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -134,16 +128,12 @@ namespace DesktopApp.CRUDPages
                 if (selectedCategory != null)
                 {
                     txtNameCategory.Text = selectedCategory.Name;
-
-                    // Check if the type exists in the cbbType items
                     if (cbbType.Items.Contains(selectedCategory.Type))
                     {
-                        cbbType.SelectedItem = selectedCategory.Type; // Set selected item based on type
+                        cbbType.SelectedItem = selectedCategory.Type; 
                     }
-
                 }
             }
         }
     }
-
 }

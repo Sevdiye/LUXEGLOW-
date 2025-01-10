@@ -14,7 +14,6 @@ namespace Entity
         private byte[] passwordSalt;
         private string address;
         private UserRole userRole;
-
         public int Id => id;
         public string FirstName => firstName;
         public string LastName => lastName;
@@ -25,7 +24,6 @@ namespace Entity
         public string Address => address;
         public UserRole UserRole => userRole;
 
-    
         public UserEntity(int id, string firstName, string lastName, string phoneNumber, string email, string password, byte[] passwordSalt, string address, UserRole userRole)
         {
             this.id = id;
@@ -38,9 +36,6 @@ namespace Entity
             this.address = address;
             this.userRole = userRole;
         }
-       // public UserEntity() { }
-        
-
         public bool ChangePassword(string oldPassword, string newPassword)
         {
             if (IsPassCorrect(oldPassword))
@@ -51,7 +46,6 @@ namespace Entity
             }
             return false;
         }
-
         public static byte[] GenerateSalt(int length = 32)
         {
             byte[] salt = new byte[length];
@@ -61,7 +55,6 @@ namespace Entity
             }
             return salt;
         }
-
         public static string HashPassword(string password, byte[] salt)
         {
             byte[] saltedPassword = Encoding.UTF8.GetBytes(password).Concat(salt).ToArray();
@@ -72,11 +65,9 @@ namespace Entity
                 return BitConverter.ToString(hashedPassword).Replace("-", "").ToLower();
             }
         }
-
         public bool IsPassCorrect(string inputPass)
         {
             return HashPassword(inputPass, this.PasswordSalt) == this.Password;
         }
-     
     }
 }

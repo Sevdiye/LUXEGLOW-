@@ -55,6 +55,21 @@ namespace DesktopApp
                 dataGridViewProducts.AutoGenerateColumns = true;
                 BindCategoriesToGrid(products);
 
+                // Change column names
+                dataGridViewProducts.Columns["Id"].HeaderText = "ID";
+                dataGridViewProducts.Columns["Name"].HeaderText = "Name";
+                dataGridViewProducts.Columns["Price"].HeaderText = "Price";
+                dataGridViewProducts.Columns["Description"].HeaderText = "Description";
+                dataGridViewProducts.Columns["Category"].HeaderText = "Category ID"; // Show Category ID
+                dataGridViewProducts.Columns["Quantity"].HeaderText = "Quantity";
+
+                // Bind Category ID to Category column
+                foreach (DataGridViewRow row in dataGridViewProducts.Rows)
+                {
+                    var product = (Product)row.DataBoundItem;
+                    row.Cells["Category"].Value = product.Category.Id; // Set Category ID
+                }
+
                 int totalProductCount = productManager.GetTotalProductsCount();
                 UpdatePaginationControls(currentPageProducts, totalProductCount, pageSizeProducts, btnPrevious, btnNext, lblPageNumber);
             }
@@ -64,12 +79,13 @@ namespace DesktopApp
             }
         }
 
+
+
         private void BindCategoriesToGrid(List<Product> products)
         {
             if (products != null && products.Count > 0)
             {
                 dataGridViewProducts.DataSource = products;
-                // dataGridViewProducts.Columns["Category"].Visible = false;
                 dataGridViewProducts.Columns["Image"].Visible = false;
             }
             else
@@ -170,6 +186,14 @@ namespace DesktopApp
                 dataGridViewMakeup.AutoGenerateColumns = true;
                 dataGridViewMakeup.DataSource = makeupProducts;
 
+                // Change column names
+                dataGridViewMakeup.Columns["Id"].HeaderText = "ID";
+                dataGridViewMakeup.Columns["Name"].HeaderText = "Name";
+                dataGridViewMakeup.Columns["Price"].HeaderText = "Price";
+                dataGridViewMakeup.Columns["Description"].HeaderText = "Description";
+                dataGridViewMakeup.Columns["Category"].HeaderText = "Category";
+                dataGridViewMakeup.Columns["Quantity"].HeaderText = "Quantity";
+
                 dataGridViewMakeup.Columns["Category"].Visible = false;
                 dataGridViewMakeup.Columns["Image"].Visible = false;
                 dataGridViewMakeup.Columns["Type"].Visible = false;
@@ -183,6 +207,7 @@ namespace DesktopApp
             }
         }
 
+
         private void LoadIntoGridSkincare()
         {
             try
@@ -190,6 +215,13 @@ namespace DesktopApp
                 var skincareProducts = productManager.GetAllSkincareProducts(currentPageSkincare, pageSizeSkincare, "NameAsc");
                 dataGridViewSkincare.AutoGenerateColumns = true;
                 dataGridViewSkincare.DataSource = skincareProducts;
+
+                dataGridViewSkincare.Columns["Id"].HeaderText = "ID";
+                dataGridViewSkincare.Columns["Name"].HeaderText = "Name";
+                dataGridViewSkincare.Columns["Price"].HeaderText = "Price";
+                dataGridViewSkincare.Columns["Description"].HeaderText = "Description";
+                dataGridViewSkincare.Columns["Category"].HeaderText = "Category";
+                dataGridViewSkincare.Columns["Quantity"].HeaderText = "Quantity";
 
                 dataGridViewSkincare.Columns["Category"].Visible = false;
                 dataGridViewSkincare.Columns["Image"].Visible = false;
@@ -203,6 +235,7 @@ namespace DesktopApp
                 MessageBox.Show("An error occurred while loading skincare products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
 
 
         private void button1_Click(object sender, EventArgs e)
@@ -281,6 +314,71 @@ namespace DesktopApp
                 currentPageMakeup--;
                 LoadIntoGridMakeup();
             }
+        }
+
+        private void checkedListBoxCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+        private void ApplySorting(List<Product> productsToSort)
+        {
+            try
+            {
+                if (cbSort.SelectedItem == null)
+                {
+                    MessageBox.Show("Please select a sorting option.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                switch (cbSort.SelectedItem.ToString())
+                {
+                    case "ID asc":
+                        productsToSort = productsToSort.OrderBy(p => p.Id).ToList();
+                        break;
+                    case "ID desc":
+                        productsToSort = productsToSort.OrderByDescending(p => p.Id).ToList();
+                        break;
+                    case "Name asc":
+                        productsToSort = productsToSort.OrderBy(p => p.Name).ToList();
+                        break;
+                    case "Name desc":
+                        productsToSort = productsToSort.OrderByDescending(p => p.Name).ToList();
+                        break;
+                    case "Price asc":
+                        productsToSort = productsToSort.OrderBy(p => p.Price).ToList();
+                        break;
+                    case "Price desc":
+                        productsToSort = productsToSort.OrderByDescending(p => p.Price).ToList();
+                        break;
+                    case "Category ID asc":
+                        productsToSort = productsToSort.OrderBy(p => p.Category.Id).ToList();
+                        break;
+                    case "Category ID desc":
+                        productsToSort = productsToSort.OrderByDescending(p => p.Category.Id).ToList();
+                        break;
+                    case "Quantity asc":
+                        productsToSort = productsToSort.OrderBy(p => p.Quantity).ToList();
+                        break;
+                    case "Quantity desc":
+                        productsToSort = productsToSort.OrderByDescending(p => p.Quantity).ToList();
+                        break;
+                    default:
+                        MessageBox.Show("Invalid sorting option selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                }
+
+                // After sorting, update the grid
+                BindCategoriesToGrid(productsToSort);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while sorting products: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void cbSort_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadIntoGrid();
         }
     }
 }

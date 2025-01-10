@@ -158,7 +158,6 @@ namespace DesktopApp.CRUDPages
                 HideMakeupControls();
             }
         }
-
         private void radioButtonSkincare_CheckedChanged(object sender, EventArgs e)
         {
             if (radioButtonSkincare.Checked)
@@ -205,7 +204,6 @@ namespace DesktopApp.CRUDPages
             txtHowToUse.Visible = false;
 
         }
-
         private void btnUploadPic_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
@@ -222,43 +220,8 @@ namespace DesktopApp.CRUDPages
                         productImageBytes = ms.ToArray();
                     }
                 }
-                //using (OpenFileDialog openFileDialog = new OpenFileDialog())
-                //{
-                //    openFileDialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
-
-                //    if (openFileDialog.ShowDialog() == DialogResult.OK)
-                //    {
-
-                //        string fileName = Path.GetFileName(openFileDialog.FileName);
-
-
-                //        string savePath = Path.Combine(Application.StartupPath, "wwwroot", "images", fileName);
-
-
-                //        string directoryPath = Path.GetDirectoryName(savePath);
-                //        if (!Directory.Exists(directoryPath))
-                //        {
-                //            Directory.CreateDirectory(directoryPath);
-                //        }
-
-
-                //        File.Copy(openFileDialog.FileName, savePath, overwrite: true);
-
-
-                //        pictureBox1.Image = Image.FromFile(savePath);
-
-
-                //        productImagePath = "/images/" + fileName;
-                //    }
-                //}
+                
             }
         }
-
-
-
-                private void pictureBox1_Click(object sender, EventArgs e)
-                {
-
-                }
     }
 }

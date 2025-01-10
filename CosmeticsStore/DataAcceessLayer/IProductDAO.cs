@@ -9,7 +9,6 @@ namespace DataAcceessLayer
         List<Makeup> GetAllMakeupProducts(int pageNumber, int pageSize, string sortBy);
         List<Product> GetAllProducts();
         List<Skincare> GetAllSkincareProducts(int pageNumber, int pageSize, string sortBy);
-
         Product GetProductById(int productId);
         void UpdateProduct(Product product);
         List<Product> GetMostSoldProducts();
@@ -19,8 +18,5 @@ namespace DataAcceessLayer
         int GetTotalProductsCount();
         Dictionary<int, int> GetCategoryPurchaseCountByUserId(int userId);
         List<Product> GetProductsByCategory(int categoryId, int limit);
-
-
-
     }
 }

@@ -50,7 +50,6 @@ namespace DesktopApp.CRUDPages
 
             try
             {
-                // Check if the category with the same name already exists
                 bool categoryExists = categoryManager.GetAllCategories()
                                                      .Any(c => c.Name.Equals(categoryName, StringComparison.OrdinalIgnoreCase));
 
@@ -60,14 +59,12 @@ namespace DesktopApp.CRUDPages
                     return;
                 }
 
-                // Proceed with adding the new category
                 Category newCategory = new Category(0, categoryName, categoryType);
 
                 categoryManager.AddCategory(newCategory);
 
                 MessageBox.Show("Category added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Clear the input fields
                 txtNameCategory.Clear();
             }
             catch (Exception ex)

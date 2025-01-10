@@ -151,7 +151,6 @@ namespace DataAcceessLayer
             }
         }
 
-
         public Order GetCartByUserId(int userId)
         {
             string query = "SELECT id, order_date, total_price FROM [Order] WHERE fk_user_id = @UserId AND status = @Status";
@@ -348,11 +347,10 @@ namespace DataAcceessLayer
                                 decimal totalAmount = reader.IsDBNull(4) ? 0m : reader.GetDecimal(4);
                                 string address = reader.IsDBNull(5) ? null : reader.GetString(5);
 
-                                // Get the user associated with the order
                                 var user = new UserEntity(
                                     userId,
-                                    "", // First Name (You may want to modify to fetch these details)
-                                    "", // Last Name (You may want to modify to fetch these details)
+                                    "", 
+                                    "", 
                                     null,
                                     null,
                                     null,
@@ -361,10 +359,8 @@ namespace DataAcceessLayer
                                     UserRole.Customer
                                 );
 
-                                // Get the items associated with this order
                                 List<OrderItem> items = GetOrderItemsByOrderId(reader.GetInt32(0));
 
-                                // Create and add the Order object to the list
                                 orders.Add(new Order(
                                     reader.GetInt32(0),
                                     user,
@@ -408,14 +404,13 @@ namespace DataAcceessLayer
                             {
                                 DateTime orderDate = reader.GetDateTime(2);
                                 decimal totalAmount = reader.GetDecimal(4);
-                                string address = reader.IsDBNull(5) ? null : reader.GetString(5); // Handle potential null addresses
+                                string address = reader.IsDBNull(5) ? null : reader.GetString(5); 
 
-                                // Use Enum.TryParse to safely parse the status
                                 OrderStatus status;
                                 string statusString = reader.GetString(3);
                                 if (!Enum.TryParse(statusString, true, out status))
                                 {
-                                    status = OrderStatus.Pending; // Default to Pending if parsing fails
+                                    status = OrderStatus.Pending; 
                                 }
 
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);
@@ -455,7 +450,6 @@ namespace DataAcceessLayer
             }
         }
 
-
         public void RemoveOrderItem(int orderId, int productId)
         {
             string queryDeleteItem = "DELETE FROM OrderItem WHERE fk_order_id = @OrderId AND fk_product_id = @ProductId";
@@ -474,7 +468,6 @@ namespace DataAcceessLayer
                     }
                 }
 
-                // Recalculate total price after removal
                 UpdateOrderTotalAmount(orderId);
             }
             catch (SqlException ex)
@@ -487,12 +480,10 @@ namespace DataAcceessLayer
         {
             if (newQuantity <= 0)
             {
-                // If quantity is 0 or less, remove the item
                 RemoveOrderItem(orderId, productId);
             }
             else
             {
-                // Update quantity in the cart
                 string queryUpdateQuantity = "UPDATE OrderItem SET quantity = @Quantity WHERE fk_order_id = @OrderId AND fk_product_id = @ProductId";
 
                 try
@@ -509,8 +500,6 @@ namespace DataAcceessLayer
                             command.ExecuteNonQuery();
                         }
                     }
-
-                    // Recalculate total price after quantity update
                     UpdateOrderTotalAmount(orderId);
                 }
                 catch (SqlException ex)
@@ -519,8 +508,6 @@ namespace DataAcceessLayer
                 }
             }
         }
-
-
         public void UpdateOrderTotalAmount(int orderId)
         {
             string queryUpdateTotalPrice = "UPDATE [Order] SET total_price = @TotalPrice WHERE id = @OrderId";
@@ -608,13 +595,11 @@ namespace DataAcceessLayer
                 {
                     connection.Open();
 
-                    // Prepare the SQL command to update the order date
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@OrderId", orderId);
                         command.Parameters.AddWithValue("@OrderDate", orderDate);
 
-                        // Execute the update command
                         command.ExecuteNonQuery();
                     }
                 }
@@ -660,7 +645,7 @@ namespace DataAcceessLayer
         SELECT COUNT(*) 
         FROM [Order] 
         WHERE fk_user_id = @UserId 
-        AND status NOT IN ('Cart', 'Canceled')";
+        AND status NOT IN ('Cart', 'Cancelled')";
 
             try
             {

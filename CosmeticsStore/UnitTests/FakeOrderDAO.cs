@@ -50,7 +50,7 @@ namespace UnitTests
         public void AddItemToCart(int userId, int productId, int quantity)
         {
             // Step 1: check if the user exists
-            var user = _users.FirstOrDefault(u => u.Id == userId);
+            UserEntity user = _users.FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
                 throw new Exception("User not found.");
@@ -241,7 +241,7 @@ namespace UnitTests
             }
         }
 
-        private void UpdateOrderTotalAmount(int orderId)
+        public void UpdateOrderTotalAmount(int orderId)
         {
             Order order = _orders.FirstOrDefault(o => o.Id == orderId);
             if (order != null)
@@ -252,13 +252,12 @@ namespace UnitTests
                     order.Id,
                     order.User,
                     order.OrderDate,
-                    totalAmount,  
+                    totalAmount,
                     order.Status,
                     order.Address,
                     order.OrderItems
                 );
 
-               
                 _orders.Remove(order);
                 _orders.Add(updatedOrder);
             }
@@ -268,9 +267,10 @@ namespace UnitTests
             }
         }
 
+
         public void UpdateOrderAddress(int orderId, string newAddress)
         {
-            var order = _orders.FirstOrDefault(o => o.Id == orderId);
+            Order order = _orders.FirstOrDefault(o => o.Id == orderId);
             if (order != null)
             {
                 Order updatedOrder = new Order(
@@ -292,7 +292,7 @@ namespace UnitTests
         }
         public void UpdateOrderStatus(int orderId, OrderStatus newStatus)
         {
-            var order = _orders.FirstOrDefault(o => o.Id == orderId);
+            Order order = _orders.FirstOrDefault(o => o.Id == orderId);
             if (order != null)
             {
                 Order updatedOrder = new Order(
@@ -339,7 +339,7 @@ namespace UnitTests
                 Order order = _orders.FirstOrDefault(o => o.Id == orderItem.Order.Id);
                 if (order != null)
                 {
-                    var updatedOrderItems = order.OrderItems.Select(oi => oi.Product.Id == productId ? updatedOrderItem : oi).ToList();
+                    List<OrderItem> updatedOrderItems = order.OrderItems.Select(oi => oi.Product.Id == productId ? updatedOrderItem : oi).ToList();
                     Order updatedOrder = new Order(
                         order.Id,
                         order.User,
@@ -363,6 +363,54 @@ namespace UnitTests
         {
             return _orders.Count(o => o.User.Id == userId && o.Status != OrderStatus.Cart && o.Status != OrderStatus.Cancelled);
         }
+        public void SetOrderDate(int orderId, DateTime orderDate)
+        {
+            Order order = _orders.FirstOrDefault(o => o.Id == orderId);
+
+            if (order != null)
+            {
+                Order updatedOrder = new Order(
+                    order.Id,
+                    order.User,
+                    orderDate,
+                    order.TotalAmount,
+                    order.Status,
+                    order.Address,
+                    order.OrderItems
+                );
+
+                _orders.Remove(order);
+                _orders.Add(updatedOrder);
+            }
+            else
+            {
+                throw new Exception("Order not found.");
+            }
+        }
+        public void UpdateOrderItemQuantity(int orderId, int productId, int newQuantity)
+        {
+            Order order = _orders.FirstOrDefault(o => o.Id == orderId);
+            if (order == null)
+            {
+                throw new Exception("Order not found.");
+            }
+            var orderItem = order.OrderItems.FirstOrDefault(oi => oi.Product.Id == productId);
+            if (orderItem == null)
+            {
+                throw new Exception("Order item not found.");
+            }
+
+            if (newQuantity <= 0)
+            {
+                order.OrderItems.Remove(orderItem);
+            }
+            else
+            {
+                OrderItem updatedOrderItem = new OrderItem(order, orderItem.Product, newQuantity);
+                order.OrderItems.Remove(orderItem);
+                order.OrderItems.Add(updatedOrderItem);
+            }
+            UpdateOrderTotalAmount(orderId);
+        }
     }
-  
 }
