@@ -131,11 +131,9 @@ namespace DesktopApp
 
                     if (!string.IsNullOrEmpty(userEmail))
                     {
-                        // Create a user entity object for the email context
                         UserEntity user = userManager.GetUserByEmail(userEmail);
 
-                        // Send the status update email using the correct strategy
-                        emailStrategy.SendEmail(user, selectedOrder); // Send the email using the strategy
+                        emailStrategy.SendEmail(user, selectedOrder); 
 
                         MessageBox.Show($"Order #{orderId} status updated to {newStatus}. Email has been sent to {userEmail}.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }

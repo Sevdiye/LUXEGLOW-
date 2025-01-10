@@ -173,7 +173,7 @@ namespace DesktopApp.CRUDPages
             }
         }
 
-        private void LoadProductDetails(Product product)
+        private void LoadProductDetailsComboBox(Product product)
         {
             txtProductName.Text = product.Name;
             txtPrice.Text = product.Price.ToString();
@@ -221,7 +221,7 @@ namespace DesktopApp.CRUDPages
 
                     if (selectedProduct != null)
                     {
-                        LoadProductDetails(selectedProduct);
+                        LoadProductDetailsComboBox(selectedProduct);
                     }
                     else
                     {
@@ -251,7 +251,12 @@ namespace DesktopApp.CRUDPages
                     MessageBox.Show("Invalid price format.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-
+                if (price < 0)
+                {
+                    MessageBox.Show("Price cannot be negative.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                price = Math.Round(price, 2);
                 Product updatedProduct;
 
                 if (selectedProduct is Makeup makeupProduct)

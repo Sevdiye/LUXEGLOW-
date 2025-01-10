@@ -85,10 +85,31 @@ namespace DesktopApp.CRUDPages
                 MessageBox.Show("Please enter a valid price greater than 0.", "Invalid Price", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
+            if (price < 0)
+            {
+                MessageBox.Show("Price cannot be negative.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            price = Math.Round(price, 2);
             string name = txtNameProduct.Text;
             string description = txtDescription.Text;
             int quantity = (int)numericUpDownQuantity.Value;
+
+            if (string.IsNullOrEmpty(name))
+            {
+                MessageBox.Show("Please enter the product name.", "Product Name Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (string.IsNullOrEmpty(description))
+            {
+                MessageBox.Show("Please enter a description.", "Description Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (quantity < 0)
+            {
+                MessageBox.Show("Quantity cannot be negative.", "Invalid Quantity", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             if (cbbCategory.SelectedItem == null)
             {
@@ -98,12 +119,34 @@ namespace DesktopApp.CRUDPages
 
             var selectedCategory = (Category)cbbCategory.SelectedItem;
 
+            if (productImageBytes == null || productImageBytes.Length == 0)
+            {
+                MessageBox.Show("Please upload a product image.", "Image Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (radioButtonMakeup.Checked)
             {
                 string type = "Makeup";
                 string color = txtColor.Text;
                 FinishType finishType = (FinishType)comboBoxFinishType.SelectedItem;
                 Coverage coverage = (Coverage)comboBoxCoverage.SelectedItem;
+
+                if (string.IsNullOrEmpty(color))
+                {
+                    MessageBox.Show("Please enter a color.", "Color Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (finishType == null)
+                {
+                    MessageBox.Show("Please select a finish type.", "Finish Type Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (coverage == null)
+                {
+                    MessageBox.Show("Please select a coverage.", "Coverage Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
                 var product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage, productImageBytes);
                 productManager.AddProduct(product);
@@ -113,6 +156,17 @@ namespace DesktopApp.CRUDPages
                 string type = "Skincare";
                 SkinType skinType = (SkinType)comboBoxSkinType.SelectedItem;
                 string howToUse = txtHowToUse.Text;
+
+                if (skinType == null)
+                {
+                    MessageBox.Show("Please select a skin type.", "Skin Type Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (string.IsNullOrEmpty(howToUse))
+                {
+                    MessageBox.Show("Please enter how to use instructions.", "How to Use Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
                 var product = new Skincare(0, name, price, description, selectedCategory, quantity, type, skinType, howToUse, productImageBytes);
                 productManager.AddProduct(product);
