@@ -23,7 +23,7 @@ namespace WebApp.Pages
 
         public int CurrentPage { get; private set; }
         public int TotalPages { get; private set; }
-        private const int PageSize = 15;
+        private const int PageSize = 9;
 
         public string SortBy { get; set; }
         public string SearchQuery { get; set; }
@@ -48,25 +48,33 @@ namespace WebApp.Pages
             ViewData["SearchTarget"] = "/SkincareAll";
             ViewData["SearchQuery"] = searchQuery;
 
-           SkincareCategories = categoryManager.GetCategoriesByType("Skincare");  
-         
-            List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts(pageNumber, PageSize, SortBy);
+
+            SkincareCategories = categoryManager.GetCategoriesByType("Skincare");
+
+            List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts(1, int.MaxValue, SortBy); 
 
             if (!string.IsNullOrEmpty(searchQuery))
             {
-                allSkincareProducts = allSkincareProducts.Where(p => p.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
+                allSkincareProducts = allSkincareProducts
+                    .Where(p => p.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
             }
 
             if (!string.IsNullOrEmpty(selectedCategory))
             {
                 allSkincareProducts = allSkincareProducts
-                   .Where(p => p.Category.Name == selectedCategory)
-                   .ToList();
+                    .Where(p => p.Category.Name == selectedCategory)
+                    .ToList();
             }
 
-            TotalPages = (int)Math.Ceiling(productManager.GetTotaSkincareProductsCount() / (double)PageSize);
-            SkincareProducts = allSkincareProducts;
+            TotalPages = (int)Math.Ceiling(allSkincareProducts.Count / (double)PageSize);
+
+            SkincareProducts = allSkincareProducts
+                .Skip((pageNumber - 1) * PageSize)
+                .Take(PageSize)
+                .ToList();
         }
+
 
         public IActionResult OnPostCart(int id, int quantity)
         {

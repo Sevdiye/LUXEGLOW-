@@ -22,7 +22,7 @@ namespace WebApp.Pages
 
         public int CurrentPage { get; private set; }
         public int TotalPages { get; private set; }
-        private const int PageSize = 15;
+        private const int PageSize = 9;
 
         public string SortBy { get; set; }
         public string SearchQuery { get; set; }
@@ -48,7 +48,7 @@ namespace WebApp.Pages
 
             MakeupCategories = categoryManager.GetCategoriesByType("Makeup");
 
-            List<Makeup> allMakeupProducts = productManager.GetAllMakeupProducts(pageNumber, PageSize, SortBy);
+            List<Makeup> allMakeupProducts = productManager.GetAllMakeupProducts(1, int.MaxValue, SortBy); 
 
             if (!string.IsNullOrEmpty(searchQuery))
             {
@@ -63,11 +63,14 @@ namespace WebApp.Pages
                     .Where(p => p.Category.Name == selectedCategory)
                     .ToList();
             }
+            TotalPages = (int)Math.Ceiling(allMakeupProducts.Count / (double)PageSize);
 
-            TotalPages = (int)Math.Ceiling(productManager.GetTotalMakeupProductsCount() / (double)PageSize);
-
-            MakeupProducts = allMakeupProducts;
+            MakeupProducts = allMakeupProducts
+                .Skip((pageNumber - 1) * PageSize)
+                .Take(PageSize)
+                .ToList();
         }
+
 
         public IActionResult OnPostCart(int id, int quantity)
         {
