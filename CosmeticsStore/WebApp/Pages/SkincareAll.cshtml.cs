@@ -19,11 +19,12 @@ namespace WebApp.Pages
         private readonly CategoryManager categoryManager; 
 
         public List<Skincare> SkincareProducts { get; private set; }
+        public List<Category> SkincareCategories { get; private set; }
+
         public int CurrentPage { get; private set; }
         public int TotalPages { get; private set; }
         private const int PageSize = 15;
 
-        public string FilterCategory { get; set; }
         public string SortBy { get; set; }
         public string SearchQuery { get; set; }
         public string SelectedCategory { get; set; }
@@ -37,23 +38,18 @@ namespace WebApp.Pages
             this.categoryManager = categoryManager; 
         }
 
-        public void OnGet(int pageNumber = 1, string sortBy = "NameAsc", string searchQuery = "", string filterCategory = "")
+        public void OnGet(int pageNumber = 1, string sortBy = "NameAsc", string searchQuery = "", string selectedCategory = "")
         {
             CurrentPage = pageNumber;
             SortBy = sortBy;
             SearchQuery = searchQuery;
-            FilterCategory = filterCategory;
+            SelectedCategory = selectedCategory;
 
-            List<Category> categories = categoryManager.GetCategoriesByType("Skincare");  
-            CategoryOptions = categories.Select(c => new SelectListItem
-            {
-                Text = c.Name,
-                Value = c.Name
-            }).ToList();
+            ViewData["SearchTarget"] = "/SkincareAll";
+            ViewData["SearchQuery"] = searchQuery;
 
-            CategoryOptions.Insert(0, new SelectListItem { Text = "All Categories", Value = "" });
-
-
+           SkincareCategories = categoryManager.GetCategoriesByType("Skincare");  
+         
             List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts(pageNumber, PageSize, SortBy);
 
             if (!string.IsNullOrEmpty(searchQuery))
@@ -61,9 +57,11 @@ namespace WebApp.Pages
                 allSkincareProducts = allSkincareProducts.Where(p => p.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
             }
 
-            if (!string.IsNullOrEmpty(filterCategory))
+            if (!string.IsNullOrEmpty(selectedCategory))
             {
-                allSkincareProducts = allSkincareProducts.Where(p => p.Category.Name.Equals(filterCategory, StringComparison.OrdinalIgnoreCase)).ToList();
+                allSkincareProducts = allSkincareProducts
+                   .Where(p => p.Category.Name == selectedCategory)
+                   .ToList();
             }
 
             TotalPages = (int)Math.Ceiling(productManager.GetTotaSkincareProductsCount() / (double)PageSize);

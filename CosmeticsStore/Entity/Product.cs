@@ -25,7 +25,7 @@ namespace Entity
         public int Quantity => quantity;
         public string Type => type;
         public byte[] Image => image;
-
+        private Dictionary<string, object> extraData = new Dictionary<string, object>();
         public Product(int id, string name, decimal price, string description, Category category, int quantity, string type, byte[] image)
         {
             this.id = id;
@@ -36,6 +36,16 @@ namespace Entity
             this.quantity = quantity; 
             this.type = type;
             this.image = image;
+        }
+        public void SetExtraData(string key, object value)
+        {
+            extraData[key] = value;
+        }
+
+        // Method to retrieve extra data
+        public object GetExtraData(string key)
+        {
+            return extraData.ContainsKey(key) ? extraData[key] : null;
         }
     }
 }

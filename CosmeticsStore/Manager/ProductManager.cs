@@ -60,5 +60,13 @@ namespace Manager
         {
             return this.productDAO.GetTotalProductsCount();
         }
+        public List<Makeup> GetAllMakeupProductsWithoutPagination(string sortBy) 
+        {
+            return this.productDAO.GetAllMakeupProductsWithoutPagination(sortBy);
+        }
+        public List<Product> GetMostSoldProducts()
+        {
+            return this.productDAO.GetMostSoldProducts();  
+        }
     }
 }

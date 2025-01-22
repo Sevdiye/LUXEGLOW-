@@ -18,5 +18,6 @@ namespace DataAcceessLayer
         int GetTotalProductsCount();
         Dictionary<int, int> GetCategoryPurchaseCountByUserId(int userId);
         List<Product> GetProductsByCategory(int categoryId, int limit);
+        List<Makeup> GetAllMakeupProductsWithoutPagination(string sortBy);
     }
 }

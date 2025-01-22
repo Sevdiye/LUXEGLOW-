@@ -11,14 +11,16 @@ namespace DesktopApp
     public partial class HomePage : Form
     {
         private AlgorithmManager _algorithmManager;
-        private Chart chartTopProducts; // Declare the chart control
+        private ProductManager _productManager;
+        private Chart chartTopProducts; 
 
         public HomePage()
         {
             InitializeComponent();
             this._algorithmManager = new AlgorithmManager(new OrderDAO(), new ProductDAO());
-            InitializeChart();  // Initialize the chart
-            LoadTopProductsChart();  // Load chart when the form is initialized
+            this._productManager =new ProductManager(new ProductDAO()); 
+            InitializeChart();  
+            LoadTopProductsChart(); 
         }
 
         private void InitializeChart()
@@ -31,7 +33,7 @@ namespace DesktopApp
 
             var chartArea = chartTopProducts.ChartAreas[0];
             chartArea.AxisX.Title = "Products";
-            chartArea.AxisY.Title = "Price";
+            chartArea.AxisY.Title = "Total quantity sold";
             chartArea.AxisX.Interval = 1; 
             chartArea.AxisY.Interval = 5; 
 
@@ -42,9 +44,9 @@ namespace DesktopApp
         {
             try
             {
-                List<Product> topProducts = _algorithmManager.GetMostPurchasedProducts();  
+                List<Product> topProducts = _productManager.GetMostSoldProducts();  
 
-                chartTopProducts.Series.Clear();  
+                chartTopProducts.Series.Clear();
                 chartTopProducts.Titles.Clear();
                 chartTopProducts.Titles.Add("Top 8 Most Sold Products");
                 chartTopProducts.Titles[0].Font = new System.Drawing.Font("Arial", 14, System.Drawing.FontStyle.Bold);
@@ -54,20 +56,21 @@ namespace DesktopApp
                     ChartType = SeriesChartType.Bar,
                     BorderWidth = 1,
                     IsValueShownAsLabel = true,
-                    Color = System.Drawing.Color.Teal,  
-                    LabelForeColor = System.Drawing.Color.White  
+                    Color = System.Drawing.Color.Teal,
+                    LabelForeColor = System.Drawing.Color.White
                 };
 
                 foreach (var product in topProducts)
                 {
-                    series.Points.AddXY(product.Name, product.Price);
+                    int totalQuantitySold = (int)product.GetExtraData("TotalQuantitySold");  
+                    series.Points.AddXY(product.Name, totalQuantitySold);  
                 }
 
                 chartTopProducts.Series.Add(series);
 
                 chartTopProducts.Legends.Add(new Legend("Product Legend")
                 {
-                    Docking = Docking.Top,  
+                    Docking = Docking.Top,
                     Alignment = StringAlignment.Center
                 });
             }
@@ -76,5 +79,7 @@ namespace DesktopApp
                 MessageBox.Show($"Error loading chart: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+
     }
 }

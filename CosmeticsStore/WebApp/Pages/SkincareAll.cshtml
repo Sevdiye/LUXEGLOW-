@@ -1,7 +1,7 @@
 ﻿@page
 @model WebApp.Pages.SkincareAllModel
 @{
-    ViewData["Title"] = "SkincareAll";
+    ViewData["Title"] = "Skincare Products";
 }
 
 <h1 class="text-center" style="margin:30px">Skincare Products</h1>
@@ -19,15 +19,15 @@
         </form>
     </div>
 
- 
     <div class="d-flex">
         <form method="get">
             <label for="categoryFilter" class="ml-3">Category:</label>
             <select id="categoryFilter" class="form-control" asp-for="SelectedCategory" onchange="this.form.submit()">
-                @foreach (var category in Model.CategoryOptions)
+                <option value="">All Categories</option>
+                @foreach (var category in Model.SkincareCategories)
                 {
-                    <option value="@category.Value" selected="@((Model.SelectedCategory == category.Value) ? "selected" : null)">
-                        @category.Text
+                    <option value="@category.Name" selected="@((Model.SelectedCategory == category.Name) ? "selected" : null)">
+                        @category.Name
                     </option>
                 }
             </select>

@@ -462,7 +462,6 @@ namespace DataAcceessLayer
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Add pagination parameters
                         command.Parameters.AddWithValue("@Offset", (pageNumber - 1) * pageSize);
                         command.Parameters.AddWithValue("@PageSize", pageSize);
 
@@ -497,6 +496,65 @@ namespace DataAcceessLayer
 
             return makeupProducts;
         }
+        public List<Makeup> GetAllMakeupProductsWithoutPagination(string sortBy)
+        {
+            List<Makeup> makeupProducts = new List<Makeup>();
+
+            string orderByClause = sortBy switch
+            {
+                "NameAsc" => "ORDER BY P.Name ASC",
+                "NameDesc" => "ORDER BY P.Name DESC",
+                "PriceAsc" => "ORDER BY P.Price ASC",
+                "PriceDesc" => "ORDER BY P.Price DESC",
+                _ => "ORDER BY P.Name ASC"
+            };
+
+            string query = $@"
+ SELECT P.Id, P.Name, P.Price, P.Description, P.fk_category_id, P.Quantity, P.Image, M.Color, M.FinishType, M.Coverage
+ FROM Product P
+ INNER JOIN Makeup M ON P.Id = M.fk_id
+ WHERE P.Type = 'Makeup'
+ {orderByClause}";
+
+            try
+            {
+                using (SqlConnection connection = GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int id = reader.GetInt32(0);
+                                string name = reader.GetString(1);
+                                decimal price = reader.GetDecimal(2);
+                                string description = reader.GetString(3);
+                                int categoryId = reader.GetInt32(4);
+                                int quantity = reader.GetInt32(5);
+                                byte[] image = (byte[])reader["Image"];
+                                string color = reader.GetString(7);
+                                FinishType finishType = Enum.Parse<FinishType>(reader.GetString(8));
+                                Coverage coverage = Enum.Parse<Coverage>(reader.GetString(9));
+
+                                Category category = new CategoryDAO().GetCategoryById(categoryId);
+
+                                Makeup makeup = new Makeup(id, name, price, description, category, quantity, "Makeup", color, finishType, coverage, image);
+                                makeupProducts.Add(makeup);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error fetching makeup products without pagination. Details: {ex.Message}", ex);
+            }
+
+            return makeupProducts;
+        }
+
         public List<Product> GetAllProductsPaginated(int pageNumber, int pageSize)
         {
             List<Product> products = new List<Product>();
@@ -722,11 +780,11 @@ namespace DataAcceessLayer
             List<Product> products = new List<Product>();
 
             string query = @"
-        SELECT TOP 8 p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image, SUM(oi.quantity) AS total_quantity_sold
-        FROM Product p
-        INNER JOIN OrderItem oi ON p.id = oi.fk_product_id  
-        GROUP BY p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image
-        ORDER BY total_quantity_sold DESC;"; 
+SELECT TOP 8 p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image, SUM(oi.quantity) AS total_quantity_sold
+FROM Product p
+INNER JOIN OrderItem oi ON p.id = oi.fk_product_id  
+GROUP BY p.id, p.name, p.price, p.description, p.fk_category_id, p.quantity, p.type, p.image
+ORDER BY total_quantity_sold DESC;";
 
             try
             {
@@ -743,15 +801,18 @@ namespace DataAcceessLayer
                                 string productName = reader.GetString(1);
                                 decimal productPrice = reader.GetDecimal(2);
                                 string productDescription = reader.GetString(3);
-                                int productCategoryId = reader.GetInt32(4); 
+                                int productCategoryId = reader.GetInt32(4);
                                 int productQuantity = reader.GetInt32(5);
                                 string productType = reader.GetString(6);
                                 byte[] productImage = reader["image"] as byte[];
-
+                                int totalQuantitySold = reader.GetInt32(8);  
 
                                 Category category = new CategoryDAO().GetCategoryById(productCategoryId);
+                            
+                                Product product = new Product(productId, productName, productPrice, productDescription, category, productQuantity, productType, productImage);
 
-                                products.Add(new Product(productId, productName, productPrice, productDescription, category, productQuantity, productType, productImage));
+                                product.SetExtraData("TotalQuantitySold", totalQuantitySold); 
+                                products.Add(product);
                             }
                         }
                     }
@@ -764,6 +825,7 @@ namespace DataAcceessLayer
 
             return products;
         }
+
         public int GetTotalMakeupProductsCount()
         {
             string query = "SELECT COUNT(*) FROM Product P INNER JOIN Makeup M ON P.Id = M.fk_id WHERE P.Type = 'Makeup'";
