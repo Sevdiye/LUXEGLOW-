@@ -34,7 +34,7 @@ namespace WebApp.Pages
             this.logger = logger;
             this.productManager = productManager;
             this.orderManager = orderManager;
-            this.categoryManager = categoryManager; // Inject CategoryManager
+            this.categoryManager = categoryManager; 
         }
 
         public void OnGet(int pageNumber = 1, string sortBy = "NameAsc", string searchQuery = "", string filterCategory = "")
@@ -44,18 +44,16 @@ namespace WebApp.Pages
             SearchQuery = searchQuery;
             FilterCategory = filterCategory;
 
-            // Populate category options
-            var categories = categoryManager.GetCategoriesByType("Skincare");  // Assuming 'Skincare' type
+            List<Category> categories = categoryManager.GetCategoriesByType("Skincare");  
             CategoryOptions = categories.Select(c => new SelectListItem
             {
                 Text = c.Name,
                 Value = c.Name
             }).ToList();
 
-            // Default "All Categories" option
             CategoryOptions.Insert(0, new SelectListItem { Text = "All Categories", Value = "" });
 
-            // Apply category filter
+
             List<Skincare> allSkincareProducts = productManager.GetAllSkincareProducts(pageNumber, PageSize, SortBy);
 
             if (!string.IsNullOrEmpty(searchQuery))

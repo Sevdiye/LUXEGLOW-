@@ -438,7 +438,6 @@ namespace DataAcceessLayer
         {
             List<Makeup> makeupProducts = new List<Makeup>();
 
-            // Modify the query to handle pagination (using OFFSET and FETCH)
             string orderByClause = sortBy switch
             {
                 "NameAsc" => "ORDER BY P.Name ASC",
