@@ -16,7 +16,13 @@ namespace WebApp.Pages
         public Order OrderDetails { get; set; }
 
         [BindProperty]
-        public Review Review { get; set; }
+        public string Description { get; set; }
+
+        [BindProperty]
+        public int Stars { get; set; }
+
+        [BindProperty]
+        public int ProductId { get; set; }
 
         public OrderModel(OrderManager orderManager, ReviewManager reviewManager, UserManager userManager, ProductManager productManager)
         {
@@ -38,36 +44,35 @@ namespace WebApp.Pages
             return Page();
         }
 
-        public IActionResult OnPostSubmitReview(int orderId, int productId, string description, int stars)
+        public IActionResult OnPostSubmitReview(int orderId)
         {
             string userIdClaim = User.FindFirstValue("Id");
-            if (int.TryParse(userIdClaim, out int userId))
+            if (!int.TryParse(userIdClaim, out int userId))
             {
-                var user = _userManager.GetUserById(userId);
-                var product = _productManager.GetProductById(productId);
-
-                if (user == null || product == null)
-                {
-                    ModelState.AddModelError(string.Empty, "User or product not found.");
-                    return Page();
-                }
-
-                var review = new Review(
-                    0,
-                    user,
-                    _orderManager.GetOrderById(orderId),
-                    product,
-                    description,
-                    stars
-                );
-
-                _reviewManager.AddReview(review);
-
-                TempData["SuccessMessage"] = "Review submitted successfully.";
-                return RedirectToPage("/Order", new { orderId });
+                return BadRequest("Invalid user.");
             }
 
-            return BadRequest("Invalid user.");
+            var user = _userManager.GetUserById(userId);
+            var product = _productManager.GetProductById(ProductId);
+
+            if (user == null || product == null)
+            {
+                ModelState.AddModelError(string.Empty, "User or product not found.");
+                return Page();
+            }
+
+            var order = _orderManager.GetOrderById(orderId);
+            if (order == null)
+            {
+                ModelState.AddModelError(string.Empty, "Order not found.");
+                return Page();
+            }
+
+            var review = new Review(0, user, order, product, Description, Stars);
+            _reviewManager.AddReview(review);
+
+            TempData["SuccessMessage"] = "Review submitted successfully.";
+            return RedirectToPage("/Order", new { orderId });
         }
 
         public IActionResult OnPostCancelOrder(int orderId)

@@ -119,11 +119,6 @@ namespace DesktopApp.CRUDPages
 
             var selectedCategory = (Category)cbbCategory.SelectedItem;
 
-            if (productImageBytes == null || productImageBytes.Length == 0)
-            {
-                MessageBox.Show("Please upload a product image.", "Image Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
 
             if (radioButtonMakeup.Checked)
             {
@@ -148,7 +143,7 @@ namespace DesktopApp.CRUDPages
                     return;
                 }
 
-                var product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage, productImageBytes);
+                Makeup product = new Makeup(0, name, price, description, selectedCategory, quantity, type, color, finishType, coverage, productImageBytes);
                 productManager.AddProduct(product);
             }
             else if (radioButtonSkincare.Checked)
@@ -168,7 +163,7 @@ namespace DesktopApp.CRUDPages
                     return;
                 }
 
-                var product = new Skincare(0, name, price, description, selectedCategory, quantity, type, skinType, howToUse, productImageBytes);
+                Skincare product = new Skincare(0, name, price, description, selectedCategory, quantity, type, skinType, howToUse, productImageBytes);
                 productManager.AddProduct(product);
             }
             else

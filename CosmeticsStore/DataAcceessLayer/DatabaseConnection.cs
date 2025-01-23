@@ -25,6 +25,7 @@ namespace DataAcceessLayer
             {
                 throw new Exception("Unable to connect to the database server. Please check your network connection", ex);
             }
+
         }
 
     }

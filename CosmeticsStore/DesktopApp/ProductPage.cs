@@ -52,7 +52,7 @@ namespace DesktopApp
         {
             try
             {
-                var products = productManager.GetAllProductsPaginated(currentPageProducts, pageSizeProducts);
+                List<Product> products = productManager.GetAllProductsPaginated(currentPageProducts, pageSizeProducts);
                 dataGridViewProducts.AutoGenerateColumns = true;
                 BindCategoriesToGrid(products);
 
@@ -356,15 +356,15 @@ namespace DesktopApp
 
         private void checkedListBoxCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
-            var selectedCategories = checkedListBoxCategory.CheckedItems.Cast<string>().ToList();
+            List<string> selectedCategories = checkedListBoxCategory.CheckedItems.Cast<string>().ToList();
 
             if (selectedCategories.Any())
             {
                 try
                 {
-                    var allProducts = productManager.GetAllProducts();
+                    List<Product> allProducts = productManager.GetAllProducts();
 
-                    var filteredProducts = allProducts
+                    List<Product> filteredProducts = allProducts
                         .Where(product => selectedCategories.Contains(product.Category.Name))
                         .ToList();
 
@@ -428,7 +428,6 @@ namespace DesktopApp
                         return;
                 }
 
-                // Bind sorted data to the grid
                 BindCategoriesToGrid(sortedProducts);
             }
             catch (Exception ex)
