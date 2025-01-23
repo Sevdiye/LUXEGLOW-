@@ -27,8 +27,8 @@ namespace DataAcceessLayer
                 using (SqlConnection connection = GetConnection())
                 {
                     connection.Open();
- 
-                    
+
+
                     int orderId;
                     decimal currentTotalPrice = 0;
                     //step 1: check if a cart order already exists for the user
@@ -217,10 +217,10 @@ namespace DataAcceessLayer
                         {
                             while (reader.Read())
                             {
-                              
-                                string productName = reader.GetString(0); 
-                                decimal productPrice = reader.GetDecimal(1);  
-                                int quantity = reader.GetInt32(2); 
+
+                                string productName = reader.GetString(0);
+                                decimal productPrice = reader.GetDecimal(1);
+                                int quantity = reader.GetInt32(2);
 
                                 Product product = new Product(
                                     reader.GetInt32(3),  // Product Id
@@ -233,7 +233,7 @@ namespace DataAcceessLayer
                                     null   // Image
                                 );
 
-                                OrderItem orderItem = new OrderItem(null, product, quantity); 
+                                OrderItem orderItem = new OrderItem(null, product, quantity);
                                 orderItems.Add(orderItem);
                             }
                         }
@@ -251,7 +251,7 @@ namespace DataAcceessLayer
         public List<Order> GetOrdersByUserId(int userId)
         {
             List<Order> orders = new List<Order>();
-            string query = "SELECT id, order_date, total_price, status FROM [Order] WHERE fk_user_id = @UserId AND status != @Status";  
+            string query = "SELECT id, order_date, total_price, status FROM [Order] WHERE fk_user_id = @UserId AND status != @Status";
 
             try
             {
@@ -261,7 +261,7 @@ namespace DataAcceessLayer
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@UserId", userId);
-                        command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());  
+                        command.Parameters.AddWithValue("@Status", OrderStatus.Cart.ToString());
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
@@ -269,10 +269,10 @@ namespace DataAcceessLayer
                             {
                                 int orderId = reader.GetInt32(0);
                                 DateTime orderDate = reader.IsDBNull(1) ? DateTime.MinValue : reader.GetDateTime(1);
-                                decimal totalAmount = reader.IsDBNull(2) ? 0m : reader.GetDecimal(2); 
+                                decimal totalAmount = reader.IsDBNull(2) ? 0m : reader.GetDecimal(2);
                                 OrderStatus status = Enum.Parse<OrderStatus>(reader.GetString(3));
 
-                             
+
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);
                                 orders.Add(new Order(orderId, null, orderDate, totalAmount, status, null, items));
                             }
@@ -349,8 +349,8 @@ namespace DataAcceessLayer
 
                                 var user = new UserEntity(
                                     userId,
-                                    "", 
-                                    "", 
+                                    "",
+                                    "",
                                     null,
                                     null,
                                     null,
@@ -404,13 +404,13 @@ namespace DataAcceessLayer
                             {
                                 DateTime orderDate = reader.GetDateTime(2);
                                 decimal totalAmount = reader.GetDecimal(4);
-                                string address = reader.IsDBNull(5) ? null : reader.GetString(5); 
+                                string address = reader.IsDBNull(5) ? null : reader.GetString(5);
 
                                 OrderStatus status;
                                 string statusString = reader.GetString(3);
                                 if (!Enum.TryParse(statusString, true, out status))
                                 {
-                                    status = OrderStatus.Pending; 
+                                    status = OrderStatus.Pending;
                                 }
 
                                 List<OrderItem> items = GetOrderItemsByOrderId(orderId);
@@ -665,6 +665,27 @@ namespace DataAcceessLayer
             }
 
             return orderCount;
+        }
+        public bool IsProductInCart(int productId)
+        {
+            string queryCheckProductInCart = @"
+            SELECT COUNT(*) 
+            FROM OrderItem oi
+            JOIN [Order] o ON oi.fk_order_id = o.id
+            WHERE oi.fk_product_id = @ProductId AND o.status = 'Cart'";
+
+            using (SqlConnection connection = GetConnection())
+            {
+                connection.Open();
+                using (SqlCommand command = new SqlCommand(queryCheckProductInCart, connection))
+                {
+                    command.Parameters.AddWithValue("@ProductId", productId);
+                    int count = (int)command.ExecuteScalar();
+
+                    return count > 0;
+                }
+            }
+
         }
     }
 }

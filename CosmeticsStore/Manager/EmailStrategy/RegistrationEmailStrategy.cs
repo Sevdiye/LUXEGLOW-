@@ -10,10 +10,12 @@ namespace Manager.EmailStrategy
         public void SendEmail(UserEntity user, object context)
         {
             if (context is not null)
+            {
                 throw new ArgumentException("Registration Email does not require additional context");
+            }
 
-            var subject = "Welcome to LuxeGlow!";
-            var body = $@"
+            string subject = "Welcome to LuxeGlow!";
+            string body = $@"
                 <p>Dear {user.FirstName} {user.LastName},</p>
                 <p>Thank you for registering at LuxeGlow.</p>
                 <p>You can now log in and enjoy our services.</p>

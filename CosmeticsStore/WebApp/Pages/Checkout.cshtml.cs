@@ -8,7 +8,7 @@ using Manager;
 
 namespace WebApp.Pages
 {
-    [Authorize(Roles = nameof(UserRole.Customer))]
+    [Authorize(Roles = nameof(UserRole.Customer) + "," + nameof(UserRole.Admin))]
     public class CheckoutModel : PageModel
     {
         private readonly ILogger<CheckoutModel> logger;
@@ -69,12 +69,12 @@ namespace WebApp.Pages
                     orderManager.UpdateProductQuantity(item.Product.Id, item.Quantity);
                 }
 
-                var currentDate = DateTime.Now;
+                DateTime currentDate = DateTime.Now;
                 orderManager.UpdateOrderAddress(Cart.Id, address);
                 orderManager.SetOrderDate(Cart.Id, currentDate);
                 orderManager.UpdateOrderStatus(Cart.Id, OrderStatus.Pending);
 
-                var user = userManager.GetUserById(userId);
+                UserEntity user = userManager.GetUserById(userId);
                 emailStrategy.SendEmail(user, Cart);
 
                 TempData["SuccessMessage"] = "Your order has been placed successfully!";

@@ -190,7 +190,18 @@ namespace Manager
             {
                 throw new Exception("Error while updating product quantity", ex);
             }
-          
         }
+        public bool IsProductInCart(int productId)
+        {
+            try
+            {
+                return _orderDAO.IsProductInCart(productId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error while checking if the product is in the cart.", ex);
+            }
+        }
+
     }
 }

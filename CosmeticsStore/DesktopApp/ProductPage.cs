@@ -18,6 +18,7 @@ namespace DesktopApp
     {
         private ProductManager productManager;
         private CategoryManager categoryManager;
+        private OrderManager orderManager;
 
         private int currentPageProducts = 1;
         private int currentPageMakeup = 1;
@@ -32,6 +33,7 @@ namespace DesktopApp
             InitializeComponent();
             this.productManager = new ProductManager(new ProductDAO());
             this.categoryManager = new CategoryManager(new CategoryDAO());
+            this.orderManager = new OrderManager(new OrderDAO());
             LoadIntoGrid();
             LoadIntoGridSkincare();
             LoadIntoGridMakeup();
@@ -159,7 +161,17 @@ namespace DesktopApp
                 {
                     try
                     {
-                        // Retrieve the actual product from the data layer using the ID
+                        bool isProductInCart = orderManager.IsProductInCart(selectedProductData.Id);
+
+                        if (isProductInCart)
+                        {
+                            MessageBox.Show("Cannot delete product as it is currently in a cart.",
+                                            "Error",
+                                            MessageBoxButtons.OK,
+                                            MessageBoxIcon.Error);
+                            return;
+                        }
+                       
                         var selectedProduct = productManager.GetProductById(selectedProductData.Id);
 
                         productManager.DeleteProduct(selectedProduct.Id);

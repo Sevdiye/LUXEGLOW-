@@ -42,7 +42,6 @@ namespace Entity
             extraData[key] = value;
         }
 
-        // Method to retrieve extra data
         public object GetExtraData(string key)
         {
             return extraData.ContainsKey(key) ? extraData[key] : null;

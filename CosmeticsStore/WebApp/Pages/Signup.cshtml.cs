@@ -44,8 +44,7 @@ namespace WebApp.Pages
 
                 if (createdUser != null)
                 {
-                    // Send the registration email
-                    emailStrategy.SendEmail(createdUser, null);  // Passing null as context for registration
+                    emailStrategy.SendEmail(createdUser, null);  
                 }
 
                 TempData["SuccessMessage"] = "Thank you for registering! A confirmation email has been sent to your email address. Now you can login";
